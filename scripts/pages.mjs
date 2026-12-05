@@ -26,8 +26,7 @@ export const home = () => ({
 
 <section class="sec" data-theme="dark" aria-label="What BONE does">
   <div class="wrap grid">
-    <p class="meta" style-x>Why BONE</p>
-    <p class="two-tone" data-fill>A robot for the chores that never end. <span>It learns your home in a day, works while you sleep and never sends a picture anywhere.</span></p>
+    <p class="two-tone wide-tone" data-fill>A robot for the chores that never end. <span>It learns your home in a day, works while you sleep and never sends a picture anywhere.</span></p>
   </div>
 </section>
 
@@ -40,7 +39,7 @@ export const home = () => ({
 
 <section class="sec" data-theme="dark" aria-labelledby="h-line">
   <div class="wrap">
-    <div class="label-col" style-x><h2 class="meta" id="h-line">The robots</h2><p class="lead">Pick the one your home needs. Each works alone and all three work together.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-line">The robots</h2><p class="lead">Pick the one your home needs. Each works alone and all three work together.</p></div>
     <ul class="index" data-index>
       ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">From ${eur(r.price)}<br>Ships ${esc(r.ships)}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
     </ul>
@@ -70,13 +69,13 @@ export const home = () => ({
   </div>
 </section>
 
-<section class="sec day" data-day data-theme="dark" aria-labelledby="h-day">
+<section class="day" data-day data-theme="dark" aria-labelledby="h-day">
   <div class="day-track" data-day-track>
     <div class="day-intro"><h2 class="h-2" id="h-day">A day with BONE One</h2><p class="dim">It works around you, not in your way. Scroll sideways through an ordinary Tuesday.</p></div>
     ${[['07:10', 'Breakfast cleared', 'Plates to the rack, crumbs off the table, coffee machine refilled.', 'profile'],
-       ['10:30', 'Laundry folded', 'Out of the dryer, folded by type and carried to the right shelves.', 'full'],
+       ['10:30', 'Laundry folded', 'Out of the dryer, folded by type and carried to the right shelves.', 'mech'],
        ['14:00', 'Delivery taken in', 'Groceries to the fridge and the pantry, cold things first.', 'hand'],
-       ['19:00', 'Table set', 'Set for the people at home tonight, cleared when you stand up.', 'neck'],
+       ['19:00', 'Table set', 'Set for the people at home tonight, cleared when you stand up.', 'outside'],
        ['23:30', 'House checked', 'Doors locked, windows closed, then back to the dock to charge.', 'stand']]
       .map(([t, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 760px) 100vw, 640px' })}</div><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
   </div>
@@ -99,7 +98,7 @@ export const home = () => ({
 
 <section class="sec" data-theme="dark" aria-labelledby="h-steps">
   <div class="wrap">
-    <div class="label-col" style-x><h2 class="meta" id="h-steps">How pre-orders work</h2><p class="lead">Three steps, and you pay nothing until the robot is ready to ship.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-steps">How pre-orders work</h2><p class="lead">Three steps, and you pay nothing until the robot is ready to ship.</p></div>
     <div class="steps" data-steps>
       <div class="steps-pic" aria-hidden="true">${['face', 'mech', 'full'].map((k, i) => img(k, { w: 1000, ratio: 4 / 5, alt: '', sizes: '(max-width: 860px) 100vw, 40vw', attrs: `data-step-img="${i}"` })).join('')}</div>
       <ol class="steps-list">
@@ -203,7 +202,7 @@ export const shop = () => ({
 </section>
 <section class="sec" data-theme="light" id="compare" aria-labelledby="h-cmp">
   <div class="wrap">
-    <div class="label-col"><h2 class="meta" id="h-cmp">Compare</h2><p class="lead">The numbers side by side.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-cmp">Compare</h2><p class="lead">The numbers side by side.</p></div>
     <div class="table-scroll"><table class="compare">
       <thead><tr><th scope="col"><span class="vh">Spec</span></th>${ROBOTS.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead>
       <tbody>
@@ -254,7 +253,7 @@ export const product = (r) => ({
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-look">
   <div class="wrap">
-    <div class="label-col"><h2 class="meta" id="h-look">Look around</h2><p class="lead">Drag to turn between views, or pick one below.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">Drag to turn between views, or pick one below.</p></div>
     <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use left and right arrow keys to turn.">
       ${r.images.map((k, i) => img(k, { w: 1800, ratio: 16 / 9, sizes: '(max-width: 1680px) 100vw, 1680px', cls: i ? '' : 'is-on' })).join('')}
       <span class="meta hint">Drag to turn</span>
@@ -275,7 +274,7 @@ export const product = (r) => ({
 </section>
 <section class="sec" data-theme="light" id="specs" aria-labelledby="h-specs">
   <div class="wrap">
-    <div class="label-col"><h2 class="meta" id="h-specs">Specifications</h2><dl class="spec-rows">${r.specs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
+    <div class="label-col"><h2 class="h-3" id="h-specs">Specifications</h2><dl class="spec-rows">${r.specs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
     <p class="meta" style-x>Specs are design targets and may change before ordering opens.</p>
   </div>
 </section>
@@ -329,7 +328,7 @@ export const technology = () => ({
 </section>
 <section class="sec" data-theme="light" aria-labelledby="h-orbit">
   <div class="wrap">
-    <div class="label-col"><h2 class="meta" id="h-orbit">Details</h2><p class="lead">Drag the ring, or scroll, to look at the parts.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-orbit">Details</h2><p class="lead">Drag the ring, or scroll, to look at the parts.</p></div>
     <div class="ring" data-ring aria-label="Photos of robot details. Drag to turn.">
       <div class="ring-in" data-ring-in>${['chest', 'profile', 'neck', 'joint', 'hand', 'mech', 'face', 'stand'].map((k) => `<figure class="ring-item">${img(k, { w: 500, ratio: 3 / 4, sizes: '240px' })}</figure>`).join('')}</div>
     </div>
@@ -350,7 +349,7 @@ export const company = () => ({
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-prin">
   <div class="wrap">
-    <div class="label-col"><h2 class="meta" id="h-prin">What we hold to</h2>
+    <div class="label-col"><h2 class="h-3" id="h-prin">What we hold to</h2>
       <dl class="spec-rows principles">
         <div><dt>Nothing leaves the home</dt><dd>Thinking happens on the robot. No account, no cloud video.</dd></div>
         <div><dt>Quiet over fast</dt><dd>A robot that is calm to live with beats one that is quick.</dd></div>
@@ -377,7 +376,7 @@ export const company = () => ({
   </div>
 </section>
 <section class="sec" data-theme="light" aria-labelledby="h-contact">
-  <div class="wrap label-col"><h2 class="meta" id="h-contact">Contact</h2><div><p class="lead">BONE is a concept by the designer behind this site. Questions and ideas are welcome on GitHub.</p><p><a class="btn chip dark" href="https://github.com/denysovski" rel="noopener">github.com/denysovski<i>${arrow}</i></a></p></div></div>
+  <div class="wrap label-col"><h2 class="h-3" id="h-contact">Contact</h2><div><p class="lead">BONE is a concept by the designer behind this site. Questions and ideas are welcome on GitHub.</p><p><a class="btn chip dark" href="https://github.com/denysovski" rel="noopener">github.com/denysovski<i>${arrow}</i></a></p></div></div>
 </section>
 `});
 
@@ -388,7 +387,7 @@ export const support = () => ({
 <section class="page-head" data-theme="dark"><div class="wrap grid"><h1 class="h-1" data-rise>${lines('Support')}</h1><p class="lead">Most answers are below. If yours is not, write to us.</p></div></section>
 <section class="sec-tight" data-theme="dark" aria-label="Questions"><div class="wrap"><div class="acc" data-acc>${faq().join('')}</div></div></section>
 <section class="sec paper" data-theme="light" id="contact" aria-labelledby="h-form">
-  <div class="wrap label-col"><h2 class="meta" id="h-form">Ask a question</h2>
+  <div class="wrap label-col"><h2 class="h-3" id="h-form">Ask a question</h2>
     <form class="contact-form" data-contact novalidate>
       <div class="row2">
         <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err"><p class="err" id="c-name-err"></p></div>
@@ -440,7 +439,7 @@ export const preorder = () => ({
           <p class="err" id="d-terms-err" aria-live="polite"></p>
           <div class="co-nav"><button class="btn line" type="button" data-back>Back</button><button class="btn red chip" type="submit" data-submit>Reserve free<i>${arrow}</i></button></div>
         </fieldset>
-        <div class="success" data-success hidden tabindex="-1"><p class="meta">Reserved</p><p class="code" data-code></p><p>Your place is kept. We will write to <b data-success-email></b> when your robot is ready to ship. Nothing has been charged.</p><p class="meta">Concept site: this reservation is kept only in this browser.</p><p><a class="btn chip" href="index.html">Back home<i>${arrow}</i></a></p></div>
+        <div class="success" data-success hidden tabindex="-1"><h2 class="h-3">Reserved</h2><p class="code" data-code></p><p>Your place is kept. We will write to <b data-success-email></b> when your robot is ready to ship. Nothing has been charged.</p><p class="meta">Concept site: this reservation is kept only in this browser.</p><p><a class="btn chip" href="index.html">Back home<i>${arrow}</i></a></p></div>
       </form>
       <aside class="summary" aria-label="Summary" data-summary>
         <img data-sum-img src="" alt="" width="800" height="600">

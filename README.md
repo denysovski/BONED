@@ -31,7 +31,8 @@ A pre-order store for three home robots: big Swiss type, black and signal red, g
 | **The store** | Three robots: **BONE One** (humanoid, €18,900), **BONE Arm** (counter-top arm, €4,900) and **BONE Mini** (companion, €1,290). Reserving is free: no card, no deposit. |
 | **Pages** | Home, Robots with filter and comparison, three product pages, Technology, Company with roadmap, Support, Pre-order, Privacy, Terms, Photo credits and 404. |
 | **Pre-order** | Three steps with a live summary, finish picker, inline errors, a draft that survives a reload, no double submit and a reservation code. The nav chip counts your reservations. |
-| **Navigation** | A centred pill with the wordmark in the middle. It docks on scroll, hides on the way down and turns light or dark with the section under it. *Menu* opens a full-screen red system screen. |
+| **Logo** | A mark, not a word: a head-on robot visor in a cut octagon with one red sensor. It sits in the navigation, the menu, the footer, the loader and the app icon. |
+| **Navigation** | A centred pill with the logo mark in the middle. It docks on scroll, hides on the way down and turns light or dark with the section under it. *Menu* opens a full-screen red system screen. |
 | **Motion** | Lines rise, words ink in, a zoom through the O of the wordmark, a 3D turn with callouts, a sideways day, a sticky picture that wipes, cards that grow into sheets, a drag viewer, a 3D ring, a rebus headline and column page transitions. |
 | **Sound** | Off by default. A switch in the footer turns on short interface sounds named after Bencho's set. |
 | **Quality** | Reduced motion respected, keyboard and focus throughout, AA contrast (axe: 0 issues), CSP on every page, no cookies, no tracking, ProUI design and security scans in CI. |
@@ -42,13 +43,16 @@ A pre-order store for three home robots: big Swiss type, black and signal red, g
 
 | | |
 |---|---|
-| ![Zoom](docs/screens/02-zoom.jpg) **Zoom through the O.** The outlined wordmark grows until you pass through its O. | ![Three robots](docs/screens/03-zoom-photo.jpg) **Three robots. One quiet system.** The photo waiting behind the letter. |
-| ![Robots](docs/screens/04-index.jpg) **The robots.** A ruled index; on desktop a photo follows the pointer. | ![Turn](docs/screens/05-turn.jpg) **Turn.** BONE One rotates in depth while its specs arrive around it. |
-| ![Day](docs/screens/06-day.jpg) **A day with BONE One.** Five moments of a Tuesday, scrolled sideways with parallax inside each photo. | ![Bento](docs/screens/07-bento.jpg) **Built to be trusted.** Bento cards that grow into detail sheets. |
-| ![Steps](docs/screens/08-steps.jpg) **How pre-orders work.** A sticky picture wipes as each step comes into focus. | ![Newsletter](docs/screens/09-newsletter.jpg) **Hear first when it ships.** The red newsletter block. |
+| ![Loader](docs/screens/00-loader.jpg) **Loader.** Once per visit: hairlines cross, the mark rises, a red scan passes over the visor, then the screen parts in two. | ![Zoom](docs/screens/02-zoom.jpg) **BONE.** The only place the name is set large, in Inter Tight. |
+| ![Zoom](docs/screens/03-zoom-photo.jpg) **Zoom through the O.** The word grows until you pass through its O into the photo behind it. | ![Robots](docs/screens/04-index.jpg) **The robots.** A ruled index; on desktop a photo follows the pointer. |
+| ![Turn](docs/screens/05-turn.jpg) **Turn.** BONE One rotates in depth while its specs arrive around it. | ![Day](docs/screens/06-day.jpg) **A day with BONE One.** Five moments of a Tuesday, scrolled sideways with parallax inside each photo. |
+| ![Bento](docs/screens/07-bento.jpg) **Built to be trusted.** Bento cards that grow into detail sheets. | ![Steps](docs/screens/08-steps.jpg) **How pre-orders work.** A sticky picture wipes as each step comes into focus. |
+
+![Newsletter](docs/screens/09-newsletter.jpg)
+**Hear first when it ships.** The red newsletter block.
 
 ![Footer](docs/screens/10-footer.jpg)
-**Footer.** Newsletter, four link columns, live status, a Prague clock, the sound switch and the giant outlined wordmark.
+**Footer.** Newsletter, four link columns, live status, a Prague clock, the sound switch, and the logo mark with the closing line.
 
 ---
 
@@ -72,7 +76,7 @@ A pre-order store for three home robots: big Swiss type, black and signal red, g
 | ![Technology](docs/screens/18-technology.jpg) **Rebus headline.** Words, small photos, an icon and outlined words in one line. | ![Roadmap](docs/screens/19-roadmap.jpg) **Roadmap.** A red line fills as you read the planned dates. |
 
 ![Menu](docs/screens/20-menu.jpg)
-**Menu.** The red system screen with large links, quick links and the bar with *Close* on top.
+**Menu.** The red system screen with the mark, large links, quick links and the bar with *Close* on top.
 
 ## Phones
 
