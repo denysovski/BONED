@@ -91,7 +91,7 @@ export const home = () => ({
          ['privacy', 'A real camera shutter', 'A physical cover you can see, and a light whenever a camera is on.'],
          ['quiet', 'Quiet by design', 'Belt-driven joints keep it at 23 dB when idle, quieter than a fridge.'],
          ['safe', 'Stops on touch', 'Soft limits on force and speed near people, pets and children.']]
-        .map(([k, h, p]) => `<button class="card w2" type="button" data-sheet="${k}"><span class="plus" aria-hidden="true">${plus}</span>${icon(k)}<span><h3>${h}</h3><p>${p}</p></span></button>`).join('\n      ')}
+        .map(([k, h, p], i) => `<button class="card ${i < 2 ? 'w2' : 'w3'}" type="button" data-sheet="${k}"><span class="plus" aria-hidden="true">${plus}</span>${icon(k)}<span><h3>${h}</h3><p>${p}</p></span></button>`).join('\n      ')}
     </div>
   </div>
   ${sheets()}
@@ -224,7 +224,7 @@ const drawings = {
   Arm: `<path class="ln" d="M120 380h100 M140 380v-24h60v24 M170 356V250 M152 250a18 18 0 1 0 36 0a18 18 0 1 0-36 0 M182 238l60-120 M228 104a16 16 0 1 0 32 0a16 16 0 1 0-32 0 M232 92l-40-52 M180 44l-18-10 M196 30l-6-18 M188 40l18-16"/>`,
   Companion: `<path class="ln" d="M120 150c0-50 30-80 50-80s50 30 50 80v20H120z M140 120h60v26h-60z M160 132h4 M176 132h4 M130 170h80l12 120H118z M126 290h88 M140 290v40 M200 290v40 M120 330a20 20 0 1 0 40 0a20 20 0 1 0-40 0 M180 330a20 20 0 1 0 40 0a20 20 0 1 0-40 0"/>`,
 };
-const drawing = (r) => `<svg class="drawing" viewBox="0 0 340 420" role="img" aria-label="Line drawing of ${esc(r.name)}, ${r.dims.w} wide, ${r.dims.h} tall">
+const drawing = (r) => `<svg class="drawing" viewBox="0 0 390 430" role="img" aria-label="Line drawing of ${esc(r.name)}, ${r.dims.w} wide, ${r.dims.h} tall">
   ${drawings[r.kind]}
   <path class="dim" d="M300 20v370 M294 20h12 M294 390h12 M100 404h140 M100 398v12 M240 398v12"/>
   <text x="308" y="210">${r.dims.h}</text><text x="150" y="418">${r.dims.w}</text>
@@ -436,7 +436,7 @@ export const preorder = () => ({
         </fieldset>
         <fieldset class="co-panel" data-panel="2" hidden><legend class="vh">Review</legend>
           <dl class="review" data-review></dl>
-          <label class="check"><input type="checkbox" name="terms" required aria-describedby="d-terms-err"> I have read the <a href="terms.html" target="_blank" rel="noopener">pre-order terms</a>. A reservation is free and I can cancel any time.</label>
+          <label class="check"><input type="checkbox" id="d-terms" name="terms" required aria-describedby="d-terms-err"> I have read the <a href="terms.html" target="_blank" rel="noopener">pre-order terms</a>. A reservation is free and I can cancel any time.</label>
           <p class="err" id="d-terms-err" aria-live="polite"></p>
           <div class="co-nav"><button class="btn line" type="button" data-back>Back</button><button class="btn red chip" type="submit" data-submit>Reserve free<i>${arrow}</i></button></div>
         </fieldset>

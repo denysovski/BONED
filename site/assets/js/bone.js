@@ -13,9 +13,9 @@
   gsap.defaults({ ease: 'expo.out', duration: 1 });
 
   /* ---------- smooth scroll ---------- */
-  let lenis = null;
+  let lenis = null; window.__bone = {};
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: .1, smoothWheel: true });
+    lenis = new Lenis({ lerp: .1, smoothWheel: true }); window.__bone.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -152,7 +152,6 @@
       stage.addEventListener('pointerleave', () => { rx(0); ry(0); mx(0); });
     }
   } else firstRun.then(rise);
-  if (!stage) rise();
 
   /* ---------- zoom through the O of the wordmark ---------- */
   const zoom = $('[data-zoom]');
@@ -314,9 +313,10 @@
   const ring = $('[data-ring]');
   if (ring) {
     const inn = $('[data-ring-in]', ring), items = $$('.ring-item', inn); let rot = 0, vel = 0, drag = null;
-    const layout = () => { const R = Math.max(260, Math.min(innerWidth * .42, 620)); items.forEach((it, i) => gsap.set(it, { rotationY: (i / items.length) * 360, z: R, transformOrigin: `50% 50% ${-R}px` })); gsap.set(inn, { z: -R }); };
+    let R = 400;
+    const layout = () => { R = Math.max(260, Math.min(innerWidth * .42, 620)); items.forEach((it, i) => (it.style.transform = `rotateY(${(i / items.length) * 360}deg) translateZ(${R}px)`)); apply(); };
+    const apply = () => (inn.style.transform = `translateZ(${-R}px) rotateY(${rot}deg)`);
     layout(); addEventListener('resize', layout);
-    const apply = () => gsap.set(inn, { rotationY: rot });
     if (!reduce) {
       ScrollTrigger.create({ trigger: ring, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { if (drag === null) { rot = -s.progress * 220 + vel; apply(); } } });
       ring.addEventListener('pointerdown', (e) => { drag = e.clientX; ring.setPointerCapture(e.pointerId); });

@@ -39,7 +39,7 @@ export function nav(current) {
     <div class="nav-side">${NAV_L.map(link).join('')}</div>
     <a class="nav-logo" href="index.html" aria-label="BONE, home">${wordmark('solid', 'BONE')}</a>
     <div class="nav-side end">${NAV_R.map(link).join('')}
-      <a class="nav-cta only-wide" href="preorder.html"${current === 'preorder.html' ? ' aria-current="page"' : ''}>Pre-order <span class="count" data-count></span></a>
+      <a class="nav-cta" href="preorder.html"${current === 'preorder.html' ? ' aria-current="page"' : ''}>Pre-order <span class="count" data-count></span></a>
       <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
     </div>
   </nav>
