@@ -1,4 +1,4 @@
-// Shared pieces for the BONE build: images, wordmark, icons, head, navigation, menu, footer.
+// Shared pieces for the BONE build: images, logo mark, icons, head, navigation, menu, footer.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const ver = (f) => createHash('sha1').update(readFileSync(new URL('../src/assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
@@ -20,10 +20,11 @@ export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', e
 }
 export const imgUrl = (key, w = 1200, ratio = 4 / 5) => src(IMG[key].id, w, Math.round(w / ratio));
 
-// Wordmark: four letters drawn from straight strokes with cut corners, outlined like a stencil.
-const WM = 'M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448';
-export const wordmark = (cls = '', label = 'BONE') =>
-  `<svg class="wm ${cls}" viewBox="-2 -2 476 104" role="img" aria-label="${label}"><path class="o" d="${WM}"/><path class="i" d="${WM}"/></svg>`;
+// Logo mark: a head-on robot visor. An asymmetric cut octagon with a slanted visor slot and one red sensor.
+export const MARK_BODY = 'M18 3H40L45 8V36L36 45H8L3 40V18Z M11 21H38L35 27H8Z';
+export const MARK_EYE = 'M28 22.5h6l-1.5 3h-6z';
+export const mark = (cls = '', label = '') =>
+  `<svg class="mark ${cls}" viewBox="0 0 48 48" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><path class="mark-body" fill-rule="evenodd" d="${MARK_BODY}"/><path class="mark-eye" d="${MARK_EYE}"/></svg>`;
 
 export const arrow = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const plus = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -39,7 +40,7 @@ export function nav(current) {
 <header class="nav" data-nav>
   <nav class="nav-bar" aria-label="Main">
     <div class="nav-side">${NAV_L.map(link).join('')}</div>
-    <a class="nav-logo" href="index.html" aria-label="BONE, home">${wordmark('solid', 'BONE')}</a>
+    <a class="nav-logo" href="index.html" aria-label="BONE, home">${mark('', '')}</a>
     <div class="nav-side end">${NAV_R.map(link).join('')}
       <a class="nav-cta" href="preorder.html"${current === 'preorder.html' ? ' aria-current="page"' : ''}>Pre-order <span class="count" data-count></span></a>
       <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
@@ -49,7 +50,7 @@ export function nav(current) {
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-theme="red">
   <div class="menu-in">
     <div>
-      <div class="menu-word">${wordmark('', 'BONE')}</div>
+      <div class="menu-word">${mark('', '')}</div>
       <div class="menu-small">
         ${ROBOTS.map((r) => `<a href="robot-${r.slug}.html">${esc(r.name)} ${arrow}</a>`).join('')}
         <a href="support.html">Support ${arrow}</a><a href="credits.html">Photo credits ${arrow}</a><a href="privacy.html">Privacy ${arrow}</a>
@@ -89,7 +90,7 @@ export function footer() {
       <div><span class="meta">Next to ship</span><b>BONE Mini, winter 2026</b></div>
       <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
     </div>
-    <div class="foot-word" aria-hidden="true">${wordmark('', '')}</div>
+    <div class="foot-sign">${mark('', '')}<p class="foot-line">Robots that live quietly at home.</p><a class="btn chip red" href="preorder.html">Reserve free<i>${arrow}</i></a></div>
     <div class="foot-bottom">
       <p>© ${SITE.year} BONE. A design concept by <a href="https://github.com/denysovski" rel="noopener">denysovski</a>. Specs are design targets.</p>
       <a class="tlink" href="#top" data-top><span>Back to top</span></a>
@@ -129,7 +130,13 @@ ${schema ? `<script type="application/ld+json">${schema}</script>` : ''}
 ${scripts.map((s) => `<script src="assets/js/${s}?v=${ver('js/' + s)}" defer></script>`).join('\n')}
 </head>
 <body id="top">
-${loader ? `<div class="loader" data-loader aria-hidden="true">${wordmark('', '')}<p class="meta">Waking up</p><div class="bar"><i></i></div></div>` : ''}
+${loader ? `<div class="loader" data-loader aria-hidden="true">
+  <div class="l-half l-top"></div><div class="l-half l-bot"></div>
+  <span class="l-axis l-x"></span><span class="l-axis l-y"></span>
+  <div class="l-mark">${mark('', '')}<span class="l-scan"></span></div>
+  <p class="meta l-left">Home robots<br>Prague</p><p class="meta l-right">Waking up<br><span data-l-pct>Systems check</span></p>
+  <div class="bar"><i></i></div>
+</div>` : ''}
 ${nav(file)}
 <main id="main">
 ${body}

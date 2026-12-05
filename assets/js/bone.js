@@ -46,13 +46,22 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const paths = $$('path', loader);
-      paths.forEach((p) => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); });
+      const q = (x) => $(x, loader), m = q('.l-mark'), eye = q('.mark-eye'), scan = q('.l-scan');
+      gsap.set(m, { clipPath: 'inset(100% 0 0 0)' });
       firstRun = new Promise((done) => {
-        gsap.timeline({ onComplete: () => { loader.remove(); lenis?.start(); done(); } })
-          .to(paths, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut', stagger: .05 })
-          .to($('.bar i', loader), { scaleX: 1, duration: 1.5, ease: 'power2.inOut' }, 0)
-          .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: .9, ease: 'expo.inOut' }, '+=.15');
+        gsap.timeline({ defaults: { ease: 'expo.inOut' }, onComplete: () => { loader.remove(); lenis?.start(); done(); } })
+          .to([q('.l-x'), q('.l-y')], { scale: 1, duration: .9, stagger: .1 })
+          .to(m, { clipPath: 'inset(0% 0 0 0)', duration: .8 }, .35)
+          .from(q('.mark'), { scale: .7, duration: 1 }, .35)
+          .fromTo(scan, { top: '0%', opacity: 1 }, { top: '100%', duration: .7, ease: 'power2.inOut' }, .9)
+          .set(scan, { opacity: 0 })
+          .fromTo(eye, { x: -16 }, { x: 0, duration: .6, ease: 'power3.out' }, 1.1)
+          .to(q('.bar i'), { scaleX: 1, duration: 1.5, ease: 'power2.inOut' }, .2)
+          .from([q('.l-left'), q('.l-right')], { opacity: 0, y: 8, duration: .6, ease: 'power2.out', stagger: .08 }, .4)
+          .to([q('.l-x'), q('.l-y'), q('.meta.l-left'), q('.meta.l-right'), q('.bar')], { opacity: 0, duration: .3, ease: 'none' }, 1.9)
+          .to(m, { scale: .6, opacity: 0, duration: .5, ease: 'power3.in' }, 1.9)
+          .to(q('.l-top'), { yPercent: -100, duration: .9 }, 2.05)
+          .to(q('.l-bot'), { yPercent: 100, duration: .9 }, 2.05);
       });
     }
   }
@@ -157,9 +166,10 @@
   const zoom = $('[data-zoom]');
   if (zoom && !reduce) {
     const word = $('[data-zoom-word]', zoom), under = $('[data-zoom-under]', zoom);
-    gsap.set(word, { transformOrigin: `${(174 + 2) / 476 * 100}% 50%` }); // centre of the O
+    const origin = () => { const o = $('[data-zoom-o]', word); gsap.set(word, { transformOrigin: `${o.offsetLeft + o.offsetWidth / 2}px ${o.offsetTop + o.offsetHeight * .5}px` }); };
+    origin(); document.fonts?.ready.then(origin); addEventListener('resize', origin); // the centre of the O
     gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: true } })
-      .to(word, { scale: 46, ease: 'power3.in', duration: 1 })
+      .to(word, { scale: 60, ease: 'power3.in', duration: 1 })
       .to(under, { opacity: 1, ease: 'none', duration: .3 }, .42)
       .to(word, { opacity: 0, duration: .15 }, .62)
       .from($('img', under), { scale: 1.3, ease: 'none', duration: .58 }, .42);

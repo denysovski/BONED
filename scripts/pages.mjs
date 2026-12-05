@@ -1,5 +1,5 @@
 // Page bodies. Copy follows ProUI: short headings, real facts only, nothing invented about people or customers.
-import { IMG, ROBOTS, SITE, esc, eur, img, wordmark, arrow, plus, chip } from './lib.mjs';
+import { IMG, ROBOTS, SITE, esc, eur, img, arrow, plus, chip } from './lib.mjs';
 
 const R = Object.fromEntries(ROBOTS.map((r) => [r.slug, r]));
 const lines = (...l) => l.map((x) => `<span class="rise-line"><span>${x}</span></span>`).join('');
@@ -34,7 +34,7 @@ export const home = () => ({
 <section class="zoom" data-zoom data-theme="dark" aria-label="Three robots, one system">
   <div class="zoom-pin">
     <div class="zoom-under" data-zoom-under>${img('group', { w: 2000, ratio: 16 / 9, alt: '', sizes: '100vw' })}<p class="h-2">Three robots. One quiet system.</p></div>
-    <div class="zoom-word" data-zoom-word aria-hidden="true">${wordmark('', '')}</div>
+    <p class="zoom-word" data-zoom-word aria-hidden="true"><span>B</span><span data-zoom-o>O</span><span>N</span><span>E</span></p>
   </div>
 </section>
 
