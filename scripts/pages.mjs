@@ -41,7 +41,7 @@ export const home = () => ({
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-line">The robots</h2><p class="lead">Pick the one your home needs. Each works alone and all three work together.</p></div>
     <ul class="index" data-index>
-      ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">${esc(r.kind)}<br>${esc(r.stats[0][0])} ${esc(r.stats[0][1])} ${esc(r.stats[0][2].toLowerCase())}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
+      ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">${esc(r.kind)}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
   <div class="follow" data-follow-card aria-hidden="true"><img alt="" src="${imgUrlFor('chest')}" width="600" height="750"></div>
