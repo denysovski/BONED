@@ -8,12 +8,17 @@
 
 A pre-order store for three home robots: big Swiss type, black and signal red, greyscale photography, GSAP motion and Lenis scrolling. Plain HTML, CSS and JavaScript, no framework.
 
-[**Open the live site**](https://denysovski.github.io/BONED/) &nbsp;·&nbsp; [Robots](https://denysovski.github.io/BONED/robots.html) &nbsp;·&nbsp; [BONE One](https://denysovski.github.io/BONED/robot-one.html) &nbsp;·&nbsp; [Pre-order](https://denysovski.github.io/BONED/preorder.html)
+[**Open the live site**](https://denysovski.github.io/BONED/) &nbsp;·&nbsp; [Robots](https://denysovski.github.io/BONED/robots.html) &nbsp;·&nbsp; [BONE One](https://denysovski.github.io/BONED/robot-one.html) &nbsp;·&nbsp; [Technology](https://denysovski.github.io/BONED/technology.html) &nbsp;·&nbsp; [Pre-order](https://denysovski.github.io/BONED/preorder.html)
 
 ![GSAP](https://img.shields.io/badge/GSAP%20%2B%20ScrollTrigger%20%2B%20Flip-000000?style=flat-square&labelColor=000000&logo=greensock&logoColor=white)
 ![Lenis](https://img.shields.io/badge/Lenis-smooth%20scroll-000000?style=flat-square&labelColor=000000)
 ![No framework](https://img.shields.io/badge/framework-none-000000?style=flat-square&labelColor=000000)
-![ProUI](https://img.shields.io/badge/built%20with-ProUI-fb1515?style=flat-square&labelColor=000000)
+![Accessibility](https://img.shields.io/badge/axe-0%20issues-000000?style=flat-square&labelColor=000000)
+![ProUI](https://img.shields.io/badge/built%20with-ProUI-e00b0b?style=flat-square&labelColor=000000)
+
+<br>
+
+![Home](docs/screens/01-hero.jpg)
 
 </div>
 
@@ -26,10 +31,10 @@ A pre-order store for three home robots: big Swiss type, black and signal red, g
 | **The store** | Three robots: **BONE One** (humanoid, €18,900), **BONE Arm** (counter-top arm, €4,900) and **BONE Mini** (companion, €1,290). Reserving is free: no card, no deposit. |
 | **Pages** | Home, Robots with filter and comparison, three product pages, Technology, Company with roadmap, Support, Pre-order, Privacy, Terms, Photo credits and 404. |
 | **Pre-order** | Three steps with a live summary, finish picker, inline errors, a draft that survives a reload, no double submit and a reservation code. The nav chip counts your reservations. |
-| **Navigation** | A centred pill with the wordmark in the middle. It docks smaller on scroll, hides on the way down and turns light or dark with the section under it. *Menu* opens a full-screen red system screen. |
-| **Motion** | Lines rise, words ink in, the page zooms through the O of the wordmark, BONE One turns in 3D with callouts, a day scrolls sideways, a sticky picture wipes between steps, bento cards grow into sheets, a drag viewer, a 3D ring of details and column page transitions. |
+| **Navigation** | A centred pill with the wordmark in the middle. It docks on scroll, hides on the way down and turns light or dark with the section under it. *Menu* opens a full-screen red system screen. |
+| **Motion** | Lines rise, words ink in, a zoom through the O of the wordmark, a 3D turn with callouts, a sideways day, a sticky picture that wipes, cards that grow into sheets, a drag viewer, a 3D ring, a rebus headline and column page transitions. |
 | **Sound** | Off by default. A switch in the footer turns on short interface sounds named after Bencho's set. |
-| **Quality** | Reduced motion respected everywhere, keyboard and focus throughout, AA contrast, CSP on every page, no cookies, no tracking, ProUI design and security scans in CI. |
+| **Quality** | Reduced motion respected, keyboard and focus throughout, AA contrast (axe: 0 issues), CSP on every page, no cookies, no tracking, ProUI design and security scans in CI. |
 
 ---
 
@@ -37,23 +42,47 @@ A pre-order store for three home robots: big Swiss type, black and signal red, g
 
 | | |
 |---|---|
-| **Hero.** A dark frame on a photo, three lines of type and the robot turning gently toward the pointer. | **Zoom through the O.** The outlined wordmark grows until you pass through its O into the next photo. |
-| **The robots.** A ruled index; on desktop a photo follows the pointer. | **Turn.** BONE One rotates through 180° in depth while its specs arrive around it. |
-| **A day with BONE One.** Five moments of a Tuesday, scrolled sideways. | **Built to be trusted.** Bento cards that grow into detail sheets. |
-| **How pre-orders work.** A sticky picture wipes as each step comes into focus. | **Newsletter and footer.** Red sign-up, live Prague clock, status, sound switch and the giant wordmark. |
+| ![Zoom](docs/screens/02-zoom.jpg) **Zoom through the O.** The outlined wordmark grows until you pass through its O. | ![Three robots](docs/screens/03-zoom-photo.jpg) **Three robots. One quiet system.** The photo waiting behind the letter. |
+| ![Robots](docs/screens/04-index.jpg) **The robots.** A ruled index; on desktop a photo follows the pointer. | ![Turn](docs/screens/05-turn.jpg) **Turn.** BONE One rotates in depth while its specs arrive around it. |
+| ![Day](docs/screens/06-day.jpg) **A day with BONE One.** Five moments of a Tuesday, scrolled sideways with parallax inside each photo. | ![Bento](docs/screens/07-bento.jpg) **Built to be trusted.** Bento cards that grow into detail sheets. |
+| ![Steps](docs/screens/08-steps.jpg) **How pre-orders work.** A sticky picture wipes as each step comes into focus. | ![Newsletter](docs/screens/09-newsletter.jpg) **Hear first when it ships.** The red newsletter block. |
+
+![Footer](docs/screens/10-footer.jpg)
+**Footer.** Newsletter, four link columns, live status, a Prague clock, the sound switch and the giant outlined wordmark.
+
+---
 
 ## Store
 
 | | |
 |---|---|
-| **Robots.** Filter by kind with a Flip animation, then compare side by side. | **Product page.** Line drawing with dimensions, key numbers, drag viewer, finishes and specifications, with a reserve bar that stays in reach. |
-| **Pre-order.** Robot, details, review; the summary follows you and *Due today* stays €0. | **Menu.** The red system screen with large links and quick links. |
+| ![Robots](docs/screens/11-robots.jpg) **Robots.** Filter by kind with a Flip animation; every card tilts in 3D under the pointer. | ![Compare](docs/screens/12-compare.jpg) **Compare.** The numbers side by side, stacked into rows on phones. |
+| ![Product](docs/screens/13-product.jpg) **Product page.** Full-bleed hero with parallax and a reserve bar that stays in reach. | ![Drawing](docs/screens/14-drawing.jpg) **Line drawing.** Dimensions in the manner of a technical sheet. |
+| ![Viewer](docs/screens/15-viewer.jpg) **Look around.** Drag, use the arrow keys or the tabs to turn between views. | ![Finishes](docs/screens/16-finishes.jpg) **Three finishes.** The photo wipes to the chosen finish, and the choice travels to the checkout. |
+
+![Checkout](docs/screens/17-checkout.jpg)
+**Pre-order.** Robot, details, review. The summary follows you and *Due today* stays €0.
+
+---
+
+## Technology, company and menu
+
+| | |
+|---|---|
+| ![Technology](docs/screens/18-technology.jpg) **Rebus headline.** Words, small photos, an icon and outlined words in one line. | ![Roadmap](docs/screens/19-roadmap.jpg) **Roadmap.** A red line fills as you read the planned dates. |
+
+![Menu](docs/screens/20-menu.jpg)
+**Menu.** The red system screen with large links, quick links and the bar with *Close* on top.
+
+## Phones
+
+![Phones](docs/screens/24-mobile.jpg)
 
 ---
 
 ## Built with ProUI
 
-The site follows the [ProUI](https://github.com/denysovski/ProUI) workflow: brief and decisions in [`proui/DECISIONS.md`](proui/DECISIONS.md), product in [`PRODUCT.md`](PRODUCT.md), design system in [`DESIGN.md`](DESIGN.md), security notes in [`proui/SECURITY.md`](proui/SECURITY.md). Style: **MODERN SWISS** on a dark field. Effects are rebuilt from ProUI's studio set (zoom through text, hover index, horizontal case, timeline steps, morphing dialog, orbit ring, rebus headline, page transitions).
+The site follows the [ProUI](https://github.com/denysovski/ProUI) workflow: decisions in [`proui/DECISIONS.md`](proui/DECISIONS.md), product in [`PRODUCT.md`](PRODUCT.md), design system in [`DESIGN.md`](DESIGN.md), security notes in [`proui/SECURITY.md`](proui/SECURITY.md). Style: **MODERN SWISS** on a dark field.
 
 ## Run it
 
@@ -69,11 +98,10 @@ npm run check      # fails if the built pages are not up to date with the source
 | [`src/data`](src/data) | Robots and photos as JSON |
 | [`scripts`](scripts) | The build, page bodies and the image renderer |
 | Root `*.html`, [`assets`](assets) | The built site, served by GitHub Pages from `main` |
-
-GitHub Pages serves the built pages from `main` (Settings → Pages → Deploy from a branch, root).
+| [`docs/screens`](docs/screens) | The screenshots in this README |
 
 ## Credits
 
-Photos from [Unsplash](https://unsplash.com) by [mrsunburnt](https://unsplash.com/@mrsunburnt), [wesleyshen](https://unsplash.com/@wesleyshen), [asecasvik](https://unsplash.com/@asecasvik), [geraltyichen](https://unsplash.com/@geraltyichen), [tommaomaoer](https://unsplash.com/@tommaomaoer), [gabrielemalaspina](https://unsplash.com/@gabrielemalaspina), [dilip_28](https://unsplash.com/@dilip_28), [possessedphotography](https://unsplash.com/@possessedphotography), [enchantedtools](https://unsplash.com/@enchantedtools) and [cashmacanaya](https://unsplash.com/@cashmacanaya), shown in greyscale. Full list on the [credits page](https://denysovski.github.io/BONED/credits.html). Type: Inter Tight and Geist Mono (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
+Photos from [Unsplash](https://unsplash.com) by [mrsunburnt](https://unsplash.com/@mrsunburnt), [wesleyshen](https://unsplash.com/@wesleyshen), [asecasvik](https://unsplash.com/@asecasvik), [geraltyichen](https://unsplash.com/@geraltyichen), [tommaomaoer](https://unsplash.com/@tommaomaoer), [gabrielemalaspina](https://unsplash.com/@gabrielemalaspina), [dilip_28](https://unsplash.com/@dilip_28), [possessedphotography](https://unsplash.com/@possessedphotography), [enchantedtools](https://unsplash.com/@enchantedtools) and [cashmacanaya](https://unsplash.com/@cashmacanaya), shown in greyscale. Type: Inter Tight and Geist Mono (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
 
 BONE is a design concept. Specs and prices are design targets; forms check what you type but send nothing.
