@@ -34,7 +34,15 @@
   const updateCount = () => { let n = 0; try { n = JSON.parse(localStorage.getItem('bone-reservations') || '[]').length; } catch {} $$('[data-count]').forEach((c) => (c.textContent = n ? String(n) : '')); };
   updateCount(); window.BoneCount = updateCount;
 
-  // Preloader: once per visit, only on a full load of the home page.
+  // Preloader: once per visit, only on a full load of the home page. It waits for what the first screen really
+  // needs (the hero photos and the font), never less than a beat so the mark reads, never more than 3.2 s. The hero
+  // starts to rise while the two halves part, so the hand-over has no dead frame.
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const imgReady = (im, max) => new Promise((r) => {
+    if (!im || (im.complete && im.naturalWidth)) return r();
+    const t = setTimeout(r, max), f = () => { clearTimeout(t); r(); };
+    im.addEventListener('load', f, { once: true }); im.addEventListener('error', f, { once: true });
+  });
   const loader = $('[data-loader]');
   let firstRun = Promise.resolve();
   if (loader) {
@@ -42,22 +50,31 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), m = q('.l-mark'), eye = q('.mark-eye'), scan = q('.l-scan');
+      const q = (x) => $(x, loader), m = q('.l-mark'), eye = q('.mark-eye'), scan = q('.l-scan'), bar = q('.bar i');
+      const crit = $$('.hero img'); let got = 0;
+      const tick = () => { gsap.to(bar, { scaleX: .12 + .88 * (++got / (crit.length + 1)), duration: .5, ease: 'power3.out', overwrite: true }); }; // no return: a killed tween never resolves
+      const assets = Promise.all([...crit.map((im) => imgReady(im, 3000).then(tick)), (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick)]);
       gsap.set(m, { clipPath: 'inset(100% 0 0 0)' });
+      gsap.timeline({ defaults: { ease: 'expo.inOut' } })
+        .to([q('.l-x'), q('.l-y')], { scale: 1, duration: .8, stagger: .08 })
+        .to(m, { clipPath: 'inset(0% 0 0 0)', duration: .7 }, .25)
+        .from(q('.mark'), { scale: .7, duration: .9 }, .25)
+        .from([q('.l-left'), q('.l-right')], { opacity: 0, y: 8, duration: .5, ease: 'power2.out', stagger: .06 }, .3)
+        .fromTo(eye, { x: -16 }, { x: 0, duration: .5, ease: 'power3.out' }, .8);
       firstRun = new Promise((done) => {
-        gsap.timeline({ defaults: { ease: 'expo.inOut' }, onComplete: () => { loader.remove(); lenis?.start(); done(); } })
-          .to([q('.l-x'), q('.l-y')], { scale: 1, duration: .9, stagger: .1 })
-          .to(m, { clipPath: 'inset(0% 0 0 0)', duration: .8 }, .35)
-          .from(q('.mark'), { scale: .7, duration: 1 }, .35)
-          .fromTo(scan, { top: '0%', opacity: 1 }, { top: '100%', duration: .7, ease: 'power2.inOut' }, .9)
-          .set(scan, { opacity: 0 })
-          .fromTo(eye, { x: -16 }, { x: 0, duration: .6, ease: 'power3.out' }, 1.1)
-          .to(q('.bar i'), { scaleX: 1, duration: 1.5, ease: 'power2.inOut' }, .2)
-          .from([q('.l-left'), q('.l-right')], { opacity: 0, y: 8, duration: .6, ease: 'power2.out', stagger: .08 }, .4)
-          .to([q('.l-x'), q('.l-y'), q('.l-left'), q('.l-right'), q('.bar')], { opacity: 0, duration: .3, ease: 'none' }, 1.9)
-          .to(m, { scale: .6, opacity: 0, duration: .5, ease: 'power3.in' }, 1.9)
-          .to(q('.l-top'), { yPercent: -100, duration: .9 }, 2.05)
-          .to(q('.l-bot'), { yPercent: 100, duration: .9 }, 2.05);
+        Promise.race([Promise.all([assets, wait(1100)]), wait(3200)]).then(() => {
+          const finish = () => { lenis?.start(); done(); };
+          gsap.to(bar, { scaleX: 1, duration: .3, ease: 'power2.out', overwrite: true });
+          gsap.timeline({ defaults: { ease: 'expo.inOut' }, onComplete: () => loader.remove() })
+            .fromTo(scan, { top: '0%', opacity: 1 }, { top: '100%', duration: .5, ease: 'power2.inOut' }, 0)
+            .set(scan, { opacity: 0 })
+            .to([q('.l-x'), q('.l-y'), q('.l-left'), q('.l-right'), q('.bar')], { opacity: 0, duration: .3, ease: 'none' }, .3)
+            .to(m, { scale: .6, opacity: 0, duration: .4, ease: 'power3.in' }, .3)
+            .to(q('.l-top'), { yPercent: -100, duration: .85 }, .55)
+            .to(q('.l-bot'), { yPercent: 100, duration: .85 }, .55)
+            .add(finish, .65);
+          setTimeout(finish, 1600); setTimeout(() => loader.remove(), 2600); // throttled frames never hold the page
+        });
       });
     }
   }
@@ -181,97 +198,61 @@
   let cleanups = [], mm = null;
   const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); cleanups.push(() => t.removeEventListener(ev, fn, o)); };
 
-  function initPage(first = false) {
-    mm = gsap.matchMedia();
-    const main = $('#main');
+  let gen = 0;
+  const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 120 }) : (f) => setTimeout(f, 16);
+
+  // A page starts in two parts: what the first screen needs runs at once, everything else runs in small slices
+  // when the browser is idle, so the first frames never wait on work for sections far below. The returned promise
+  // settles when all of it is in place. `gate` is when the page may start to move: after the preloader, or as the
+  // route cover leaves.
+  function initPage(gate = Promise.resolve()) {
+    const my = ++gen; mm = gsap.matchMedia();
+    const main = $('#main'), tasks = [], task = (f) => tasks.push(f);
+    gate = gate.then(() => imgReady($('.hero-robot img, .p-hero img', main), 900)); // the first picture is there before the page moves
+    $$('img').forEach((i) => i.complete && i.naturalWidth && i.classList.add('is-in'));
 
     // Nav colour follows the section under it.
     $$('[data-theme]', main).filter((s) => !s.closest('dialog')).forEach((s) => ScrollTrigger.create({
-      trigger: s, start: 'top 40px', end: 'bottom 40px', onToggle: (self) => self.isActive && setTheme(s.dataset.theme),
+      trigger: s, start: 'top 40px', end: 'bottom 40px', refreshPriority: -1, onToggle: (self) => self.isActive && setTheme(s.dataset.theme),
     }));
-    ScrollTrigger.create({ trigger: 'footer', start: 'top 40px', onToggle: (self) => self.isActive && setTheme('dark') });
+    ScrollTrigger.create({ trigger: 'footer', start: 'top 40px', refreshPriority: -1, onToggle: (self) => self.isActive && setTheme('dark') });
     setTheme($('[data-theme]', main)?.dataset.theme || 'dark');
 
-    // Headlines rise line by line.
-    const rise = () => $$('[data-rise]', main).forEach((h) => {
+    // Headlines rise line by line, with a slight lean that straightens as they land.
+    $$('[data-rise]', main).forEach((h) => {
       const l = $$('.rise-line > span', h); if (!l.length || reduce) return;
-      gsap.from(l, { yPercent: 110, duration: 1.1, stagger: .07, scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+      ScrollTrigger.create({ trigger: h, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() =>
+        gsap.fromTo(l, { yPercent: 110, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 1.2, stagger: .08, ease: 'expo.out' })) });
     });
 
-    // Words ink in with scroll.
-    if (!reduce) $$('[data-fill]', main).forEach((el) => {
-      const walk = (node, dim) => [...node.childNodes].flatMap((n) => {
-        if (n.nodeType === 3) return n.textContent.split(/(\s+)/).filter(Boolean).map((w) => { if (/^\s+$/.test(w)) return document.createTextNode(w); const s = document.createElement('span'); s.className = 'w' + (dim ? ' w-dim' : ''); s.textContent = w; return s; });
-        const c = n.cloneNode(false); c.append(...walk(n, true)); return [c];
+    // First screen: the hero photo opens from below, the background settles, the small print follows.
+    const hero = $('.hero', main), ph = $('.p-hero', main);
+    if (hero && !reduce) {
+      const bgWrap = $('.hero-bg', hero), bg = $('img', bgWrap), rob = $('.hero-robot', hero), robImg = $('img', rob), bits = $$('.hero-top > *, .hero-foot > *, .hero-stat', hero);
+      gate.then(() => {
+        [bgWrap, rob, ...bits].forEach((e) => e.classList.add('rv-on'));
+        gsap.timeline({ defaults: { ease: 'expo.out' } })
+          .fromTo(bgWrap, { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 0)
+          .fromTo(bg, { scale: 1.3 }, { scale: 1.08, duration: 2.4 }, 0)
+          .fromTo(rob, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, .1)
+          .fromTo(robImg, { scale: 1.25, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 2 }, .2)
+          .fromTo(bits, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1, stagger: .06 }, .7)
+          .add(() => gsap.set(rob, { clearProps: 'clipPath' }));
       });
-      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-      el.replaceChildren(...walk(el, false));
-      gsap.fromTo($$('.w', el), { opacity: .18 }, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
-    });
-
-    // Hero: depth on pointer, settle on load, drift on scroll.
-    const stage = $('[data-tilt-stage]', main);
-    if (stage && !reduce) {
-      const robot = $('[data-depth]', stage), bg = $('.hero-bg img', main);
-      (first ? firstRun : Promise.resolve()).then(() => {
-        gsap.from(robot, { scale: 1.1, opacity: 0, duration: 1.6 });
-        gsap.from(stage, { scale: .97, duration: 1.4 });
-        gsap.from($$('[data-hero-stat] > *', main), { opacity: 0, y: 12, stagger: .06, delay: .3 });
-        rise();
-      });
-      gsap.to(bg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to(robot, { yPercent: 10, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      if (fine) {
-        const rx = gsap.quickTo(robot, 'rotationY', { duration: 1.2, ease: 'power3' }), ry = gsap.quickTo(robot, 'rotationX', { duration: 1.2, ease: 'power3' }), mx = gsap.quickTo(robot, 'x', { duration: 1.2, ease: 'power3' });
-        stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; rx(x * 10); ry(-y * 6); mx(x * -24); });
-        stage.addEventListener('pointerleave', () => { rx(0); ry(0); mx(0); });
-      }
-    } else (first ? firstRun : Promise.resolve()).then(rise);
-
-    // Zoom through the O.
-    const zoom = $('[data-zoom]', main);
-    if (zoom && !reduce) {
-      const word = $('[data-zoom-word]', zoom), under = $('[data-zoom-under]', zoom);
-      const origin = () => { const o = $('[data-zoom-o]', word); gsap.set(word, { transformOrigin: `${o.offsetLeft + o.offsetWidth / 2}px ${o.offsetTop + o.offsetHeight * .5}px` }); };
-      origin(); document.fonts?.ready.then(origin); on(window, 'resize', origin);
-      gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6 } })
-        .to(word, { scale: 60, ease: 'power3.in', duration: 1 })
-        .to(under, { opacity: 1, ease: 'none', duration: .3 }, .42)
-        .to(word, { opacity: 0, duration: .15 }, .62)
-        .from($('img', under), { scale: 1.3, ease: 'none', duration: .58 }, .42);
-    }
-
-    // Robot index: a photo follows the pointer.
-    const card = $('[data-follow-card]', main);
-    if (card && fine && !reduce) {
-      const im = $('img', card), xTo = gsap.quickTo(card, 'x', { duration: .6, ease: 'power3' }), yTo = gsap.quickTo(card, 'y', { duration: .6, ease: 'power3' });
-      $$('[data-follow]', main).forEach((a) => {
-        a.addEventListener('pointerenter', () => { im.src = a.dataset.follow; gsap.to(card, { opacity: 1, scale: 1, rotation: -3, duration: .5 }); });
-        a.addEventListener('pointerleave', () => gsap.to(card, { opacity: 0, scale: .85, rotation: 0, duration: .4 }));
-        a.addEventListener('pointermove', (e) => { xTo(e.clientX + 40); yTo(e.clientY); });
+    } else if (ph && !reduce) {
+      const w = $('.bgimg', ph), im = $('img', w), lead = $('.lead', ph);
+      gate.then(() => {
+        [w, lead].forEach((e) => e?.classList.add('rv-on'));
+        gsap.timeline({ defaults: { ease: 'expo.out' } })
+          .fromTo(w, { opacity: 0, clipPath: 'inset(14% 18% 14% 18% round 28px)' }, { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.6, ease: 'expo.inOut' }, 0)
+          .fromTo(im, { scale: 1.45 }, { scale: 1.18, duration: 2.2 }, 0)
+          .fromTo(lead, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1 }, .75)
+          .add(() => gsap.set(w, { clearProps: 'clipPath' }));
       });
     }
 
-    // Turn: the robot rotates with scroll, callouts arrive around it.
-    const turn = $('[data-turn]', main);
-    if (turn && !reduce) {
-      const st = $('[data-turn-stage]', turn), calls = $$('[data-callout]', turn);
-      const place = () => calls.forEach((c) => gsap.set(c, { left: '50%', top: '50%', xPercent: +c.dataset.x < 0 ? -100 : 0, x: (+c.dataset.x / 100) * Math.min(innerWidth * .5, 560), y: (+c.dataset.y / 100) * innerHeight }));
-      place(); on(window, 'resize', place);
-      gsap.timeline({ scrollTrigger: { trigger: turn, start: 'top top', end: 'bottom bottom', scrub: 1 } })
-        .fromTo(st, { rotationY: -24, rotationX: 8, scale: .86 }, { rotationY: 180, rotationX: -4, scale: 1, ease: 'none', duration: 1 })
-        .to(calls, { opacity: 1, stagger: .08, duration: .12, ease: 'none' }, .25)
-        .to($('.turn-word .h-mega', turn), { xPercent: -18, ease: 'none', duration: 1 }, 0);
-    }
-
-    // Numbers count up once.
-    if (!reduce) $$('[data-count-to]', main).forEach((b) => {
-      const end = parseFloat(b.dataset.countTo), dec = (b.dataset.countTo.split('.')[1] || '').length;
-      if (!end) return;
-      const o = { v: 0 }; b.textContent = (0).toFixed(dec);
-      gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true }, onUpdate: () => (b.textContent = o.v.toFixed(dec)) });
-    });
-
+    // Pinned sections first, top to bottom, so every trigger below them measures the page with its pins in place.
+    task(() => {
     // Sideways sections on wide screens.
     mm.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
       const day = $('[data-day]', main), track = $('[data-day-track]', main);
@@ -286,10 +267,93 @@
         gsap.to(ht, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } });
       }
     });
+    });
 
+    task(() => {
+    // Words ink in with scroll.
+    if (!reduce) $$('[data-fill]', main).forEach((el) => {
+      const walk = (node, dim) => [...node.childNodes].flatMap((n) => {
+        if (n.nodeType === 3) return n.textContent.split(/(\s+)/).filter(Boolean).map((w) => { if (/^\s+$/.test(w)) return document.createTextNode(w); const s = document.createElement('span'); s.className = 'w' + (dim ? ' w-dim' : ''); s.textContent = w; return s; });
+        const c = n.cloneNode(false); c.append(...walk(n, true)); return [c];
+      });
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      el.replaceChildren(...walk(el, false));
+      gsap.fromTo($$('.w', el), { opacity: .18 }, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    });
+    });
+
+    // Hero depth: drift on scroll, turn towards the pointer.
+    task(() => {
+      const stage = $('[data-tilt-stage]', main);
+      if (!stage || reduce) return;
+      const robot = $('[data-depth]', stage), bg = $('.hero-bg img', main);
+      gsap.to(bg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to(robot, { yPercent: 10, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      if (fine) {
+        const rx = gsap.quickTo(robot, 'rotationY', { duration: 1.2, ease: 'power3' }), ry = gsap.quickTo(robot, 'rotationX', { duration: 1.2, ease: 'power3' }), mx = gsap.quickTo(robot, 'x', { duration: 1.2, ease: 'power3' });
+        stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; rx(x * 10); ry(-y * 6); mx(x * -24); });
+        stage.addEventListener('pointerleave', () => { rx(0); ry(0); mx(0); });
+      }
+    });
+
+    task(() => {
+    // Zoom through the O.
+    const zoom = $('[data-zoom]', main);
+    if (zoom && !reduce) {
+      const word = $('[data-zoom-word]', zoom), under = $('[data-zoom-under]', zoom);
+      const origin = () => { const o = $('[data-zoom-o]', word); gsap.set(word, { transformOrigin: `${o.offsetLeft + o.offsetWidth / 2}px ${o.offsetTop + o.offsetHeight * .5}px` }); };
+      origin(); document.fonts?.ready.then(origin); on(window, 'resize', origin);
+      gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6 } })
+        .to(word, { scale: 60, ease: 'power3.in', duration: 1 })
+        .to(under, { opacity: 1, ease: 'none', duration: .3 }, .42)
+        .to(word, { opacity: 0, duration: .15 }, .62)
+        .from($('img', under), { scale: 1.3, ease: 'none', duration: .58 }, .42);
+    }
+    });
+
+    task(() => {
+    // Robot index: a photo follows the pointer.
+    const card = $('[data-follow-card]', main);
+    if (card && fine && !reduce) {
+      const im = $('img', card), xTo = gsap.quickTo(card, 'x', { duration: .6, ease: 'power3' }), yTo = gsap.quickTo(card, 'y', { duration: .6, ease: 'power3' });
+      $$('[data-follow]', main).forEach((a) => {
+        a.addEventListener('pointerenter', () => { im.src = a.dataset.follow; gsap.to(card, { opacity: 1, scale: 1, rotation: -3, duration: .5 }); });
+        a.addEventListener('pointerleave', () => gsap.to(card, { opacity: 0, scale: .85, rotation: 0, duration: .4 }));
+        a.addEventListener('pointermove', (e) => { xTo(e.clientX + 40); yTo(e.clientY); });
+      });
+    }
+    });
+
+    task(() => {
+    // Turn: the robot rotates with scroll, callouts arrive around it.
+    const turn = $('[data-turn]', main);
+    if (turn && !reduce) {
+      const st = $('[data-turn-stage]', turn), calls = $$('[data-callout]', turn);
+      const place = () => calls.forEach((c) => gsap.set(c, { left: '50%', top: '50%', xPercent: +c.dataset.x < 0 ? -100 : 0, x: (+c.dataset.x / 100) * Math.min(innerWidth * .5, 560), y: (+c.dataset.y / 100) * innerHeight }));
+      place(); on(window, 'resize', place);
+      gsap.timeline({ scrollTrigger: { trigger: turn, start: 'top top', end: 'bottom bottom', scrub: 1 } })
+        .fromTo(st, { rotationY: -24, rotationX: 8, scale: .86 }, { rotationY: 180, rotationX: -4, scale: 1, ease: 'none', duration: 1 })
+        .to(calls, { opacity: 1, stagger: .08, duration: .12, ease: 'none' }, .25)
+        .to($('.turn-word .h-mega', turn), { xPercent: -18, ease: 'none', duration: 1 }, 0);
+    }
+    });
+
+    task(() => {
+    // Numbers count up once.
+    if (!reduce) $$('[data-count-to]', main).forEach((b) => {
+      const end = parseFloat(b.dataset.countTo), dec = (b.dataset.countTo.split('.')[1] || '').length;
+      if (!end) return;
+      const o = { v: 0 }; b.textContent = (0).toFixed(dec);
+      gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true }, onUpdate: () => (b.textContent = o.v.toFixed(dec)) });
+    });
+    });
+
+    task(() => {
     // Parallax photos.
     if (!reduce) $$('[data-parallax] img', main).forEach((im) => gsap.fromTo(im, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: im.closest('[data-parallax]'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    });
 
+    task(() => {
     // Bento cards open into a sheet that grows out of them.
     $$('[data-sheet]', main).forEach((b) => b.addEventListener('click', () => {
       const d = $(`[data-sheet-for="${b.dataset.sheet}"]`, main); if (!d) return;
@@ -305,7 +369,9 @@
       d.addEventListener('click', (e) => { if (e.target === d) close(); });
       d.addEventListener('close', () => { lenis?.start(); d._from?.focus({ preventScroll: true }); });
     });
+    });
 
+    task(() => {
     // Steps with a sticky picture.
     const steps = $('[data-steps]', main);
     if (steps) {
@@ -314,7 +380,9 @@
       set(0);
       items.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 60%', onToggle: (s) => s.isActive && set(i) }));
     }
+    });
 
+    task(() => {
     // Accordion with a measured height (no ScrollTrigger refresh, so the page never jumps).
     $$('[data-acc] details', main).forEach((d) => {
       const s = $('summary', d), a = $('.a', d);
@@ -325,7 +393,9 @@
         else { d.open = true; gsap.fromTo(a, { height: 0 }, { height: 'auto', duration: .55, ease: 'power3.out', clearProps: 'height' }); }
       });
     });
+    });
 
+    task(() => {
     // 3D tilt on cards (pointer only).
     if (fine && !reduce) $$('[data-tilt]', main).forEach((c) => {
       const rx = gsap.quickTo(c, 'rotationX', { duration: .8, ease: 'power3' }), ry = gsap.quickTo(c, 'rotationY', { duration: .8, ease: 'power3' });
@@ -333,7 +403,9 @@
       c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
       c.addEventListener('pointerleave', () => { rx(0); ry(0); });
     });
+    });
 
+    task(() => {
     // Shop filter with Flip.
     const filter = $('[data-filter]', main);
     if (filter) {
@@ -347,7 +419,9 @@
         const n = cards.filter((c) => !c.hidden).length; status.textContent = `${n} robot${n > 1 ? 's' : ''} shown`;
       });
     }
+    });
 
+    task(() => {
     // Product viewer: drag or arrow keys to turn between views.
     $$('[data-viewer]', main).forEach((v) => {
       const ims = $$('img', v), tabs = $$('[data-viewer-tabs] button', v.parentNode); let i = 0;
@@ -360,7 +434,9 @@
       const up = () => { x0 = null; v.classList.remove('is-drag'); }; v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
       v.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); } });
     });
+    });
 
+    task(() => {
     // Finishes: the photo wipes to the chosen one.
     const sw = $('[data-swatches]', main);
     if (sw) {
@@ -374,7 +450,9 @@
         if (buy) { const u = new URL(buy.href, location.href); u.searchParams.set('c', b.dataset.colour); buy.href = u.pathname.split('/').pop() + u.search; }
       });
     }
+    });
 
+    task(() => {
     // Roadmap line fills as you read.
     const tl = $('[data-timeline]', main);
     if (tl) {
@@ -383,7 +461,9 @@
       $$('li', tl).forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 60%', onEnter: () => li.classList.add('is-on'), onLeaveBack: () => li.classList.remove('is-on') }));
       if (!reduce) $$('li', tl).forEach((li, i) => gsap.from(li, { x: i % 2 ? 40 : -40, opacity: 0, duration: 1, scrollTrigger: { trigger: li, start: 'top 88%', once: true } }));
     }
+    });
 
+    task(() => {
     // Look closer: an infinite field of parts. Drag in any direction with momentum; tiles near the centre come
     // into focus; the page scroll drifts the field; a part opens into a sheet that grows out of its tile.
     const xg = $('[data-xg]', main);
@@ -413,6 +493,7 @@
       xg.addEventListener('wheel', (e) => { const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0); if (!dx) return; e.preventDefault(); x -= dx; render(); }, { passive: false });
       xg.addEventListener('keydown', (e) => { const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!k || e.target !== xg) return; e.preventDefault(); vx = k[0] * 16; vy = k[1] * 16; kick(); });
       if (!reduce) ScrollTrigger.create({ trigger: xg, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { y -= s.getVelocity() / 260; render(); } });
+      if (!reduce) { gsap.set(tiles, { opacity: 0 }); tiles.forEach((t) => t.classList.add('rv-on')); ScrollTrigger.create({ trigger: xg, start: 'top 85%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(tiles, { opacity: 1, duration: .9, ease: 'power2.out', stagger: { each: .025, from: 'center' }, clearProps: 'opacity' })) }); }
       // Open a part.
       const sheet = $('[data-xg-sheet]', main), sImg = $('[data-xg-img]', sheet);
       tiles.forEach((t) => t.addEventListener('click', (e) => {
@@ -430,11 +511,9 @@
       sheet.addEventListener('close', () => { lenis?.start(); sheet._from?.focus({ preventScroll: true }); });
       cleanups.push(() => cancelAnimationFrame(raf));
     }
+    });
 
-    // Rebus line pops in.
-    const rb = $('[data-rebus]', main);
-    if (rb && !reduce) gsap.from(rb.children, { y: 30, opacity: 0, scale: .9, stagger: .06, duration: .9, scrollTrigger: { trigger: rb, start: 'top 82%', once: true } });
-
+    task(() => {
     // Forms on the page.
     $$('[data-news]', main).forEach(bindNews);
     $$('select.input', main).forEach(enhanceSelect);
@@ -452,10 +531,96 @@
       });
     }
     $$('[data-reserve]', main).forEach((a) => a.addEventListener('click', () => sound('tap')));
+    });
 
+    // Things arrive as they scroll in (see reveals), and the pictures of the next sections load just ahead of you.
+    task(() => reveals(main, gate));
+    gate.then(() => imgReady($('.hero img, .p-hero img', main), 1500)).then(() => { if (my === gen) ahead(main); });
+
+    return new Promise((done) => {
+      const next = (dl) => {
+        if (my !== gen) return done();
+        do { const f = tasks.shift(); if (!f) { ScrollTrigger.refresh(); return done(); } try { f(); } catch (err) { console.error(err); } }
+        while (dl && dl.timeRemaining && dl.timeRemaining() > 8 && tasks.length);
+        idle(next);
+      };
+      idle(next);
+    });
+  }
+
+  // Load the pictures of a section before it scrolls into view, one section ahead at a time.
+  function ahead(main) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      $$('img[loading="lazy"]', e.target).forEach((im) => { im.loading = 'eager'; });
+    }), { rootMargin: '0px 0px 150% 0px' });
+    [...main.children, $('footer')].forEach((x) => x && io.observe(x));
+    cleanups.push(() => io.disconnect());
+  }
+
+  // Scroll reveals. One family of moves: rise and fade for text and rows, a lift with a little tilt for cards, a
+  // frame that opens for pictures, a line that draws across for the index, masked lines for headings. Each plays
+  // once, never before the page is allowed to move, and hands the element back to its own CSS when it lands.
+  // The selectors match the hidden states in bone.css (loading and motion).
+  const RV = {
+    up: '.sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
+    card: '.cards .card, .bento > .card',
+    frame: '.bento .big, .ph-frame, .viewer, .tiles .tile',
+    line: '.index li',
+    mark: '.foot-sign .mark',
+    rebus: '.rebus > *',
+    split: 'main h2.h-2:not([data-rise]), main h2.h-3:not([data-rise])',
+  };
+  const play = (els, from, to) => {
+    els.forEach((e) => e.classList.add('rv-on'));
+    return gsap.fromTo(els, { ...from, transition: 'none' }, { ...to, overwrite: 'auto', onComplete: () => gsap.set(els, { clearProps: 'transition,transform,opacity,visibility,clipPath' }) });
+  };
+  function reveals(main, gate) {
+    if (reduce) return;
+    const fresh = (sel) => $$(sel).filter((e) => !e.classList.contains('rv-on') && !e.closest('dialog, .hero, .p-hero, .day-card, [data-hcase-track]'));
+    const nets = [];
+    const batch = (sel, fn, start = 'top 88%') => {
+      const els = fresh(sel); if (!els.length) return; nets.push([els, fn]);
+      ScrollTrigger.batch(els, { start, once: true, interval: .08, refreshPriority: -1, onEnter: (b) => gate.then(() => { b = b.filter((e) => !e.classList.contains('rv-on')); if (b.length) fn(b); }) });
+    };
+    const radius = (el) => getComputedStyle(el).borderTopLeftRadius || '0px';
+
+    batch(RV.up, (b) => play(b, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, stagger: .07, ease: 'expo.out' }));
+    batch(RV.card, (b) => {
+      play(b, { opacity: 0, y: 70, rotationX: -10, transformPerspective: 1200, transformOrigin: '50% 0%' }, { opacity: 1, y: 0, rotationX: 0, duration: 1.3, stagger: .1, ease: 'expo.out' });
+      const ims = b.map((c) => $('.ph img', c)).filter(Boolean);
+      if (ims.length) gsap.fromTo(ims, { scale: 1.25, transition: 'none' }, { scale: 1, duration: 1.8, stagger: .1, ease: 'expo.out', clearProps: 'transform,transition' });
+    });
+    batch(RV.frame, (b) => b.forEach((el, i) => {
+      const r = radius(el);
+      play([el], { opacity: 1, clipPath: `inset(12% 9% 12% 9% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.4, delay: i * .1, ease: 'expo.inOut' });
+      const im = el.matches('.bento .big') && $('img', el);
+      if (im) gsap.fromTo(im, { scale: 1.3, transition: 'none' }, { scale: 1, duration: 2, delay: i * .1, ease: 'expo.out', clearProps: 'transform,transition' });
+    }), 'top 92%');
+    batch(RV.line, (b) => {
+      play(b, { opacity: 1, clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, stagger: .12, ease: 'expo.inOut' });
+      gsap.fromTo(b.map((li) => $('.n', li)).filter(Boolean), { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.2, stagger: .12, delay: .25, ease: 'expo.out', clearProps: 'transform,opacity' });
+    });
+    batch(RV.mark, (b) => play(b, { opacity: 0, rotation: -90, scale: .6 }, { opacity: 1, rotation: 0, scale: 1, duration: 1.4, ease: 'expo.out' }));
+    batch(RV.rebus, (b) => play(b, { opacity: 0, y: 30, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .9, stagger: .05, ease: 'expo.out' }), 'top 85%');
+
+    // Headings: lines rise out of a mask. Splits again on resize and when the font arrives, keeping its progress.
+    if (window.SplitText) fresh(RV.split).forEach((h) => {
+      const st = SplitText.create(h, { type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true, onSplit: (self) => (h._rv = gsap.fromTo(self.lines, { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: .08, ease: 'expo.out', paused: !h._played })) });
+      h.classList.add('rv-on'); cleanups.push(() => st.revert());
+      ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => { h._played = true; h._rv?.play(); }) });
+    });
+    else fresh(RV.split).forEach((h) => h.classList.add('rv-on'));
+
+    // At the very end of the page some rows can never climb to their start line: show whatever is left.
+    ScrollTrigger.create({ start: () => ScrollTrigger.maxScroll(window) - 4, end: 'max', once: true, refreshPriority: -2, onEnter: () => gate.then(() => {
+      nets.forEach(([els, fn]) => { const left = els.filter((e) => e.isConnected && !e.classList.contains('rv-on')); if (left.length) fn(left); });
+      $$('main h2').forEach((h) => { if (h._rv && !h._played) { h._played = true; h._rv.play(); } });
+    }) });
   }
 
   function teardown() {
+    gen++;
     cleanups.forEach((f) => f()); cleanups = [];
     mm?.revert();
     ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -480,7 +645,6 @@
   async function go(url, push = true) {
     if (busy) return; busy = true; closeMenu(false);
     const c = reduce ? null : makeCover();
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     // The cover never holds the page hostage: if animation frames are throttled, a timer finishes the step.
     const coverIn = c ? Promise.race([new Promise((r) => gsap.fromTo(c.children, { yPercent: 100 }, { yPercent: 0, duration: .5, ease: 'expo.inOut', stagger: .04, onComplete: r })), wait(900).then(() => gsap.set(c.children, { yPercent: 0 }))]) : Promise.resolve();
     let text;
@@ -501,11 +665,16 @@
     }
     jump(0, false); window.scrollTo(0, 0);
     nav?.classList.remove('is-hidden', 'is-docked');
-    try { initPage(false); } catch (err) { console.error(err); }
+    // The new page sets itself up under the cover (at most 1.2 s), then its intro plays as the cover leaves.
+    let open; const gate = new Promise((r) => (open = r));
+    let ready = Promise.resolve();
+    try { ready = initPage(gate); } catch (err) { console.error(err); }
+    await Promise.race([ready, wait(1200)]);
     ScrollTrigger.refresh();
     if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
     $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
-    if (c) { gsap.to(c.children, { yPercent: -100, duration: .6, ease: 'expo.inOut', stagger: .04, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); }
+    if (c) { gsap.to(c.children, { yPercent: -100, duration: .6, ease: 'expo.inOut', stagger: .04, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 180); }
+    else open();
     busy = false;
   }
 
@@ -521,6 +690,7 @@
   history.scrollRestoration = 'manual';
   history.replaceState({ bone: 1 }, '');
 
-  initPage(true);
+  initPage(firstRun);
+  html.classList.add('is-ready');
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

@@ -429,7 +429,7 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 }
 
 /* ---------- product ---------- */
-.p-hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 120px 0 var(--gut); overflow: clip; background: var(--paper); color: var(--paper-ink); }
+.p-hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 120px 0 var(--gut); overflow: clip; background: var(--night); color: #fff; }
 .p-hero .bgimg { position: absolute; inset: 0; }
 .p-hero .bgimg img { width: 100%; height: 100%; object-fit: cover; }
 .p-hero .bgimg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 10 10 / .1) 40%, rgb(10 10 10 / .7)); }
@@ -628,3 +628,30 @@ html.nav-red-open .nav-bar { background: rgb(17 17 17 / .9); color: var(--ink); 
 .card .go-mini, .go-mini { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line-strong); flex: none; transition: background-color .3s, color .3s; }
 .card:hover .go-mini { background: var(--red-strong); color: #fff; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .xg { height: auto; overflow-x: auto; display: flex; gap: 12px; padding: 0 var(--gut) 40px; } .xg-tile { position: relative; transform: none !important; flex: none; } .xg::before, .xg::after { display: none; } .xg-cap { opacity: 1; } }
+
+/* ================= loading and motion =================
+   boot.js adds .js and .motion before the first paint. Images stay hidden until they have really arrived and then
+   fade in out of a soft blur; a quiet sheen marks a picture that is still on its way. Everything that animates in
+   is hidden here until bone.js plays it (.rv-on); .no-intro shows it all if the script never runs. Reduced motion
+   gets none of this. Keep the reveal lists in step with RV in bone.js. */
+html.js img:not(.is-in) { opacity: 0; }
+html.motion img.is-in { animation: img-in 1.1s var(--ease) backwards; }
+@keyframes img-in { from { opacity: 0; filter: blur(14px); } }
+@media (max-width: 760px) { html.motion img.is-in { animation-name: img-in-soft; } }
+@keyframes img-in-soft { from { opacity: 0; } }
+html.motion :is(.ph, .ph-frame, .bento .big, .hero-robot, .xg-tile, .turn-card, .steps-pic, .bgimg, .zoom-under, .viewer, .rb-img):has(> img:not(.is-in)) {
+  background-color: rgb(128 128 128 / .08); background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .07) 50%, transparent 70%);
+  background-size: 250% 100%; animation: sheen 1.5s linear infinite; }
+@keyframes sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+html.motion:not(.no-intro) .rise-line > span { transform: translateY(110%); }
+html.motion:not(.no-intro) :is(
+  .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div,
+  .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *,
+  .news-form, .hero-top > *, .hero-foot > *, .hero-stat, .foot-top > div, .foot-tiles > div, .foot-bottom, .p-hero .lead, .day-intro > p,
+  .cards .card, .bento > .card, .bento .big, .ph-frame, .viewer, .tiles .tile, .index li, .foot-sign .mark, .foot-sign .btn, .foot-line, .rebus > *, .xg-tile
+):not(.rv-on) { opacity: 0; }
+html.motion:not(.no-intro) :is(main h2.h-2:not([data-rise]), main h2.h-3:not([data-rise])):not(.rv-on) { visibility: hidden; }
+html.motion:not(.no-intro) .hero-robot:not(.rv-on) { clip-path: inset(100% 0 0 0); }
+html.motion:not(.no-intro) .hero-bg:not(.rv-on), html.motion:not(.no-intro) .p-hero .bgimg:not(.rv-on) { opacity: 0; }
+.split-line-mask { padding-bottom: .08em; margin-bottom: -.08em; }

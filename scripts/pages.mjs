@@ -11,7 +11,7 @@ export const home = () => ({
   schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'BONE', url: SITE.url, logo: SITE.url + '/assets/icon-512.png' }),
   body: `
 <section class="hero" data-theme="dark" aria-labelledby="h-hero">
-  <div class="hero-bg" aria-hidden="true">${img('outside', { w: 2000, ratio: 16 / 9, eager: true, alt: '', sizes: '100vw' })}</div>
+  <div class="hero-bg" aria-hidden="true">${img('outside', { w: 1800, ratio: 16 / 9, lazy: false, alt: '', sizes: '100vw' })}</div>
   <div class="hero-frame marks" data-tilt-stage>
     <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
@@ -44,7 +44,7 @@ export const home = () => ({
       ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">${esc(r.kind)}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
-  <div class="follow" data-follow-card aria-hidden="true"><img alt="" src="${imgUrlFor('chest')}" width="600" height="750"></div>
+  <div class="follow" data-follow-card aria-hidden="true"><img alt="" src="${imgUrlFor('chest')}" width="600" height="750" loading="lazy" decoding="async"></div>
 </section>
 
 <section class="turn" data-turn data-theme="dark" aria-labelledby="h-turn">
@@ -77,7 +77,7 @@ export const home = () => ({
        ['14:00', 'Delivery taken in', 'Groceries to the fridge and the pantry, cold things first.', 'hand'],
        ['19:00', 'Table set', 'Set for the people at home tonight, cleared when you stand up.', 'outside'],
        ['23:30', 'House checked', 'Doors locked, windows closed, then back to the dock to charge.', 'stand']]
-      .map(([t, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 760px) 100vw, 640px' })}</div><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
+      .map(([t, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, sizes: '(max-width: 760px) 100vw, 640px' })}</div><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
   </div>
 </section>
 
@@ -193,7 +193,7 @@ export const shop = () => ({
     <p class="vh" aria-live="polite" data-filter-status></p>
     <div class="cards" data-cards>
       ${ROBOTS.map((r) => `<article class="card" data-kind="${r.kind}" data-tilt>
-        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">${esc(r.kind)}</span></div>
+        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">${esc(r.kind)}</span></div>
         <div class="body"><div class="row"><h2><a class="stretched" href="robot-${r.slug}.html">${esc(r.name)}</a></h2><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(r.line)}</p></div>
       </article>`).join('\n      ')}
     </div>
@@ -310,7 +310,7 @@ export const technology = () => ({
          ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'mech2'],
          ['Privacy', 'Everything is processed on the robot. A physical shutter covers the cameras, and a light shows when they are on.', 'face'],
          ['Power', 'A 2.1 kWh battery you can swap in seconds, and a dock the robot finds by itself.', 'stand']]
-        .map(([h, p, k]) => `<article class="hcase-panel"><div class="ph">${img(k, { w: 1200, ratio: 4 / 3, lazy: false, sizes: '(max-width: 760px) 100vw, 60vw' })}</div><div class="txt"><h3 class="h-2">${h}</h3><p class="dim">${p}</p></div></article>`).join('\n      ')}
+        .map(([h, p, k]) => `<article class="hcase-panel"><div class="ph">${img(k, { w: 1200, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 60vw' })}</div><div class="txt"><h3 class="h-2">${h}</h3><p class="dim">${p}</p></div></article>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -329,7 +329,7 @@ export const technology = () => ({
         ['face', 'Head', 'A physical camera shutter and a light whenever a camera is on.'], ['mech2', 'Spine', 'Belt-driven joints keep it at 23 dB when idle.'], ['arm', 'Arm', 'Seven axes and 0.1 mm repeatability for the counter top.'],
         ['stand', 'Stance', 'Walks at up to 1.2 m/s and stops on touch.'], ['shadow', 'Graphite', 'A matte, wipe-clean finish that hides fingerprints.'], ['outside', 'Outdoors', 'Sealed joints for balconies and gardens.'], ['group', 'Family', 'Three robots that share one map of your home.']];
       const [k, t, f] = P[(n * 3 + Math.floor(n / 9)) % P.length];
-      return `<button class="xg-tile" type="button" data-xg-tile data-title="${t}" data-fact="${f}" data-img="${k}">${img(k, { w: 520, ratio: 4 / 5, lazy: false, alt: '', sizes: '260px' })}<span class="xg-cap"><b>${t}</b></span></button>`;
+      return `<button class="xg-tile" type="button" data-xg-tile data-title="${t}" data-fact="${f}" data-img="${k}">${img(k, { w: 520, ratio: 4 / 5, alt: '', sizes: '260px' })}<span class="xg-cap"><b>${t}</b></span></button>`;
     }).join('')}
   </div>
   <dialog class="sheet xg-sheet" data-xg-sheet aria-labelledby="xg-title">

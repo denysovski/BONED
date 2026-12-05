@@ -119,11 +119,13 @@ export function page({ file, title, description, body, theme = 'dark', scripts =
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<script src="assets/js/boot.js?v=${ver('js/boot.js')}"></script>
 <link rel="stylesheet" href="assets/css/bone.css?v=${ver('css/bone.css')}">
 ${schema ? `<script type="application/ld+json">${schema}</script>` : ''}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/Flip.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/sound.js?v=${ver('js/sound.js')}" defer></script>
 <script src="assets/js/bone.js?v=${ver('js/bone.js')}" defer></script>

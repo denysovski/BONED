@@ -18,3 +18,6 @@ Read first in every session. Newest at the bottom.
 | 2026-12-05 | Pages swap without reloads (small router with prefetch and a cover transition) | Owner asked for an SPA feel and transitions that never show content before the cover |
 | 2026-12-05 | Own dropdown component (listbox, keyboard, flips up, stays on top) | Owner's feedback, IX-29 |
 | 2026-12-05 | The 3D detail ring was replaced by an infinite draggable field of parts with focus and a morphing detail sheet | Owner's feedback |
+| 2026-12-05 | Loading in parts: only the first screen's photos load at start; each next section's photos load one section ahead; JS sets up the first screen at once and the rest in idle slices | Owner: the start must not lag. Longest start task 326 ms → 71 ms at 4× CPU slowdown; photos in the first 4 s 9 → 4 |
+| 2026-12-05 | Photos fade in out of a soft blur only once they have arrived, with a quiet sheen while on their way | Owner asked for smooth image loading (IN rules: never a blank box) |
+| 2026-12-05 | One family of reveals: rise and fade, card lift with a small tilt, frame that opens, line that draws, masked heading lines; each plays once and never before the loader or the page cover has gone | Owner asked for better load and scroll animations; EF-20 one kit |

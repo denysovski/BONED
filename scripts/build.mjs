@@ -35,7 +35,7 @@ if (check) { if (stale) { console.error('Run npm run build.'); process.exit(1); 
 cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
 const nm = (p) => join(root, 'node_modules', p);
 mkdirSync(join(out, 'assets/vendor'), { recursive: true }); mkdirSync(join(out, 'assets/fonts'), { recursive: true });
-for (const f of ['gsap.min.js', 'ScrollTrigger.min.js', 'Flip.min.js']) copyFileSync(nm('gsap/dist/' + f), join(out, 'assets/vendor', f));
+for (const f of ['gsap.min.js', 'ScrollTrigger.min.js', 'Flip.min.js', 'SplitText.min.js']) copyFileSync(nm('gsap/dist/' + f), join(out, 'assets/vendor', f));
 copyFileSync(nm('lenis/dist/lenis.min.js'), join(out, 'assets/vendor/lenis.min.js'));
 copyFileSync(nm('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2'), join(out, 'assets/fonts/inter-tight.woff2'));
 console.log(`${pages.length} pages and assets written to the repository root`);
