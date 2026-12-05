@@ -480,11 +480,13 @@
   async function go(url, push = true) {
     if (busy) return; busy = true; closeMenu(false);
     const c = reduce ? null : makeCover();
-    const coverIn = c ? new Promise((r) => gsap.fromTo(c.children, { yPercent: 100 }, { yPercent: 0, duration: .5, ease: 'expo.inOut', stagger: .04, onComplete: r })) : Promise.resolve();
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    // The cover never holds the page hostage: if animation frames are throttled, a timer finishes the step.
+    const coverIn = c ? Promise.race([new Promise((r) => gsap.fromTo(c.children, { yPercent: 100 }, { yPercent: 0, duration: .5, ease: 'expo.inOut', stagger: .04, onComplete: r })), wait(900).then(() => gsap.set(c.children, { yPercent: 0 }))]) : Promise.resolve();
     let text;
-    try { [text] = await Promise.all([fetchPage(url.href), coverIn]); } catch { location.href = url.href; return; }
+    try { [text] = await Promise.all([fetchPage(url.href), coverIn]); } catch { busy = false; location.href = url.href; return; }
     const doc = new DOMParser().parseFromString(text, 'text/html'), next = doc.getElementById('main');
-    if (!next) { location.href = url.href; return; }
+    if (!next) { busy = false; location.href = url.href; return; }
     teardown();
     document.title = doc.title;
     for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]']) { const a = $(sel), b = doc.querySelector(sel); if (a && b) a.replaceWith(b.cloneNode(true)); }
@@ -499,11 +501,11 @@
     }
     jump(0, false); window.scrollTo(0, 0);
     nav?.classList.remove('is-hidden', 'is-docked');
-    initPage(false);
+    try { initPage(false); } catch (err) { console.error(err); }
     ScrollTrigger.refresh();
     if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
     $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
-    if (c) gsap.to(c.children, { yPercent: -100, duration: .6, ease: 'expo.inOut', stagger: .04, onComplete: () => c.remove() });
+    if (c) { gsap.to(c.children, { yPercent: -100, duration: .6, ease: 'expo.inOut', stagger: .04, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); }
     busy = false;
   }
 
