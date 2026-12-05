@@ -587,3 +587,4 @@ html.nav-red-open .nav { z-index: calc(var(--z-overlay) + 1); transform: none; }
 html.nav-red-open .nav-bar { background: rgb(17 17 17 / .9); color: var(--ink); }
 .menu { --wm-bg: var(--red-strong); }
 @media (max-width: 760px) { .p-hero { padding-bottom: 96px; } }
+@media (min-width: 761px) { .timeline li:nth-child(odd) { text-align: right; } .timeline li:nth-child(odd) p { margin-left: auto; } }
