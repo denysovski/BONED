@@ -1,311 +1,503 @@
 [
-  {
-    "slug": "one",
-    "name": "BONE One",
-    "kind": "Humanoid",
-    "price": 18900,
-    "deposit": 0,
-    "ships": "Autumn 2027",
-    "line": "A full-size home humanoid that tidies, carries and fetches.",
-    "lead": "One walks your home at a calm 1.2 m/s, learns where things live, and does the quiet work: dishes to the rack, laundry to the shelf, groceries to the fridge.",
-    "hero": "chest",
-    "images": [
-      "chest",
-      "profile",
-      "full",
-      "stand"
-    ],
-    "colours": [
-      {
-        "id": "steel",
-        "name": "Brushed steel",
-        "img": "chest"
-      },
-      {
-        "id": "graphite",
-        "name": "Graphite",
-        "img": "shadow"
-      },
-      {
-        "id": "bone",
-        "name": "Bone white",
-        "img": "face"
-      }
-    ],
-    "stats": [
-      [
-        "6",
-        "h",
-        "Runtime per charge"
-      ],
-      [
-        "8",
-        "kg",
-        "Two-hand payload"
-      ],
-      [
-        "23",
-        "dB",
-        "Noise when idle"
-      ],
-      [
-        "0.8",
-        "m",
-        "Obstacle awareness"
-      ]
-    ],
-    "specs": [
-      [
-        "Height",
-        "168 cm"
-      ],
-      [
-        "Weight",
-        "52 kg"
-      ],
-      [
-        "Degrees of freedom",
-        "34"
-      ],
-      [
-        "Hands",
-        "11 joints each, force sensing"
-      ],
-      [
-        "Walking speed",
-        "up to 1.2 m/s"
-      ],
-      [
-        "Battery",
-        "2.1 kWh, swappable"
-      ],
-      [
-        "Charging",
-        "Self-docking, 90 min to 80 %"
-      ],
-      [
-        "Compute",
-        "On-device, no cloud needed"
-      ],
-      [
-        "Sensors",
-        "6 depth cameras, 4 microphones"
-      ],
-      [
-        "Connectivity",
-        "Wi-Fi 7, Bluetooth 5.4"
-      ]
-    ],
-    "dims": {
-      "w": "52 cm",
-      "h": "168 cm",
-      "d": "31 cm"
-    }
+ {
+  "slug": "one",
+  "name": "BONE One",
+  "kind": "Humanoid",
+  "price": 18900,
+  "deposit": 0,
+  "ships": "Autumn 2027",
+  "line": "A full-size home humanoid that tidies, carries and fetches.",
+  "lead": "One walks your home at a calm 1.2 m/s, learns where things live, and does the quiet work: dishes to the rack, laundry to the shelf, groceries to the fridge.",
+  "hero": "chest",
+  "images": [
+   "chest",
+   "profile",
+   "full",
+   "stand"
+  ],
+  "colours": [
+   {
+    "id": "steel",
+    "name": "Brushed steel",
+    "img": "chest"
+   },
+   {
+    "id": "graphite",
+    "name": "Graphite",
+    "img": "shadow"
+   },
+   {
+    "id": "bone",
+    "name": "Bone white",
+    "img": "face"
+   }
+  ],
+  "stats": [
+   [
+    "6",
+    "h",
+    "Runtime per charge"
+   ],
+   [
+    "8",
+    "kg",
+    "Two-hand payload"
+   ],
+   [
+    "23",
+    "dB",
+    "Noise when idle"
+   ],
+   [
+    "0.8",
+    "m",
+    "Obstacle awareness"
+   ]
+  ],
+  "specs": [
+   [
+    "Height",
+    "168 cm"
+   ],
+   [
+    "Weight",
+    "52 kg"
+   ],
+   [
+    "Degrees of freedom",
+    "34"
+   ],
+   [
+    "Hands",
+    "11 joints each, force sensing"
+   ],
+   [
+    "Walking speed",
+    "up to 1.2 m/s"
+   ],
+   [
+    "Battery",
+    "2.1 kWh, swappable"
+   ],
+   [
+    "Charging",
+    "Self-docking, 90 min to 80 %"
+   ],
+   [
+    "Compute",
+    "On-device, no cloud needed"
+   ],
+   [
+    "Sensors",
+    "6 depth cameras, 4 microphones"
+   ],
+   [
+    "Connectivity",
+    "Wi-Fi 7, Bluetooth 5.4"
+   ]
+  ],
+  "dims": {
+   "w": "52 cm",
+   "h": "168 cm",
+   "d": "31 cm"
   },
-  {
-    "slug": "arm",
-    "name": "BONE Arm",
-    "kind": "Arm",
-    "price": 4900,
-    "deposit": 0,
-    "ships": "Spring 2027",
-    "line": "A counter-top arm for the kitchen and the workshop.",
-    "lead": "Arm clamps to a worktop and gives you a second pair of hands: it stirs, holds, sorts and passes, and parks itself flat against the wall.",
-    "hero": "hand",
-    "images": [
-      "hand",
-      "arm",
-      "joint",
-      "neck"
-    ],
-    "colours": [
-      {
-        "id": "steel",
-        "name": "Brushed steel",
-        "img": "joint"
-      },
-      {
-        "id": "graphite",
-        "name": "Graphite",
-        "img": "arm"
-      },
-      {
-        "id": "bone",
-        "name": "Bone white",
-        "img": "hand"
-      }
-    ],
-    "stats": [
-      [
-        "7",
-        "axes",
-        "Degrees of freedom"
-      ],
-      [
-        "3",
-        "kg",
-        "Payload"
-      ],
-      [
-        "0.1",
-        "mm",
-        "Repeatability"
-      ],
-      [
-        "85",
-        "cm",
-        "Reach"
-      ]
-    ],
-    "specs": [
-      [
-        "Reach",
-        "85 cm"
-      ],
-      [
-        "Weight",
-        "9 kg"
-      ],
-      [
-        "Axes",
-        "7"
-      ],
-      [
-        "Gripper",
-        "3 fingers, food-safe"
-      ],
-      [
-        "Mount",
-        "Worktop clamp or wall rail"
-      ],
-      [
-        "Power",
-        "Mains, 120 W peak"
-      ],
-      [
-        "Compute",
-        "On-device"
-      ],
-      [
-        "Safety",
-        "Stops on contact, 25 N limit"
-      ],
-      [
-        "Cleaning",
-        "IP54, wipe-clean"
-      ],
-      [
-        "Connectivity",
-        "Wi-Fi 7, Bluetooth 5.4"
-      ]
-    ],
-    "dims": {
-      "w": "14 cm",
-      "h": "85 cm",
-      "d": "14 cm"
-    }
+  "uses": [
+   [
+    "Tidies",
+    "Dishes to the rack, toys to the box, shoes back to the hall."
+   ],
+   [
+    "Carries",
+    "Laundry to the shelf and groceries to the fridge, with both hands."
+   ],
+   [
+    "Fetches",
+    "Ask for your glasses or the charger. It remembers where things live."
+   ]
+  ],
+  "tech": [
+   [
+    "On-device planner",
+    "Maps, faces and voices are processed on the robot. Nothing needs the cloud."
+   ],
+   [
+    "Hands that feel",
+    "11 joints per hand and a force sensor in every fingertip."
+   ]
+  ],
+  "parts": [
+   [
+    "Frame",
+    "Aluminium and steel skeleton"
+   ],
+   [
+    "Joints",
+    "34 belt-driven actuators"
+   ],
+   [
+    "Vision",
+    "6 depth cameras behind a physical shutter"
+   ],
+   [
+    "Hearing",
+    "4 microphones"
+   ],
+   [
+    "Power",
+    "2.1 kWh swappable pack"
+   ],
+   [
+    "Compute",
+    "On-device, no cloud needed"
+   ]
+  ],
+  "build": [
+   [
+    "Stage",
+    "Prototype in testing"
+   ],
+   [
+    "Built",
+    "By hand in Prague"
+   ],
+   [
+    "First test homes",
+    "Autumn 2027"
+   ]
+  ]
+ },
+ {
+  "slug": "arm",
+  "name": "BONE Arm",
+  "kind": "Arm",
+  "price": 4900,
+  "deposit": 0,
+  "ships": "Spring 2027",
+  "line": "A counter-top arm for the kitchen and the workshop.",
+  "lead": "Arm clamps to a worktop and gives you a second pair of hands: it stirs, holds, sorts and passes, and parks itself flat against the wall.",
+  "hero": "hand",
+  "images": [
+   "hand",
+   "arm",
+   "joint",
+   "neck"
+  ],
+  "colours": [
+   {
+    "id": "steel",
+    "name": "Brushed steel",
+    "img": "joint"
+   },
+   {
+    "id": "graphite",
+    "name": "Graphite",
+    "img": "arm"
+   },
+   {
+    "id": "bone",
+    "name": "Bone white",
+    "img": "hand"
+   }
+  ],
+  "stats": [
+   [
+    "7",
+    "axes",
+    "Degrees of freedom"
+   ],
+   [
+    "3",
+    "kg",
+    "Payload"
+   ],
+   [
+    "0.1",
+    "mm",
+    "Repeatability"
+   ],
+   [
+    "85",
+    "cm",
+    "Reach"
+   ]
+  ],
+  "specs": [
+   [
+    "Reach",
+    "85 cm"
+   ],
+   [
+    "Weight",
+    "9 kg"
+   ],
+   [
+    "Axes",
+    "7"
+   ],
+   [
+    "Gripper",
+    "3 fingers, food-safe"
+   ],
+   [
+    "Mount",
+    "Worktop clamp or wall rail"
+   ],
+   [
+    "Power",
+    "Mains, 120 W peak"
+   ],
+   [
+    "Compute",
+    "On-device"
+   ],
+   [
+    "Safety",
+    "Stops on contact, 25 N limit"
+   ],
+   [
+    "Cleaning",
+    "IP54, wipe-clean"
+   ],
+   [
+    "Connectivity",
+    "Wi-Fi 7, Bluetooth 5.4"
+   ]
+  ],
+  "dims": {
+   "w": "14 cm",
+   "h": "85 cm",
+   "d": "14 cm"
   },
-  {
-    "slug": "mini",
-    "name": "BONE Mini",
-    "kind": "Companion",
-    "price": 1290,
-    "deposit": 0,
-    "ships": "Winter 2026",
-    "line": "A small companion that watches the house while you are out.",
-    "lead": "Mini rolls from room to room, checks windows and doors, reminds, reads aloud and calls you if something is off. It sees only what you allow.",
-    "hero": "face",
-    "images": [
-      "face",
-      "mech",
-      "mech2",
-      "outside"
-    ],
-    "colours": [
-      {
-        "id": "bone",
-        "name": "Bone white",
-        "img": "face"
-      },
-      {
-        "id": "graphite",
-        "name": "Graphite",
-        "img": "mech2"
-      },
-      {
-        "id": "steel",
-        "name": "Brushed steel",
-        "img": "mech"
-      }
-    ],
-    "stats": [
-      [
-        "14",
-        "h",
-        "Runtime per charge"
-      ],
-      [
-        "38",
-        "cm",
-        "Height"
-      ],
-      [
-        "120",
-        "°",
-        "Head turn"
-      ],
-      [
-        "0",
-        "",
-        "Cloud video by default"
-      ]
-    ],
-    "specs": [
-      [
-        "Height",
-        "38 cm"
-      ],
-      [
-        "Weight",
-        "3.4 kg"
-      ],
-      [
-        "Drive",
-        "Two wheels, climbs 2 cm sills"
-      ],
-      [
-        "Camera",
-        "4K with a physical shutter"
-      ],
-      [
-        "Audio",
-        "4 microphones, 2 speakers"
-      ],
-      [
-        "Battery",
-        "14 h, self-docking"
-      ],
-      [
-        "Compute",
-        "On-device"
-      ],
-      [
-        "Privacy",
-        "Video stays on the robot"
-      ],
-      [
-        "Voice",
-        "English, Czech, German, Spanish"
-      ],
-      [
-        "Connectivity",
-        "Wi-Fi 7, Bluetooth 5.4"
-      ]
-    ],
-    "dims": {
-      "w": "24 cm",
-      "h": "38 cm",
-      "d": "22 cm"
-    }
-  }
+  "uses": [
+   [
+    "Stirs",
+    "Keeps a sauce moving while you do something else."
+   ],
+   [
+    "Holds",
+    "A second pair of hands for gluing, soldering or pouring."
+   ],
+   [
+    "Sorts and passes",
+    "Hands you the next tool or ingredient, then parks flat against the wall."
+   ]
+  ],
+  "tech": [
+   [
+    "Seven axes",
+    "Moves like an arm, not a machine, with 0.1 mm repeatability."
+   ],
+   [
+    "Food-safe gripper",
+    "Three fingers that wipe clean and stop on contact."
+   ]
+  ],
+  "parts": [
+   [
+    "Arm",
+    "7 axes, 85 cm reach"
+   ],
+   [
+    "Gripper",
+    "3 fingers, food-safe"
+   ],
+   [
+    "Mount",
+    "Worktop clamp or wall rail"
+   ],
+   [
+    "Safety",
+    "Stops on contact, 25 N limit"
+   ],
+   [
+    "Power",
+    "Mains, 120 W peak"
+   ],
+   [
+    "Compute",
+    "On-device"
+   ]
+  ],
+  "build": [
+   [
+    "Stage",
+    "Prototype on the bench"
+   ],
+   [
+    "Built",
+    "By hand in Prague"
+   ],
+   [
+    "Test kitchens",
+    "Spring 2027"
+   ]
+  ]
+ },
+ {
+  "slug": "mini",
+  "name": "BONE Mini",
+  "kind": "Companion",
+  "price": 1290,
+  "deposit": 0,
+  "ships": "Winter 2026",
+  "line": "A small companion that watches the house while you are out.",
+  "lead": "Mini rolls from room to room, checks windows and doors, reminds, reads aloud and calls you if something is off. It sees only what you allow.",
+  "hero": "face",
+  "images": [
+   "face",
+   "mech",
+   "mech2",
+   "outside"
+  ],
+  "colours": [
+   {
+    "id": "bone",
+    "name": "Bone white",
+    "img": "face"
+   },
+   {
+    "id": "graphite",
+    "name": "Graphite",
+    "img": "mech2"
+   },
+   {
+    "id": "steel",
+    "name": "Brushed steel",
+    "img": "mech"
+   }
+  ],
+  "stats": [
+   [
+    "14",
+    "h",
+    "Runtime per charge"
+   ],
+   [
+    "38",
+    "cm",
+    "Height"
+   ],
+   [
+    "120",
+    "°",
+    "Head turn"
+   ],
+   [
+    "0",
+    "",
+    "Cloud video by default"
+   ]
+  ],
+  "specs": [
+   [
+    "Height",
+    "38 cm"
+   ],
+   [
+    "Weight",
+    "3.4 kg"
+   ],
+   [
+    "Drive",
+    "Two wheels, climbs 2 cm sills"
+   ],
+   [
+    "Camera",
+    "4K with a physical shutter"
+   ],
+   [
+    "Audio",
+    "4 microphones, 2 speakers"
+   ],
+   [
+    "Battery",
+    "14 h, self-docking"
+   ],
+   [
+    "Compute",
+    "On-device"
+   ],
+   [
+    "Privacy",
+    "Video stays on the robot"
+   ],
+   [
+    "Voice",
+    "English, Czech, German, Spanish"
+   ],
+   [
+    "Connectivity",
+    "Wi-Fi 7, Bluetooth 5.4"
+   ]
+  ],
+  "dims": {
+   "w": "24 cm",
+   "h": "38 cm",
+   "d": "22 cm"
+  },
+  "uses": [
+   [
+    "Watches",
+    "Rolls from room to room and checks windows and doors while you are out."
+   ],
+   [
+    "Reminds and reads",
+    "Medicine times, the bins, a story read aloud."
+   ],
+   [
+    "Calls you",
+    "If something is off, it calls you and shows only what you allow."
+   ]
+  ],
+  "tech": [
+   [
+    "A camera you can close",
+    "4K camera behind a physical shutter, with a light whenever it is on."
+   ],
+   [
+    "Climbs sills",
+    "Two-wheel drive that gets over 2 cm thresholds."
+   ]
+  ],
+  "parts": [
+   [
+    "Body",
+    "38 cm, 3.4 kg"
+   ],
+   [
+    "Drive",
+    "Two wheels, climbs 2 cm sills"
+   ],
+   [
+    "Camera",
+    "4K with a physical shutter"
+   ],
+   [
+    "Audio",
+    "4 microphones, 2 speakers"
+   ],
+   [
+    "Battery",
+    "14 h, self-docking"
+   ],
+   [
+    "Compute",
+    "On-device"
+   ]
+  ],
+  "build": [
+   [
+    "Stage",
+    "Prototype leaves the bench"
+   ],
+   [
+    "Built",
+    "By hand in Prague"
+   ],
+   [
+    "First real homes",
+    "Winter 2026"
+   ]
+  ]
+ }
 ]

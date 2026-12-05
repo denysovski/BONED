@@ -28,3 +28,5 @@ Read first in every session. Newest at the bottom.
 | 2026-12-06 | Clean URLs (/robots, /technology, /): links, canonicals and sitemap drop .html; the router keeps one name per page | Owner's request; GitHub Pages serves robots.html at /robots |
 | 2026-12-06 | Bento cards and sheets in the outline of the logo mark, with contact pins, a jointed rail and one real figure each (no counting numbers, hard rule) | Owner asked for a robotic, SD-card-like window style |
 | 2026-12-06 | Robots page cards: no zoom on hover; a blurred plate with the lead and three specs | Owner's feedback |
+| 2026-12-06 | Home: "The first week" replaced by the three robots two by two, with a red card to all of them; "Let them do it." pie in the opening gap (a stated design target, not a measured claim) | Owner's feedback |
+| 2026-12-06 | Robots page: each robot written out (intro, uses, technology, specifications, components, production, interest) under a sticky jump bar; compare kept. No waitlist figure: a concept has none to show | Owner's request; no invented numbers (hard rule) |

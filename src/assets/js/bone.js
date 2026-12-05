@@ -23,7 +23,7 @@
     gsap.ticker.lagSmoothing(0);
   }
   const jump = (target, smooth = true) => {
-    if (lenis) lenis.scrollTo(target, smooth ? { offset: typeof target === 'number' ? 0 : -80, duration: 1.2 } : { immediate: true, force: true });
+    if (lenis) lenis.scrollTo(target, smooth ? { offset: typeof target === 'number' ? 0 : ($('[data-rnav]') ? -170 : -80), duration: 1.2 } : { immediate: true, force: true });
     else if (typeof target === 'number') scrollTo({ top: target, behavior: smooth && !reduce ? 'smooth' : 'auto' });
     else target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto' });
   };
@@ -437,6 +437,14 @@
     });
 
     task(() => {
+    // Robots page: the jump bar marks the robot you are reading.
+    const rnav = $('[data-rnav]', main);
+    if (rnav) $$('[data-rnav-link]', rnav).forEach((a) => { const sec = $('#' + a.dataset.rnavLink, main); if (!sec) return;
+      ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', refreshPriority: -1, onToggle: (st) => { if (st.isActive) { $$('[data-rnav-link]', rnav).forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); rnav.scrollTo?.({ left: a.offsetLeft - 16, behavior: 'smooth' }); } else a.removeAttribute('aria-current'); } }); });
+    // Let them do it: the pie fills when it comes into view.
+    const pie = $('[data-pie]', main);
+    if (pie && !reduce) { const v = +pie.dataset.pie; gsap.set(pie, { strokeDasharray: '0 100' }); ScrollTrigger.create({ trigger: pie, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(pie, { strokeDasharray: `${v} 100`, duration: 1.6, delay: .3, ease: 'expo.out' })) }); }
+
     // Shop filter with Flip.
     const filter = $('[data-filter]', main);
     if (filter) {
@@ -600,9 +608,9 @@
   // once, never before the page is allowed to move, and hands the element back to its own CSS when it lands.
   // The selectors match the hidden states in bone.css (loading and motion).
   const RV = {
-    up: '.sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
+    up: '.letdo, .models > *, .rnav, .rb-intro > :not(h2), .rb-feat, .rb-block, .rb-big, .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
     card: '.cards .card, .bento > .card',
-    frame: '.bento .big, .ph-frame, .viewer, .tiles .tile',
+    frame: '.bento .big, .ph-frame, .viewer, .tiles .tile, .rb-stage, .rb-use, .rb-spec-pic',
     line: '.index li',
     mark: '.foot-sign .mark',
     rebus: '.rebus > *',

@@ -29,6 +29,10 @@ export const home = () => ({
 <section class="sec over" data-theme="dark" aria-label="What BONE does">
   <div class="wrap grid">
     <p class="two-tone wide-tone" data-fill>A robot for the chores that never end. <span>It learns your home in a day, works while you sleep and never sends a picture anywhere.</span></p>
+    <div class="letdo" data-letdo>
+      <svg class="letdo-pie" viewBox="0 0 42 42" role="img" aria-label="35 of 60 minutes, about 58 percent"><circle class="pie-bg" cx="21" cy="21" r="15.9155"/><circle class="pie-arc" cx="21" cy="21" r="15.9155" pathLength="100" data-pie="58"/></svg>
+      <div><p class="letdo-t">Let them do it.</p><p class="letdo-s">Design target: 35 of a home's 60 daily minutes of tidying, carrying and fetching. That is about 213 hours a year back.</p></div>
+    </div>
   </div>
 </section>
 
@@ -98,16 +102,16 @@ export const home = () => ({
   ${sheets()}
 </section>
 
-<section class="sec" data-theme="dark" aria-labelledby="h-steps">
+<section class="sec" data-theme="dark" aria-labelledby="h-models">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h-2" id="h-steps">The first week</h2><p class="lead">How a BONE robot settles into a home.</p></div>
-    <div class="steps" data-steps>
-      <div class="steps-pic" aria-hidden="true">${['face', 'mech', 'full'].map((k, i) => img(k, { w: 1000, ratio: 4 / 5, alt: '', sizes: '(max-width: 860px) 100vw, 40vw', attrs: `data-step-img="${i}"` })).join('')}</div>
-      <ol class="steps-list">
-        <li data-step="0"><h3 class="h-3">It meets the house</h3><p class="dim">On the first day it walks every room with you and builds a map it keeps to itself.</p></li>
-        <li data-step="1"><h3 class="h-3">It learns the routines</h3><p class="dim">Show it once where the cups go and how you fold towels. It practises overnight.</p></li>
-        <li data-step="2"><h3 class="h-3">It works quietly</h3><p class="dim">From the second week it does the daily chores on its own and asks before anything new.</p></li>
-      </ol>
+    <div class="sec-head"><h2 class="h-2" id="h-models">Three robots</h2><p class="lead">One system for the whole home. Each works alone, and together they share one map.</p></div>
+    <div class="models">
+      ${ROBOTS.map((r) => `<article class="model">
+        <div class="model-top"><h3 class="model-name"><a class="stretched" href="robots.html#${r.slug}">${esc(r.name)}</a></h3><p class="model-tags"><span>${esc(r.kind)}</span><span>${esc(r.build[0][1])}</span></p></div>
+        <div class="model-pic">${img(r.hero, { w: 900, ratio: 16 / 10, sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
+        <div class="model-foot"><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dd>${esc(n)}<small>${esc(u)}</small></dd><dt>${esc(l)}</dt></div>`).join('')}</dl><span class="model-go" aria-hidden="true">${arrow}</span></div>
+      </article>`).join('\n      ')}
+      <a class="model model-all" href="robots.html"><span class="model-all-t">See all robots</span><span class="model-all-s">Specifications, parts, technology and where each prototype stands.</span><span class="model-go" aria-hidden="true">${arrow}</span></a>
     </div>
   </div>
 </section>
@@ -138,9 +142,8 @@ function icon(k) {
   return `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-// Robot-hardware details shared by the bento cards and their sheets: contact pins like a memory card and a rail
-// with joints. Purely decorative, hidden from assistive tech.
-const CHIP = '<span class="c-pins" aria-hidden="true">' + '<i></i>'.repeat(7) + '</span><span class="c-rail" aria-hidden="true"><i></i><i></i><i></i></span>';
+// Robot-hardware details shared by the bento cards and their sheets: contact pins like a memory card. Purely decorative, hidden from assistive tech.
+const CHIP = '<span class="c-pins" aria-hidden="true">' + '<i></i>'.repeat(7) + '</span>';
 const SPEC = { hands: ['11', 'joints per hand'], privacy: ['0', 'uploads'], quiet: ['23', 'dB idle'], safe: ['25', 'N stop limit'] };
 
 function sheets() {
@@ -192,21 +195,39 @@ export const shop = () => ({
     <div class="shop-bar"><p class="lead">Three robots, one system. Each works alone; together they share one map of your home.</p></div>
   </div>
 </section>
-<section class="sec-tight" data-theme="dark" aria-label="All robots">
+<nav class="rnav-wrap" aria-label="Jump to a robot"><div class="rnav" data-rnav>
+  ${ROBOTS.map((r) => `<a href="#${r.slug}" data-rnav-link="${r.slug}"><span class="rnav-k">${esc(r.kind)}</span>${esc(r.name)}</a>`).join('')}<a href="#compare" data-rnav-link="compare"><span class="rnav-k">All three</span>Compare</a>
+</div></nav>
+${ROBOTS.map((r) => `<section class="rb" id="${r.slug}" data-theme="dark" data-rb="${r.slug}" aria-labelledby="rb-${r.slug}">
   <div class="wrap">
-    <div class="seg" role="group" aria-label="Filter robots" data-filter>
-      <button type="button" aria-pressed="true" data-f="all">All</button>${[...new Set(ROBOTS.map((r) => r.kind))].map((k) => `<button type="button" aria-pressed="false" data-f="${k}">${k}</button>`).join('')}
+    <div class="rb-intro">
+      <p class="meta">${esc(r.kind)} · ${esc(r.build[0][1])}</p>
+      <h2 class="h-1" id="rb-${r.slug}" data-rise>${lines(r.name)}</h2>
+      <p class="lead">${esc(r.line)} ${esc(r.lead)}</p>
+      <p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red')}<a class="btn line" href="#h-nl2">Follow the prototype</a></p>
     </div>
-    <p class="vh" aria-live="polite" data-filter-status></p>
-    <div class="cards" data-cards>
-      ${ROBOTS.map((r) => `<article class="card" data-kind="${r.kind}" data-tilt>
-        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">${esc(r.kind)}</span>
-          <div class="ov"><p>${esc(r.lead)}</p><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}<small>${esc(u)}</small></dd></div>`).join('')}</dl><span class="ov-go">See ${esc(r.name)} ${arrow}</span></div></div>
-        <div class="body"><div class="row"><h2><a class="stretched" href="robot-${r.slug}.html">${esc(r.name)}</a></h2><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(r.line)}</p></div>
-      </article>`).join('\n      ')}
+    <div class="rb-stage">${img(r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}</div>
+
+    <div class="rb-uses">
+      <article class="rb-use rb-use-wide">${img(r.images[1], { w: 1600, ratio: 21 / 9, sizes: '100vw' })}<div class="rb-cap"><h3 class="h-3">${esc(r.uses[0][0])}</h3><p>${esc(r.uses[0][1])}</p></div></article>
+      <div class="rb-feat"><h3 class="h-2">What it is for</h3><p class="dim">${esc(r.uses.map((u) => u[0]).join(', ').replace(/, ([^,]*)$/, ' and $1'))}. Every task is learned in your home and stays there.</p></div>
+      ${r.uses.slice(1).map((u, i) => `<article class="rb-use">${img(r.images[i + 2], { w: 900, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 33vw' })}<div class="rb-cap"><h3 class="h-3">${esc(u[0])}</h3><p>${esc(u[1])}</p></div></article>`).join('')}
+    </div>
+
+    <div class="rb-spec">
+      <div class="rb-spec-pic">${img(r.images[3], { w: 1100, ratio: 4 / 5, sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
+      <div class="rb-spec-text">
+        <h3 class="h-2">Inside ${esc(r.name)}</h3>
+        <div class="rb-big">${r.stats.slice(0, 2).map(([n, u, l]) => `<div><span class="meta">${esc(l)}</span><b>${esc(n)}<small>${esc(u)}</small></b></div>`).join('')}</div>
+        <div class="rb-block"><h4>Technology</h4><dl class="rb-tech">${r.tech.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
+        <div class="rb-block"><h4>Specifications</h4><dl class="rb-rows">${r.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+        <div class="rb-block"><h4>Components</h4><dl class="rb-rows">${r.parts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+        <div class="rb-block"><h4>Production</h4><dl class="rb-rows">${r.build.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+        <div class="rb-block rb-interest"><h4>Interest</h4><p class="dim">${esc(r.name)} is a concept, so there is no waitlist and no count to show yet. Follow the prototype and you will hear first when test homes open.</p><a class="btn line" href="#h-nl2">Follow ${esc(r.name)}</a></div>
+      </div>
     </div>
   </div>
-</section>
+</section>`).join('\n')}
 <section class="sec" data-theme="light" id="compare" aria-labelledby="h-cmp">
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-cmp">Compare</h2><p class="lead">The numbers side by side.</p></div>
