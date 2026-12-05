@@ -7,10 +7,10 @@ EYE = 'M28 22.5h6l-1.5 3h-6z'
 FONT = 'assets/fonts/inter-tight.woff2'
 OG = f'''<html><head><style>@font-face{{font-family:I;src:url({FONT})}}body{{margin:0;width:1200px;height:630px;background:#0a0a0a;color:#f3f3f1;font-family:I,sans-serif;display:grid;grid-template-columns:1fr 1fr}}
 .l{{padding:56px;display:flex;flex-direction:column;justify-content:space-between;background:#111}} h1{{margin:0;font-weight:500;font-size:76px;line-height:.92;letter-spacing:-.035em;text-transform:uppercase}}
-.r{{background:#fb1515;display:flex;flex-direction:column;justify-content:space-between;padding:56px}} .m{{font:400 15px monospace;text-transform:uppercase;opacity:.8}} .c{{font-size:40px;text-transform:uppercase;letter-spacing:-.03em}}
+.r{{background:#fb1515;display:flex;flex-direction:column;justify-content:space-between;padding:56px}} .m{{font:500 18px I,sans-serif;opacity:.8}} .c{{font-size:40px;text-transform:uppercase;letter-spacing:-.03em}}
 </style></head><body>
-<div class="l"><p class="m">Pre-orders open · Pay nothing until it ships</p><h1>Robots that live quietly at home</h1></div>
-<div class="r"><svg viewBox="0 0 48 48" width="200" height="200"><path fill="#fff" fill-rule="evenodd" d="{BODY}"/><path fill="#111" d="{EYE}"/></svg><span class="c">Reserve free →</span></div></body></html>'''
+<div class="l"><p class="m">Home robots · Designed in Prague</p><h1>Robots that live quietly at home</h1></div>
+<div class="r"><svg viewBox="0 0 48 48" width="200" height="200"><path fill="#fff" fill-rule="evenodd" d="{BODY}"/><path fill="#111" d="{EYE}"/></svg><span class="c">Three robots, one quiet system</span></div></body></html>'''
 ICON = f'''<html><body style="margin:0;width:512px;height:512px;background:#0a0a0a;display:grid;place-items:center"><svg viewBox="0 0 48 48" width="330" height="330"><path fill="#f3f3f1" fill-rule="evenodd" d="{BODY}"/><path fill="#fb1515" d="{EYE}"/></svg></body></html>'''
 async def main():
     async with async_playwright() as p:

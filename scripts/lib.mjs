@@ -42,7 +42,7 @@ export function nav(current) {
     <div class="nav-side">${NAV_L.map(link).join('')}</div>
     <a class="nav-logo" href="index.html" aria-label="BONE, home">${mark('', '')}</a>
     <div class="nav-side end">${NAV_R.map(link).join('')}
-      <a class="nav-cta" href="preorder.html"${current === 'preorder.html' ? ' aria-current="page"' : ''}>Pre-order <span class="count" data-count></span></a>
+      <a class="nav-cta" href="robots.html"${current === 'robots.html' ? ' aria-current="page"' : ''}>See the robots</a>
       <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
     </div>
   </nav>
@@ -57,10 +57,10 @@ export function nav(current) {
       </div>
     </div>
     <ul class="menu-big">
-      ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when'], ['support.html', 'Support', 'Questions'], ['preorder.html', 'Pre-order', 'Reserve free']]
+      ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when'], ['support.html', 'Support', 'Questions']]
         .map(([h, t, s]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ''}><small>${s}</small>${t}</a></li>`).join('\n      ')}
     </ul>
-    <div class="menu-foot"><p class="meta" style-free>Pre-orders open. You pay nothing until your robot ships.</p>${img('profile', { w: 240, ratio: 1, cls: 'menu-thumb', sizes: '120px', alt: '' })}</div>
+    <div class="menu-foot"><p class="meta" style-free>Home robots, designed in Prague.</p>${img('profile', { w: 240, ratio: 1, cls: 'menu-thumb', sizes: '120px', alt: '' })}</div>
   </div>
 </div>`.replace(' style-free', '');
 }
@@ -80,17 +80,17 @@ export function footer() {
         </form>
       </div>
       <div><h2>Robots</h2><ul>${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html">${esc(r.name)}</a></li>`).join('')}<li><a href="robots.html#compare">Compare</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="technology.html">Technology</a></li><li><a href="company.html">Company</a></li><li><a href="company.html#roadmap">Roadmap</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
-      <div><h2>Help</h2><ul><li><a href="preorder.html">Pre-order</a></li><li><a href="support.html">Support</a></li><li><a href="support.html#contact">Contact</a></li><li><a href="https://github.com/denysovski/BONED" rel="noopener">Source on GitHub</a></li></ul></div>
-      <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Pre-order terms</a></li><li><a href="privacy.html#cookies">No cookies</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="technology.html">Technology</a></li><li><a href="company.html">Company</a></li><li><a href="company.html#roadmap">Roadmap</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="support.html">Support</a></li><li><a href="support.html#contact">Contact</a></li><li><a href="https://github.com/denysovski/BONED" rel="noopener">Source on GitHub</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="credits.html">Photo credits</a></li><li><a href="privacy.html#cookies">No cookies</a></li></ul></div>
     </div>
     <div class="foot-tiles">
-      <div><span class="meta">Status</span><b><span class="status-dot" aria-hidden="true"></span>Pre-orders open</b></div>
+      <div><span class="meta">Status</span><b><span class="status-dot" aria-hidden="true"></span>Prototypes in testing</b></div>
       <div><span class="meta">Prague</span><b><time data-clock>--:--</time></b></div>
-      <div><span class="meta">Next to ship</span><b>BONE Mini, winter 2026</b></div>
+      <div><span class="meta">Next prototype</span><b>BONE Mini, winter 2026</b></div>
       <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
     </div>
-    <div class="foot-sign">${mark('', '')}<p class="foot-line">Robots that live quietly at home.</p><a class="btn chip red" href="preorder.html">Reserve free<i>${arrow}</i></a></div>
+    <div class="foot-sign">${mark('', '')}<p class="foot-line">Robots that live quietly at home.</p><a class="btn chip red" href="robots.html">See the robots<i>${arrow}</i></a></div>
     <div class="foot-bottom">
       <p>© ${SITE.year} BONE. A design concept by <a href="https://github.com/denysovski" rel="noopener">denysovski</a>. Specs are design targets.</p>
       <a class="tlink" href="#top" data-top><span>Back to top</span></a>
@@ -101,7 +101,7 @@ export function footer() {
 }
 
 export function page({ file, title, description, body, theme = 'dark', scripts = [], loader = false, schema = '', image = 'chest' }) {
-  const t = title ? `${title} | BONE` : 'BONE: home robots you can pre-order';
+  const t = title ? `${title} | BONE` : 'BONE: robots that live quietly at home';
   return `<!doctype html>
 <html lang="en" data-nav-start="${theme}">
 <head>
@@ -138,7 +138,7 @@ ${loader ? `<div class="loader" data-loader aria-hidden="true">
   <div class="bar"><i></i></div>
 </div>` : ''}
 ${nav(file)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer()}

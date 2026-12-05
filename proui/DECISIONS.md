@@ -12,3 +12,9 @@ Read first in every session. Newest at the bottom.
 | 2026-12-05 | Bencho sounds are Pro downloads; the site ships synthesised sounds under Bencho's names, ready for the Pro files | Licence: download from the author, do not re-host |
 | 2026-12-05 | Forms validate but send nothing; the site says it is a concept | No backend or company behind it; no invented claims |
 | 2026-12-05 | No decorative numbering (the big "01" in the reference was left out) | ProUI hard rule |
+| 2026-12-05 | New logo: a mark, not a word (robot visor in a cut octagon, one red sensor). BONE as a word only in the zoom section, in Inter Tight | Owner's feedback |
+| 2026-12-05 | No shop: no pre-order, prices, checkout or buy bar. A showcase with newsletter and contact only | Owner's feedback |
+| 2026-12-05 | One typeface everywhere: Inter Tight (Geist Mono removed) | Owner's feedback |
+| 2026-12-05 | Pages swap without reloads (small router with prefetch and a cover transition) | Owner asked for an SPA feel and transitions that never show content before the cover |
+| 2026-12-05 | Own dropdown component (listbox, keyboard, flips up, stays on top) | Owner's feedback, IX-29 |
+| 2026-12-05 | The 3D detail ring was replaced by an infinite draggable field of parts with focus and a morphing detail sheet | Owner's feedback |

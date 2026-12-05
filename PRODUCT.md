@@ -1,11 +1,11 @@
 # Product
 
-**BONE** is a design concept for home robots sold as pre-orders: reserve free, confirm and pay only when the robot ships.
+**BONE** is a design concept for home robots: a showcase of three robots, how they work and how they live with you. Nothing is sold.
 
 | | |
 | --- | --- |
 | Who it is for | Households that want help with daily chores and care about privacy |
-| The one action | Reserve a robot (free, no card) |
-| Mode | Persuade (home, robots, product pages) and operate (checkout) |
-| Robots | BONE One (humanoid, €18,900), BONE Arm (counter-top arm, €4,900), BONE Mini (companion, €1,290); prices and specs are design targets |
-| Must stay true | Nothing is charged; the site says it is a concept; no invented customers, reviews or people |
+| The one action | Explore the robots |
+| Mode | Experience (home, technology) and persuade (robots, product pages) |
+| Robots | BONE One (humanoid), BONE Arm (counter-top arm), BONE Mini (companion); specs are design targets |
+| Must stay true | The site says it is a concept; no prices, no invented customers, reviews or people |

@@ -11,14 +11,14 @@ const check = process.argv.includes('--check');
 const written = new Map();
 const put = (rel, data) => written.set(rel, data);
 
-const pages = [P.home(), P.shop(), ...ROBOTS.map(P.product), P.technology(), P.company(), P.support(), P.preorder(), P.privacy(), P.terms(), P.credits(), P.notFound()];
+const pages = [P.home(), P.shop(), ...ROBOTS.map(P.product), P.technology(), P.company(), P.support(), P.privacy(), P.credits(), P.notFound()];
 for (const p of pages) put(p.file, page(p).replace(/ style-x/g, ''));
 
 const today = '2026-12-05';
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== '404.html')
   .map((p) => `  <url><loc>${SITE.url}/${p.file === 'index.html' ? '' : p.file}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
-put('llms.txt', `# BONE\n\n> Design concept for home robots you can reserve free: BONE One (humanoid), BONE Arm (counter-top arm), BONE Mini (companion). Specs are design targets.\n\n${pages.filter((p) => p.file !== '404.html').map((p) => `- [${p.title || 'Home'}](${SITE.url}/${p.file}): ${p.description}`).join('\n')}\n`);
+put('llms.txt', `# BONE\n\n> Design concept for home robots: BONE One (humanoid), BONE Arm (counter-top arm), BONE Mini (companion). Specs are design targets.\n\n${pages.filter((p) => p.file !== '404.html').map((p) => `- [${p.title || 'Home'}](${SITE.url}/${p.file}): ${p.description}`).join('\n')}\n`);
 put('site.webmanifest', JSON.stringify({ name: 'BONE', short_name: 'BONE', start_url: './', display: 'standalone', background_color: '#0a0a0a', theme_color: '#0a0a0a',
   icons: [{ src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 put('.nojekyll', '');
@@ -38,5 +38,4 @@ mkdirSync(join(out, 'assets/vendor'), { recursive: true }); mkdirSync(join(out, 
 for (const f of ['gsap.min.js', 'ScrollTrigger.min.js', 'Flip.min.js']) copyFileSync(nm('gsap/dist/' + f), join(out, 'assets/vendor', f));
 copyFileSync(nm('lenis/dist/lenis.min.js'), join(out, 'assets/vendor/lenis.min.js'));
 copyFileSync(nm('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2'), join(out, 'assets/fonts/inter-tight.woff2'));
-copyFileSync(nm('@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2'), join(out, 'assets/fonts/geist-mono.woff2'));
 console.log(`${pages.length} pages and assets written to the repository root`);

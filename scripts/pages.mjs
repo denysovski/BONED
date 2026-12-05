@@ -7,19 +7,19 @@ const lines = (...l) => l.map((x) => `<span class="rise-line"><span>${x}</span><
 /* ------------------------------------------------------------------ home */
 export const home = () => ({
   file: 'index.html', loader: true,
-  title: '', description: 'BONE makes home robots that tidy, carry and keep watch, with all thinking done on the robot. Reserve one free; pay nothing until it ships.',
+  title: '', description: 'BONE designs home robots that tidy, carry and keep watch, with all thinking done on the robot itself. A design concept from Prague.',
   schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'BONE', url: SITE.url, logo: SITE.url + '/assets/icon-512.png' }),
   body: `
 <section class="hero" data-theme="dark" aria-labelledby="h-hero">
   <div class="hero-bg" aria-hidden="true">${img('outside', { w: 2000, ratio: 16 / 9, eager: true, alt: '', sizes: '100vw' })}</div>
   <div class="hero-frame marks" data-tilt-stage>
-    <div class="hero-top"><p class="meta">Pre-orders open<br>Pay nothing until it ships</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
+    <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
     <div class="hero-robot" data-depth="1">${img('chest', { w: 1400, ratio: 4 / 5, eager: true, sizes: '(max-width: 860px) 100vw, 60vw' })}</div>
     <div class="hero-stat" data-hero-stat><b>6<span class="unit">h</span></b><span class="meta">Runtime, BONE One</span><br><br><b>23<span class="unit">dB</span></b><span class="meta">When idle</span></div>
     <div class="hero-foot">
       <p>BONE builds home robots that tidy, carry and keep watch. Every model thinks on the robot itself, so nothing it sees leaves your home.</p>
-      <div class="hero-actions"><a class="btn line" href="robots.html">See the robots</a>${chip('Reserve free', 'preorder.html', 'red')}</div>
+      <div class="hero-actions"><a class="btn line" href="technology.html">How they work</a>${chip('See the robots', 'robots.html', 'red')}</div>
     </div>
   </div>
 </section>
@@ -41,7 +41,7 @@ export const home = () => ({
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-line">The robots</h2><p class="lead">Pick the one your home needs. Each works alone and all three work together.</p></div>
     <ul class="index" data-index>
-      ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">From ${eur(r.price)}<br>Ships ${esc(r.ships)}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
+      ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">${esc(r.kind)}<br>${esc(r.stats[0][0])} ${esc(r.stats[0][1])} ${esc(r.stats[0][2].toLowerCase())}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
   <div class="follow" data-follow-card aria-hidden="true"><img alt="" src="${imgUrlFor('chest')}" width="600" height="750"></div>
@@ -98,13 +98,13 @@ export const home = () => ({
 
 <section class="sec" data-theme="dark" aria-labelledby="h-steps">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h-2" id="h-steps">How pre-orders work</h2><p class="lead">Three steps, and you pay nothing until the robot is ready to ship.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-steps">The first week</h2><p class="lead">How a BONE robot settles into a home.</p></div>
     <div class="steps" data-steps>
       <div class="steps-pic" aria-hidden="true">${['face', 'mech', 'full'].map((k, i) => img(k, { w: 1000, ratio: 4 / 5, alt: '', sizes: '(max-width: 860px) 100vw, 40vw', attrs: `data-step-img="${i}"` })).join('')}</div>
       <ol class="steps-list">
-        <li data-step="0"><h3 class="h-3">Reserve free</h3><p class="dim">Choose a robot and a colour. We keep your place in the queue. No card, no deposit.</p></li>
-        <li data-step="1"><h3 class="h-3">Confirm when ready</h3><p class="dim">When your robot is ready to ship, we write to you with the final price and date. Confirm or cancel with one click.</p></li>
-        <li data-step="2"><h3 class="h-3">Delivered and set up</h3><p class="dim">A technician brings it home, maps the rooms with you and stays until it works.</p></li>
+        <li data-step="0"><h3 class="h-3">It meets the house</h3><p class="dim">On the first day it walks every room with you and builds a map it keeps to itself.</p></li>
+        <li data-step="1"><h3 class="h-3">It learns the routines</h3><p class="dim">Show it once where the cups go and how you fold towels. It practises overnight.</p></li>
+        <li data-step="2"><h3 class="h-3">It works quietly</h3><p class="dim">From the second week it does the daily chores on its own and asks before anything new.</p></li>
       </ol>
     </div>
   </div>
@@ -118,7 +118,7 @@ export const home = () => ({
 </section>
 
 <section aria-label="Next steps" data-theme="dark">
-  <div class="tiles"><a class="tile marks" href="robots.html"><span class="t-label">Explore robots ${arrow}</span></a><a class="tile red marks" href="preorder.html"><span class="t-label">Reserve free ${arrow}</span></a></div>
+  <div class="tiles"><a class="tile marks" href="robots.html"><span class="t-label">Explore robots ${arrow}</span></a><a class="tile red marks" href="technology.html"><span class="t-label">How they work ${arrow}</span></a></div>
 </section>
 
 ${newsletter()}
@@ -151,25 +151,25 @@ function sheets() {
 
 export function faq() {
   return [
-    ['Do I pay anything to pre-order?', 'No. A reservation is free and needs no card. We write when your robot is ready to ship, with the final price and date, and you decide then.'],
-    ['Can I cancel?', 'Yes, at any time before you confirm, with the link in any email from us. After you confirm, you have 14 days to return the robot.'],
-    ['Does it need the internet?', 'No. BONE robots work offline. Wi-Fi is used for updates and, if you want, for messages to your phone.'],
+    ['Can I buy a BONE robot?', 'Not yet. BONE is a design concept: this site shows how the robots would look, move and behave at home.'],
+    ['Does it need the internet?', 'No. BONE robots are designed to work offline. Wi-Fi is only for updates and, if you want, messages to your phone.'],
     ['What does it see and keep?', 'Maps of your rooms and the faces you teach it, stored on the robot. Video is not kept unless you ask, and the camera shutter can be closed by hand.'],
-    ['Where do you deliver?', 'First deliveries are planned for Czechia, Slovakia, Austria and Germany, with more countries after the first year.'],
-    ['Is this a real product?', 'BONE is a design concept. Specs on this site are design targets, and pre-orders here are not stored by a company.'],
+    ['How does it learn a new task?', 'You show it once or twice. It practises overnight in a copy of your rooms and asks before trying the task for real.'],
+    ['Is it safe around children and pets?', 'Every joint measures its own load. Above 25 N of unexpected force it stops and backs away, and near children and pets it halves its speed.'],
+    ['Are the specs real?', 'They are design targets for the concept. They show what the robots are meant to do, not measured results.'],
   ].map(([q, a]) => `<details><summary>${q}<i aria-hidden="true">${plus}</i></summary><div class="a"><p>${a}</p></div></details>`);
 }
 
 export function newsletter(id = 'nl') {
   return `<section class="sec" data-theme="red" aria-labelledby="h-${id}">
   <div class="wrap news">
-    <h2 class="h-1" id="h-${id}" data-rise>${lines('Hear first', 'when it ships')}</h2>
+    <h2 class="h-1" id="h-${id}" data-rise>${lines('Follow the', 'prototypes')}</h2>
     <form class="news-form" data-news novalidate>
       <div class="field"><label for="${id}-email">Email</label>
       <div class="inline-form"><input class="input" id="${id}-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="${id}-hint ${id}-err"><button class="btn dark" type="submit">Subscribe</button></div>
-      <p class="hint" id="${id}-hint">One email when ordering opens. Unsubscribe in one click.</p>
+      <p class="hint" id="${id}-hint">One short letter when a prototype moves on. Unsubscribe in one click.</p>
       <p class="err" id="${id}-err" aria-live="polite"></p></div>
-      <p class="done" role="status">You are on the list. See you at launch.</p>
+      <p class="done" role="status">You are on the list. Thank you.</p>
     </form>
   </div>
 </section>`;
@@ -177,12 +177,12 @@ export function newsletter(id = 'nl') {
 
 /* ------------------------------------------------------------------ shop */
 export const shop = () => ({
-  file: 'robots.html', title: 'Robots', description: 'Three BONE robots for the home: One, a full-size humanoid; Arm, a counter-top arm; Mini, a small companion. Reserve any of them free.',
+  file: 'robots.html', title: 'Robots', description: 'Three BONE robots for the home: One, a full-size humanoid; Arm, a counter-top arm; Mini, a small companion.',
   body: `
 <section class="page-head" data-theme="dark">
   <div class="wrap grid">
     <h1 class="h-1" data-rise>${lines('Robots')}</h1>
-    <div class="shop-bar"><p class="lead">Three robots, one system. All of them can be reserved free today.</p></div>
+    <div class="shop-bar"><p class="lead">Three robots, one system. Each works alone; together they share one map of your home.</p></div>
   </div>
 </section>
 <section class="sec-tight" data-theme="dark" aria-label="All robots">
@@ -193,9 +193,8 @@ export const shop = () => ({
     <p class="vh" aria-live="polite" data-filter-status></p>
     <div class="cards" data-cards>
       ${ROBOTS.map((r) => `<article class="card" data-kind="${r.kind}" data-tilt>
-        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">Ships ${esc(r.ships)}</span></div>
-        <div class="body"><div class="row"><h2><a class="stretched" href="robot-${r.slug}.html">${esc(r.name)}</a></h2><span class="price">From ${eur(r.price)}</span></div><p class="dim">${esc(r.line)}</p></div>
-        <div class="actions"><a class="btn sm red" href="preorder.html?m=${r.slug}" data-reserve="${r.slug}">Reserve free</a><a class="btn sm line" href="robot-${r.slug}.html">Details</a></div>
+        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">${esc(r.kind)}</span></div>
+        <div class="body"><div class="row"><h2><a class="stretched" href="robot-${r.slug}.html">${esc(r.name)}</a></h2><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(r.line)}</p></div>
       </article>`).join('\n      ')}
     </div>
   </div>
@@ -207,8 +206,6 @@ export const shop = () => ({
       <thead><tr><th scope="col"><span class="vh">Spec</span></th>${ROBOTS.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead>
       <tbody>
         <tr><th scope="row">Kind</th>${ROBOTS.map((r) => `<td data-l="${esc(r.name)}:">${r.kind}</td>`).join('')}</tr>
-        <tr><th scope="row">Planned price</th>${ROBOTS.map((r) => `<td data-l="${esc(r.name)}:">${eur(r.price)}</td>`).join('')}</tr>
-        <tr><th scope="row">Ships</th>${ROBOTS.map((r) => `<td data-l="${esc(r.name)}:">${r.ships}</td>`).join('')}</tr>
         ${['Height', 'Reach', 'Weight', 'Battery', 'Compute', 'Connectivity'].map((s) => `<tr><th scope="row">${s}</th>${ROBOTS.map((r) => `<td data-l="${esc(r.name)}:">${esc((r.specs.find((x) => x[0] === s) || [, '—'])[1]).replace('—', 'Not applicable')}</td>`).join('')}</tr>`).join('\n        ')}
       </tbody>
     </table></div>
@@ -230,9 +227,8 @@ const drawing = (r) => `<svg class="drawing" viewBox="0 0 390 430" role="img" ar
 </svg>`;
 
 export const product = (r) => ({
-  file: `robot-${r.slug}.html`, title: r.name, description: `${r.name}: ${r.line} Planned price from ${eur(r.price)}, ships ${r.ships}. Reserve free.`,
-  schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: r.name, description: r.lead, brand: { '@type': 'Brand', name: 'BONE' }, image: `https://images.unsplash.com/${IMG[r.hero].id}?w=1200`,
-    offers: { '@type': 'Offer', priceCurrency: 'EUR', price: r.price, availability: 'https://schema.org/PreOrder', url: `${SITE.url}/robot-${r.slug}.html` } }),
+  file: `robot-${r.slug}.html`, title: r.name, description: `${r.name}: ${r.line} A BONE home robot concept.`,
+  schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: r.name, description: r.lead, brand: { '@type': 'Brand', name: 'BONE' }, image: `https://images.unsplash.com/${IMG[r.hero].id}?w=1200`}),
   body: `
 <section class="p-hero" data-theme="dark" aria-labelledby="h-p">
   <div class="bgimg parallax" data-parallax>${img(r.hero, { w: 2200, ratio: 16 / 9, eager: true, sizes: '100vw' })}</div>
@@ -241,7 +237,7 @@ export const product = (r) => ({
     <p class="lead">${esc(r.line)}</p>
   </div>
 </section>
-<nav class="p-sub" aria-label="${esc(r.name)}" data-theme="light"><a href="preorder.html?m=${r.slug}">Reserve free</a><a href="#specs">Specifications</a><a href="robots.html#compare">Compare</a></nav>
+<nav class="p-sub" aria-label="${esc(r.name)}" data-theme="light"><a href="#look">Look around</a><a href="#specs">Specifications</a><a href="robots.html#compare">Compare</a></nav>
 <section class="sec" data-theme="light" aria-labelledby="h-intro">
   <div class="wrap">
     <ol class="crumbs meta"><li><a href="index.html">Home</a></li><li><a href="robots.html">Robots</a></li><li aria-current="page">${esc(r.name)}</li></ol>
@@ -251,7 +247,7 @@ export const product = (r) => ({
     <dl class="spec-rows" style-x>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dt>${n} ${u}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>
   </div>
 </section>
-<section class="sec" data-theme="dark" aria-labelledby="h-look">
+<section class="sec" data-theme="dark" id="look" aria-labelledby="h-look">
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">Drag to turn between views, or pick one below.</p></div>
     <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use left and right arrow keys to turn.">
@@ -281,10 +277,9 @@ export const product = (r) => ({
 <section class="sec" data-theme="dark" aria-labelledby="h-other">
   <div class="wrap">
     <h2 class="h-3" id="h-other">The other robots</h2>
-    <div class="cards cards-2">${ROBOTS.filter((x) => x.slug !== r.slug).map((x) => `<article class="card" data-tilt><div class="ph">${img(x.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, 33vw' })}</div><div class="body"><div class="row"><h3><a class="stretched" href="robot-${x.slug}.html">${esc(x.name)}</a></h3><span class="price">From ${eur(x.price)}</span></div><p class="dim">${esc(x.line)}</p></div></article>`).join('')}</div>
+    <div class="cards cards-2">${ROBOTS.filter((x) => x.slug !== r.slug).map((x) => `<article class="card" data-tilt><div class="ph">${img(x.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, 33vw' })}</div><div class="body"><div class="row"><h3><a class="stretched" href="robot-${x.slug}.html">${esc(x.name)}</a></h3><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(x.line)}</p></div></article>`).join('')}</div>
   </div>
 </section>
-<div class="buy-bar" data-buy><span><b>${esc(r.name)}</b> <span class="meta">From ${eur(r.price)}, ships ${esc(r.ships)}</span></span><a class="btn sm red" href="preorder.html?m=${r.slug}" data-buy-link>Reserve free</a></div>
 `});
 
 /* ------------------------------------------------------------------ technology */
@@ -326,13 +321,21 @@ export const technology = () => ({
     <dl class="spec-rows"><div><dt>Imitation</dt><dd>Learns a task from one or two demonstrations</dd></div><div><dt>Practice</dt><dd>Rehearses overnight in a copy of your rooms</dd></div><div><dt>Asking</dt><dd>Checks with you before any new kind of task</dd></div></dl></div>
   </div>
 </section>
-<section class="sec" data-theme="light" aria-labelledby="h-orbit">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="h-2" id="h-orbit">Details</h2><p class="lead">Drag the ring, or scroll, to look at the parts.</p></div>
-    <div class="ring" data-ring aria-label="Photos of robot details. Drag to turn.">
-      <div class="ring-in" data-ring-in>${['chest', 'profile', 'neck', 'joint', 'hand', 'mech', 'face', 'stand'].map((k) => `<figure class="ring-item">${img(k, { w: 500, ratio: 3 / 4, sizes: '240px' })}</figure>`).join('')}</div>
-    </div>
+<section class="sec xg-sec" data-theme="dark" aria-labelledby="h-orbit">
+  <div class="wrap"><div class="sec-head"><h2 class="h-2" id="h-orbit">Look closer</h2><p class="lead">Drag the field in any direction, or use the arrow keys. Open a part to read about it.</p></div></div>
+  <div class="xg" data-xg tabindex="0" aria-label="Robot parts. Drag or use the arrow keys to move, Enter to open a part.">
+    ${Array.from({ length: 36 }, (_, n) => {
+      const P = [['hand', 'Hand', '11 joints and a force sensor in every fingertip.'], ['profile', 'Visor', 'Six depth cameras behind one dark strip.'], ['mech', 'Torso', 'The 2.1 kWh battery slides out from behind the chest plate.'],
+        ['face', 'Head', 'A physical camera shutter and a light whenever a camera is on.'], ['mech2', 'Spine', 'Belt-driven joints keep it at 23 dB when idle.'], ['arm', 'Arm', 'Seven axes and 0.1 mm repeatability for the counter top.'],
+        ['stand', 'Stance', 'Walks at up to 1.2 m/s and stops on touch.'], ['shadow', 'Graphite', 'A matte, wipe-clean finish that hides fingerprints.'], ['outside', 'Outdoors', 'Sealed joints for balconies and gardens.'], ['group', 'Family', 'Three robots that share one map of your home.']];
+      const [k, t, f] = P[(n * 3 + Math.floor(n / 9)) % P.length];
+      return `<button class="xg-tile" type="button" data-xg-tile data-title="${t}" data-fact="${f}" data-img="${k}">${img(k, { w: 520, ratio: 4 / 5, lazy: false, alt: '', sizes: '260px' })}<span class="xg-cap"><b>${t}</b></span></button>`;
+    }).join('')}
   </div>
+  <dialog class="sheet xg-sheet" data-xg-sheet aria-labelledby="xg-title">
+    <button class="sheet-close" type="button" data-close aria-label="Close">${plus}</button>
+    <div class="sheet-in"><img data-xg-img src="" alt="" width="1200" height="675"><h3 class="h-3" id="xg-title" data-xg-title></h3><p class="dim" data-xg-fact></p></div>
+  </dialog>
 </section>
 ${newsletter('nl3')}
 `});
@@ -354,7 +357,7 @@ export const company = () => ({
         <div><dt>Nothing leaves the home</dt><dd>Thinking happens on the robot. No account, no cloud video.</dd></div>
         <div><dt>Quiet over fast</dt><dd>A robot that is calm to live with beats one that is quick.</dd></div>
         <div><dt>Repairable</dt><dd>Batteries, hands and covers can be swapped at home.</dd></div>
-        <div><dt>Honest dates</dt><dd>You pay when it ships, not before.</dd></div>
+        <div><dt>Asks first</dt><dd>Nothing new is tried without your yes.</dd></div>
       </dl>
     </div>
   </div>
@@ -362,14 +365,14 @@ export const company = () => ({
 <section class="sec" data-theme="dark" id="roadmap" aria-labelledby="h-road">
   <div class="wrap">
     <h2 class="h-2" id="h-road" data-rise>${lines('Roadmap')}</h2>
-    <p class="meta" style-x>Planned dates. We will write to everyone with a reservation if any of them move.</p>
+    <p class="meta" style-x>Planned dates for the concept.</p>
     <div class="tl-wrap" data-timeline><span class="head" aria-hidden="true"></span>
       <ol class="timeline">
         ${[['Spring 2026', 'Concept and first prototypes', 'Mechanics, hands and the on-device planner tested on the bench.'],
-           ['Winter 2026', 'BONE Mini ships', 'First deliveries in Czechia, Slovakia, Austria and Germany.'],
-           ['Spring 2027', 'BONE Arm ships', 'Counter-top arm for kitchens and workshops.'],
-           ['Autumn 2027', 'BONE One ships', 'The full-size humanoid, delivered and set up at home.'],
-           ['2028', 'More countries', 'Delivery and service across the rest of the EU.']]
+           ['Winter 2026', 'BONE Mini prototype', 'The companion robot leaves the bench for real homes.'],
+           ['Spring 2027', 'BONE Arm prototype', 'The counter-top arm in test kitchens and workshops.'],
+           ['Autumn 2027', 'BONE One prototype', 'The full-size humanoid lives with its first test families.'],
+           ['2028', 'One system', 'All three robots share one map and work as a team.']]
           .map(([t, h, p]) => `<li><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
       </ol>
     </div>
@@ -382,78 +385,31 @@ export const company = () => ({
 
 /* ------------------------------------------------------------------ support */
 export const support = () => ({
-  file: 'support.html', title: 'Support', description: 'Answers about BONE pre-orders, privacy, delivery and cancelling, and a form to ask anything else.',
+  file: 'support.html', title: 'Support', description: 'Answers about BONE robots, privacy and safety, and a form to ask anything else.',
   body: `
 <section class="page-head" data-theme="dark"><div class="wrap grid"><h1 class="h-1" data-rise>${lines('Support')}</h1><p class="lead">Most answers are below. If yours is not, write to us.</p></div></section>
 <section class="sec-tight" data-theme="dark" aria-label="Questions"><div class="wrap"><div class="acc" data-acc>${faq().join('')}</div></div></section>
 <section class="sec paper" data-theme="light" id="contact" aria-labelledby="h-form">
-  <div class="wrap label-col"><h2 class="h-3" id="h-form">Ask a question</h2>
-    <form class="contact-form" data-contact novalidate>
-      <div class="row2">
-        <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err"><p class="err" id="c-name-err"></p></div>
-        <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="c-email-err"><p class="err" id="c-email-err"></p></div>
-      </div>
-      <div class="field"><label for="c-topic">Topic</label><select class="input select" id="c-topic" name="topic"><option>Pre-order</option><option>Delivery</option><option>Privacy</option><option>Something else</option></select></div>
-      <div class="field"><label for="c-msg">Message</label><textarea class="input" id="c-msg" name="message" rows="5" required aria-describedby="c-msg-err"></textarea><p class="err" id="c-msg-err"></p></div>
-      <div><button class="btn red" type="submit">Send question</button></div>
-      <p class="done" role="status">Thanks. This is a concept site, so nothing was sent, but your words were checked and kept only in this tab.</p>
-    </form>
-  </div>
-</section>
-`});
-
-/* ------------------------------------------------------------------ checkout */
-export const preorder = () => ({
-  file: 'preorder.html', title: 'Pre-order', description: 'Reserve a BONE robot in three steps. No card and no deposit: you confirm and pay only when it is ready to ship.', scripts: ['checkout.js'],
-  body: `
-<section class="sec paper co-sec" data-theme="light" aria-labelledby="h-co">
-  <div class="wrap">
-    <h1 class="h-2" id="h-co">Reserve your robot</h1>
-    <p class="dim co-lead">Free, no card. You confirm and pay only when it is ready to ship.</p>
-    <div class="co">
-      <form class="co-form" data-checkout novalidate>
-        <ol class="co-steps" data-co-steps><li aria-current="step">Robot</li><li>Your details</li><li>Review</li></ol>
-        <fieldset class="co-panel" data-panel="0"><legend class="vh">Choose a robot and finish</legend>
-          <div class="pick" role="radiogroup" aria-label="Robot">${ROBOTS.map((r, i) => `<input type="radio" name="model" id="m-${r.slug}" value="${r.slug}"${i ? '' : ' checked'}><label for="m-${r.slug}">${img(r.hero, { w: 144, ratio: 1, alt: '', sizes: '72px', lazy: false })}<span><b>${esc(r.name)}</b><small>${esc(r.line)}</small></span><span>${eur(r.price)}</span></label>`).join('')}</div>
-          <div class="field"><span class="label-txt">Finish</span><div class="swatches" role="radiogroup" aria-label="Finish" data-co-finish>${['steel', 'graphite', 'bone'].map((c, i) => `<button class="swatch" type="button" role="radio" aria-checked="${i ? 'false' : 'true'}" data-finish="${c}"><i class="sw-${c}" aria-hidden="true"></i>${{ steel: 'Brushed steel', graphite: 'Graphite', bone: 'Bone white' }[c]}</button>`).join('')}</div></div>
-          <div class="field"><span class="label-txt">Set-up at home</span>
-            <label class="check"><input type="checkbox" name="setup" checked> Technician set-up on delivery, included</label>
-            <label class="check"><input type="checkbox" name="care"> BONE Care, 3 years of repairs and parts (+€390)</label></div>
-          <div class="co-nav"><span></span><button class="btn red chip" type="button" data-next>Continue<i>${arrow}</i></button></div>
-        </fieldset>
-        <fieldset class="co-panel" data-panel="1" hidden><legend class="vh">Your details</legend>
-          <div class="row2">
-            <div class="field"><label for="d-name">Full name</label><input class="input" id="d-name" name="name" autocomplete="name" required aria-describedby="d-name-err"><p class="err" id="d-name-err" aria-live="polite"></p></div>
-            <div class="field"><label for="d-email">Email</label><input class="input" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="d-email-hint d-email-err"><p class="hint" id="d-email-hint">We send the confirmation link here.</p><p class="err" id="d-email-err" aria-live="polite"></p></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="d-country">Delivery country</label><select class="input select" id="d-country" name="country" autocomplete="country-name"><option>Czechia</option><option>Slovakia</option><option>Austria</option><option>Germany</option></select></div>
-            <div class="field"><label for="d-zip">Postcode</label><input class="input" id="d-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required aria-describedby="d-zip-err"><p class="err" id="d-zip-err" aria-live="polite"></p></div>
-          </div>
-          <label class="check"><input type="checkbox" name="news" data-news-opt> Also send me the newsletter</label>
-          <div class="co-nav"><button class="btn line" type="button" data-back>Back</button><button class="btn red chip" type="button" data-next>Review<i>${arrow}</i></button></div>
-        </fieldset>
-        <fieldset class="co-panel" data-panel="2" hidden><legend class="vh">Review</legend>
-          <dl class="review" data-review></dl>
-          <label class="check"><input type="checkbox" id="d-terms" name="terms" required aria-describedby="d-terms-err"> I have read the <a href="terms.html" target="_blank" rel="noopener">pre-order terms</a>. A reservation is free and I can cancel any time.</label>
-          <p class="err" id="d-terms-err" aria-live="polite"></p>
-          <div class="co-nav"><button class="btn line" type="button" data-back>Back</button><button class="btn red chip" type="submit" data-submit>Reserve free<i>${arrow}</i></button></div>
-        </fieldset>
-        <div class="success" data-success hidden tabindex="-1"><h2 class="h-3">Reserved</h2><p class="code" data-code></p><p>Your place is kept. We will write to <b data-success-email></b> when your robot is ready to ship. Nothing has been charged.</p><p class="meta">Concept site: this reservation is kept only in this browser.</p><p><a class="btn chip" href="index.html">Back home<i>${arrow}</i></a></p></div>
-      </form>
-      <aside class="summary" aria-label="Summary" data-summary>
-        <img data-sum-img src="" alt="" width="800" height="600">
-        <dl>
-          <div><dt>Robot</dt><dd data-sum-model></dd></div>
-          <div><dt>Finish</dt><dd data-sum-finish></dd></div>
-          <div><dt>Ships</dt><dd data-sum-ships></dd></div>
-          <div><dt>Planned price</dt><dd data-sum-price></dd></div>
-          <div data-sum-care-row hidden><dt>BONE Care</dt><dd>€390</dd></div>
-          <div><dt>Due today</dt><dd class="total">€0</dd></div>
-        </dl>
-        <p class="note">You confirm and pay only when your robot is ready to ship. Prices include VAT.</p>
-      </aside>
+  <div class="wrap contact">
+    <div class="contact-side">
+      <h2 class="h-2" id="h-form">Ask a question</h2>
+      <p class="lead">The robots, privacy, safety or anything else. One form, a real answer.</p>
+      <ul class="contact-points">
+        <li>${arrow}<span>Answers in English or Czech</span></li>
+        <li>${arrow}<span>No account needed</span></li>
+        <li>${arrow}<span>Concept site: nothing is sent yet</span></li>
+      </ul>
     </div>
+    <form class="contact-form panel" data-contact novalidate>
+      <div class="row2">
+        <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Jana Nováková" required aria-describedby="c-name-err"><p class="err" id="c-name-err" aria-live="polite"></p></div>
+        <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="c-email-err"><p class="err" id="c-email-err" aria-live="polite"></p></div>
+      </div>
+      <div class="field"><label for="c-topic">Topic</label><select class="input" id="c-topic" name="topic"><option>The robots</option><option>Privacy and data</option><option>Safety</option><option>Press and collaboration</option><option>Something else</option></select></div>
+      <div class="field"><div class="label-row"><label for="c-msg">Message</label><span class="hint" data-count-msg aria-hidden="true">0 / 1000</span></div><textarea class="input" id="c-msg" name="message" rows="6" maxlength="1000" placeholder="What would you like to know?" required aria-describedby="c-msg-err"></textarea><p class="err" id="c-msg-err" aria-live="polite"></p></div>
+      <div class="form-foot"><p class="hint">We only use your email to answer this question.</p><button class="btn red chip" type="submit">Send question<i>${arrow}</i></button></div>
+      <div class="done" role="status" tabindex="-1"><span class="done-mark" aria-hidden="true">${arrow}</span><div><b>Thanks, your question is ready.</b><p>This is a concept site, so nothing was sent. Your words stayed in this tab.</p></div></div>
+    </form>
   </div>
 </section>
 `});
@@ -466,21 +422,13 @@ const simple = (file, title, description, h, html) => ({ file, title, descriptio
 export const privacy = () => simple('privacy.html', 'Privacy', 'What this site stores and what it does not: no cookies, no tracking, preferences kept in your browser.', 'Privacy', `
 <p class="lead">This site does not track you and sets no cookies.</p>
 <h2>What is stored, and where</h2>
-<p>Only in your own browser (local storage): whether interface sound is on, and a draft of a reservation while you fill it in. You can clear both by clearing site data in your browser.</p>
+<p>Only in your own browser (local storage): whether interface sound is on. You can clear it by clearing site data in your browser.</p>
 <h2 id="cookies">Cookies</h2>
 <p>None. That is why there is no cookie banner.</p>
 <h2>Forms</h2>
-<p>BONE is a design concept. The newsletter, contact and reservation forms check what you type but send nothing to a server.</p>
+<p>BONE is a design concept. The newsletter and contact forms check what you type but send nothing to a server.</p>
 <h2>Photos</h2>
 <p>Photos load from Unsplash's image service, which receives your IP address like any web server. See <a href="https://unsplash.com/privacy" rel="noopener">Unsplash's privacy policy</a>.</p>`);
-
-export const terms = () => simple('terms.html', 'Pre-order terms', 'How a BONE reservation works: free, no card, cancel any time, confirm and pay only when it ships.', 'Pre-order terms', `
-<p class="lead">A reservation keeps your place. It is not a purchase.</p>
-<h2>Free and without a card</h2><p>Reserving costs nothing and asks for no payment details.</p>
-<h2>Confirming</h2><p>When your robot is ready to ship we send the final price, the delivery date and a link to confirm. If you do not confirm within 14 days, the reservation ends.</p>
-<h2>Cancelling</h2><p>You can cancel at any time before you confirm. After delivery you have 14 days to return the robot.</p>
-<h2>Specifications</h2><p>Specs and prices on this site are design targets and may change. You will see the final ones before you confirm.</p>
-<h2>Concept</h2><p>BONE is a design concept. Reservations on this site are kept only in your browser.</p>`);
 
 export const credits = () => simple('credits.html', 'Photo credits', 'The photographers whose Unsplash photos are used on this site.', 'Photo credits', `
 <p class="lead">Every photo on this site is from Unsplash, shown in black and white.</p>
