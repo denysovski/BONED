@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-nav-start="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Technology | BONE</title>
+<meta name="description" content="How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://denysovski.github.io/BONED/technology.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BONE">
+<meta property="og:title" content="Technology | BONE"><meta property="og:description" content="How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.">
+<meta property="og:image" content="https://denysovski.github.io/BONED/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="assets/css/bone.css">
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/Flip.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/bone.js" defer></script>
+
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <nav class="nav-bar" aria-label="Main">
+    <div class="nav-side"><a class="nav-link only-wide" href="robots.html"><span class="roll"><span>Robots</span><span aria-hidden="true">Robots</span></span></a><a class="nav-link only-wide" href="technology.html" aria-current="page"><span class="roll"><span>Technology</span><span aria-hidden="true">Technology</span></span></a></div>
+    <a class="nav-logo" href="index.html" aria-label="BONE, home"><svg class="wm solid" viewBox="-2 -2 476 104" role="img" aria-label="BONE"><path class="o" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/><path class="i" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/></svg></a>
+    <div class="nav-side end"><a class="nav-link only-wide" href="company.html"><span class="roll"><span>Company</span><span aria-hidden="true">Company</span></span></a>
+      <a class="nav-cta only-wide" href="preorder.html">Pre-order <span class="count" data-count></span></a>
+      <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-theme="red">
+  <div class="menu-in">
+    <div>
+      <div class="menu-word"><svg class="wm " viewBox="-2 -2 476 104" role="img" aria-label="BONE"><path class="o" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/><path class="i" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/></svg></div>
+      <div class="menu-small">
+        <a href="robot-one.html">BONE One <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="robot-arm.html">BONE Arm <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="robot-mini.html">BONE Mini <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a href="support.html">Support <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="credits.html">Photo credits <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="privacy.html">Privacy <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+    <ul class="menu-big">
+      <li><a href="index.html"><small>Start</small>Home</a></li>
+      <li><a href="robots.html"><small>Three models</small>Robots</a></li>
+      <li><a href="technology.html" aria-current="page"><small>How they work</small>Technology</a></li>
+      <li><a href="company.html"><small>Who and when</small>Company</a></li>
+      <li><a href="support.html"><small>Questions</small>Support</a></li>
+      <li><a href="preorder.html"><small>Reserve free</small>Pre-order</a></li>
+    </ul>
+    <div class="menu-foot"><p class="meta">Pre-orders open. You pay nothing until your robot ships.</p><img src="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=240&h=240&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=96&h=96&fit=crop&crop=entropy&auto=format&q=70&sat=-100 96w, https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=144&h=144&fit=crop&crop=entropy&auto=format&q=70&sat=-100 144w, https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=240&h=240&fit=crop&crop=entropy&auto=format&q=70&sat=-100 240w" sizes="120px" width="240" height="240" alt="" class="menu-thumb" loading="lazy" decoding="async"></div>
+  </div>
+</div>
+<main id="main">
+
+<section class="page-head tech-head" data-theme="light">
+  <div class="wrap">
+    <p class="ghost" aria-hidden="true">Motion</p>
+    <h1 class="h-1" data-rise><span class="rise-line"><span>Machines that</span></span><span class="rise-line"><span>learn the home</span></span></h1>
+  </div>
+</section>
+<section class="sec" data-theme="light" aria-label="What BONE does">
+  <div class="wrap">
+    <p class="rebus" data-rebus>
+      <span>Robots</span> <span class="rb-img"><img src="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=400&h=250&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=160&h=100&fit=crop&crop=entropy&auto=format&q=70&sat=-100 160w, https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=240&h=150&fit=crop&crop=entropy&auto=format&q=70&sat=-100 240w, https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=400&h=250&fit=crop&crop=entropy&auto=format&q=70&sat=-100 400w" sizes="160px" width="400" height="250" alt="Robot hand" loading="lazy" decoding="async"></span> <span>that tidy,</span>
+      <span>fetch</span> <span class="rb-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 22V12a2 2 0 0 1 4 0v6M12 12V8a2 2 0 0 1 4 0v10M16 10a2 2 0 0 1 4 0v8M20 13a2 2 0 0 1 4 0v5c0 5-3 8-8 8h-1c-3 0-5-1-7-4l-3-5a2 2 0 0 1 3-2l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>and keep</span> <span class="rb-out">watch</span>
+      <span class="rb-img"><img src="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=400&h=250&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=160&h=100&fit=crop&crop=entropy&auto=format&q=70&sat=-100 160w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=240&h=150&fit=crop&crop=entropy&auto=format&q=70&sat=-100 240w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=400&h=250&fit=crop&crop=entropy&auto=format&q=70&sat=-100 400w" sizes="160px" width="400" height="250" alt="Robot face" loading="lazy" decoding="async"></span> <span>while you</span> <span class="rb-out">rest</span>
+    </p>
+  </div>
+</section>
+<section class="hcase" data-hcase data-theme="dark" aria-labelledby="h-sys">
+  <div class="hcase-pin">
+    <h2 class="vh" id="h-sys">The system</h2>
+    <div class="hcase-track" data-hcase-track>
+      <article class="hcase-panel"><div class="ph"><img src="https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=480&h=360&fit=crop&crop=entropy&auto=format&q=70&sat=-100 480w, https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=720&h=540&fit=crop&crop=entropy&auto=format&q=70&sat=-100 720w, https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="900" alt="Close view of a chrome robot head and neck joints" loading="lazy" decoding="async"></div><div class="txt"><h3 class="h-2">Perception</h3><p class="dim">Six depth cameras and four microphones build a live map of every room. It knows the difference between a sock and a cable.</p></div></article>
+      <article class="hcase-panel"><div class="ph"><img src="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=480&h=360&fit=crop&crop=entropy&auto=format&q=70&sat=-100 480w, https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=720&h=540&fit=crop&crop=entropy&auto=format&q=70&sat=-100 720w, https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="900" alt="White robot hand, fingers slightly bent" loading="lazy" decoding="async"></div><div class="txt"><h3 class="h-2">Hands</h3><p class="dim">Eleven joints and fingertip force sensors per hand. Grip is learned once per object and remembered.</p></div></article>
+      <article class="hcase-panel"><div class="ph"><img src="https://images.unsplash.com/photo-1786033154018-d99bcbf2959c?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1786033154018-d99bcbf2959c?w=480&h=360&fit=crop&crop=entropy&auto=format&q=70&sat=-100 480w, https://images.unsplash.com/photo-1786033154018-d99bcbf2959c?w=720&h=540&fit=crop&crop=entropy&auto=format&q=70&sat=-100 720w, https://images.unsplash.com/photo-1786033154018-d99bcbf2959c?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="900" alt="Humanoid robot torso with visible internal mechanics" loading="lazy" decoding="async"></div><div class="txt"><h3 class="h-2">Mind</h3><p class="dim">A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.</p></div></article>
+      <article class="hcase-panel"><div class="ph"><img src="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=480&h=360&fit=crop&crop=entropy&auto=format&q=70&sat=-100 480w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=720&h=540&fit=crop&crop=entropy&auto=format&q=70&sat=-100 720w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="900" alt="White robot head with exposed joints on black" loading="lazy" decoding="async"></div><div class="txt"><h3 class="h-2">Privacy</h3><p class="dim">Everything is processed on the robot. A physical shutter covers the cameras, and a light shows when they are on.</p></div></article>
+      <article class="hcase-panel"><div class="ph"><img src="https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=480&h=360&fit=crop&crop=entropy&auto=format&q=70&sat=-100 480w, https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=720&h=540&fit=crop&crop=entropy&auto=format&q=70&sat=-100 720w, https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=1200&h=900&fit=crop&crop=entropy&auto=format&q=70&sat=-100 1200w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="900" alt="Steel robot standing in a dark room" loading="lazy" decoding="async"></div><div class="txt"><h3 class="h-2">Power</h3><p class="dim">A 2.1 kWh battery you can swap in seconds, and a dock the robot finds by itself.</p></div></article>
+    </div>
+  </div>
+</section>
+<section class="sec" data-theme="dark" aria-labelledby="h-learn">
+  <div class="wrap grid">
+    <h2 class="h-2" id="h-learn" data-rise><span class="rise-line"><span>It learns by</span></span><span class="rise-line"><span>watching you</span></span></h2>
+    <div class="learn-text"><p class="lead">Show it once how you fold a towel or where the cups go. It practises in a simulation of your home overnight and asks before trying something new.</p>
+    <dl class="spec-rows"><div><dt>Imitation</dt><dd>Learns a task from one or two demonstrations</dd></div><div><dt>Practice</dt><dd>Rehearses overnight in a copy of your rooms</dd></div><div><dt>Asking</dt><dd>Checks with you before any new kind of task</dd></div></dl></div>
+  </div>
+</section>
+<section class="sec" data-theme="light" aria-labelledby="h-orbit">
+  <div class="wrap">
+    <div class="label-col"><h2 class="meta" id="h-orbit">Details</h2><p class="lead">Drag the ring, or scroll, to look at the parts.</p></div>
+    <div class="ring" data-ring aria-label="Photos of robot details. Drag to turn.">
+      <div class="ring-in" data-ring-in><figure class="ring-item"><img src="https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="Polished steel robot torso against a black background" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="Steel robot head in profile, lit from the side" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1770249196589-36453bf42a4b?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="Close view of a chrome robot head and neck joints" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1676115201783-7c13592cb05d?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1676115201783-7c13592cb05d?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1676115201783-7c13592cb05d?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1676115201783-7c13592cb05d?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="Chrome robot shoulder and neck in close up" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="White robot hand, fingers slightly bent" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1786165015358-823e20237438?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1786165015358-823e20237438?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1786165015358-823e20237438?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1786165015358-823e20237438?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="Humanoid robot with exposed mechanical joints" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="White robot head with exposed joints on black" loading="lazy" decoding="async"></figure><figure class="ring-item"><img src="https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=200&h=267&fit=crop&crop=entropy&auto=format&q=70&sat=-100 200w, https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=300&h=400&fit=crop&crop=entropy&auto=format&q=70&sat=-100 300w, https://images.unsplash.com/photo-1625314876522-a908c4c01167?w=500&h=667&fit=crop&crop=entropy&auto=format&q=70&sat=-100 500w" sizes="240px" width="500" height="667" alt="Steel robot standing in a dark room" loading="lazy" decoding="async"></figure></div>
+    </div>
+  </div>
+</section>
+<section class="sec" data-theme="red" aria-labelledby="h-nl3">
+  <div class="wrap news">
+    <h2 class="h-1" id="h-nl3" data-rise><span class="rise-line"><span>Hear first</span></span><span class="rise-line"><span>when it ships</span></span></h2>
+    <form class="news-form" data-news novalidate>
+      <div class="field"><label for="nl3-email">Email</label>
+      <div class="inline-form"><input class="input" id="nl3-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="nl3-hint nl3-err"><button class="btn dark" type="submit">Subscribe</button></div>
+      <p class="hint" id="nl3-hint">One email when ordering opens. Unsubscribe in one click.</p>
+      <p class="err" id="nl3-err" aria-live="polite"></p></div>
+      <p class="done" role="status">You are on the list. See you at launch.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot" data-theme="carbon">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-news">
+        <h2>Newsletter</h2>
+        <p>One short letter when a robot is ready to order. Nothing else.</p>
+        <form class="news-form" data-news novalidate>
+          <div class="field"><label class="vh" for="fn-email">Email</label>
+          <div class="inline-form"><input class="input" id="fn-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="fn-err"><button class="btn sm" type="submit">Subscribe</button></div>
+          <p class="err" id="fn-err" aria-live="polite"></p></div>
+          <p class="done" role="status">You are on the list. <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+        </form>
+      </div>
+      <div><h2>Robots</h2><ul><li><a href="robot-one.html">BONE One</a></li><li><a href="robot-arm.html">BONE Arm</a></li><li><a href="robot-mini.html">BONE Mini</a></li><li><a href="robots.html#compare">Compare</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="technology.html">Technology</a></li><li><a href="company.html">Company</a></li><li><a href="company.html#roadmap">Roadmap</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="preorder.html">Pre-order</a></li><li><a href="support.html">Support</a></li><li><a href="support.html#contact">Contact</a></li><li><a href="https://github.com/denysovski/BONED" rel="noopener">Source on GitHub</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Pre-order terms</a></li><li><a href="privacy.html#cookies">No cookies</a></li></ul></div>
+    </div>
+    <div class="foot-tiles">
+      <div><span class="meta">Status</span><b><span class="status-dot" aria-hidden="true"></span>Pre-orders open</b></div>
+      <div><span class="meta">Prague</span><b><time data-clock>--:--</time></b></div>
+      <div><span class="meta">Next to ship</span><b>BONE Mini, winter 2026</b></div>
+      <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="foot-word" aria-hidden="true"><svg class="wm " viewBox="-2 -2 476 104" role="img" aria-label=""><path class="o" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/><path class="i" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/></svg></div>
+    <div class="foot-bottom">
+      <p>© 2026 BONE. A design concept by <a href="https://github.com/denysovski" rel="noopener">denysovski</a>. Specs are design targets.</p>
+      <a class="tlink" href="#top" data-top><span>Back to top</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

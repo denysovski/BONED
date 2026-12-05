@@ -1,0 +1,139 @@
+// Shared pieces for the BONE build: images, wordmark, icons, head, navigation, menu, footer.
+import { readFileSync } from 'node:fs';
+
+export const IMG = JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8'));
+export const ROBOTS = JSON.parse(readFileSync(new URL('../src/data/robots.json', import.meta.url), 'utf8'));
+export const SITE = { name: 'BONE', url: 'https://denysovski.github.io/BONED', lang: 'en', year: 2026 };
+
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const eur = (n) => '€' + n.toLocaleString('en-GB');
+
+// Unsplash image CDN, greyscale on the server (sat=-100), cropped to the ratio we lay out.
+const src = (id, w, h) => `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&crop=entropy&auto=format&q=70&sat=-100`;
+export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, alt, attrs = '' } = {}) {
+  const p = IMG[key]; if (!p) throw new Error('No image ' + key);
+  const h = Math.round(w / ratio);
+  const set = [0.4, 0.6, 1].map((f) => { const ww = Math.round(w * f); return `${src(p.id, ww, Math.round(ww / ratio))} ${ww}w`; }).join(', ');
+  return `<img src="${src(p.id, w, h)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt ?? p.alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${attrs ? ' ' + attrs : ''}>`;
+}
+export const imgUrl = (key, w = 1200, ratio = 4 / 5) => src(IMG[key].id, w, Math.round(w / ratio));
+
+// Wordmark: four letters drawn from straight strokes with cut corners, outlined like a stencil.
+const WM = 'M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448';
+export const wordmark = (cls = '', label = 'BONE') =>
+  `<svg class="wm ${cls}" viewBox="-2 -2 476 104" role="img" aria-label="${label}"><path class="o" d="${WM}"/><path class="i" d="${WM}"/></svg>`;
+
+export const arrow = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+export const plus = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+export const chip = (label, href, cls = '') => `<a class="btn chip ${cls}" href="${href}">${label}<i>${arrow}</i></a>`;
+
+const NAV_L = [['robots.html', 'Robots'], ['technology.html', 'Technology']];
+const NAV_R = [['company.html', 'Company']];
+const roll = (t) => `<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
+
+export function nav(current) {
+  const link = ([h, t]) => `<a class="nav-link only-wide" href="${h}"${h === current ? ' aria-current="page"' : ''}>${roll(t)}</a>`;
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <nav class="nav-bar" aria-label="Main">
+    <div class="nav-side">${NAV_L.map(link).join('')}</div>
+    <a class="nav-logo" href="index.html" aria-label="BONE, home">${wordmark('solid', 'BONE')}</a>
+    <div class="nav-side end">${NAV_R.map(link).join('')}
+      <a class="nav-cta only-wide" href="preorder.html"${current === 'preorder.html' ? ' aria-current="page"' : ''}>Pre-order <span class="count" data-count></span></a>
+      <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-theme="red">
+  <div class="menu-in">
+    <div>
+      <div class="menu-word">${wordmark('', 'BONE')}</div>
+      <div class="menu-small">
+        ${ROBOTS.map((r) => `<a href="robot-${r.slug}.html">${esc(r.name)} ${arrow}</a>`).join('')}
+        <a href="support.html">Support ${arrow}</a><a href="credits.html">Photo credits ${arrow}</a><a href="privacy.html">Privacy ${arrow}</a>
+      </div>
+    </div>
+    <ul class="menu-big">
+      ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when'], ['support.html', 'Support', 'Questions'], ['preorder.html', 'Pre-order', 'Reserve free']]
+        .map(([h, t, s]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ''}><small>${s}</small>${t}</a></li>`).join('\n      ')}
+    </ul>
+    <div class="menu-foot"><p class="meta" style-free>Pre-orders open. You pay nothing until your robot ships.</p>${img('profile', { w: 240, ratio: 1, cls: 'menu-thumb', sizes: '120px', alt: '' })}</div>
+  </div>
+</div>`.replace(' style-free', '');
+}
+
+export function footer() {
+  return `<footer class="foot" data-theme="carbon">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-news">
+        <h2>Newsletter</h2>
+        <p>One short letter when a robot is ready to order. Nothing else.</p>
+        <form class="news-form" data-news novalidate>
+          <div class="field"><label class="vh" for="fn-email">Email</label>
+          <div class="inline-form"><input class="input" id="fn-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="fn-err"><button class="btn sm" type="submit">Subscribe</button></div>
+          <p class="err" id="fn-err" aria-live="polite"></p></div>
+          <p class="done" role="status">You are on the list. ${arrow}</p>
+        </form>
+      </div>
+      <div><h2>Robots</h2><ul>${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html">${esc(r.name)}</a></li>`).join('')}<li><a href="robots.html#compare">Compare</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="technology.html">Technology</a></li><li><a href="company.html">Company</a></li><li><a href="company.html#roadmap">Roadmap</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="preorder.html">Pre-order</a></li><li><a href="support.html">Support</a></li><li><a href="support.html#contact">Contact</a></li><li><a href="https://github.com/denysovski/BONED" rel="noopener">Source on GitHub</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Pre-order terms</a></li><li><a href="privacy.html#cookies">No cookies</a></li></ul></div>
+    </div>
+    <div class="foot-tiles">
+      <div><span class="meta">Status</span><b><span class="status-dot" aria-hidden="true"></span>Pre-orders open</b></div>
+      <div><span class="meta">Prague</span><b><time data-clock>--:--</time></b></div>
+      <div><span class="meta">Next to ship</span><b>BONE Mini, winter 2026</b></div>
+      <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">${wordmark('', '')}</div>
+    <div class="foot-bottom">
+      <p>© ${SITE.year} BONE. A design concept by <a href="https://github.com/denysovski" rel="noopener">denysovski</a>. Specs are design targets.</p>
+      <a class="tlink" href="#top" data-top><span>Back to top</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>`;
+}
+
+export function page({ file, title, description, body, theme = 'dark', scripts = [], loader = false, schema = '', image = 'chest' }) {
+  const t = title ? `${title} | BONE` : 'BONE: home robots you can pre-order';
+  return `<!doctype html>
+<html lang="en" data-nav-start="${theme}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(t)}</title>
+<meta name="description" content="${esc(description)}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="${SITE.url}/${file === 'index.html' ? '' : file}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BONE">
+<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE.url}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="assets/css/bone.css">
+${schema ? `<script type="application/ld+json">${schema}</script>` : ''}
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/Flip.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/bone.js" defer></script>
+${scripts.map((s) => `<script src="assets/js/${s}" defer></script>`).join('\n')}
+</head>
+<body id="top">
+${loader ? `<div class="loader" data-loader aria-hidden="true">${wordmark('', '')}<p class="meta">Waking up</p><div class="bar"><i></i></div></div>` : ''}
+${nav(file)}
+<main id="main">
+${body}
+</main>
+${footer()}
+</body>
+</html>
+`;
+}

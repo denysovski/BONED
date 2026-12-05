@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-nav-start="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robots | BONE</title>
+<meta name="description" content="Three BONE robots for the home: One, a full-size humanoid; Arm, a counter-top arm; Mini, a small companion. Reserve any of them free.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://denysovski.github.io/BONED/robots.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BONE">
+<meta property="og:title" content="Robots | BONE"><meta property="og:description" content="Three BONE robots for the home: One, a full-size humanoid; Arm, a counter-top arm; Mini, a small companion. Reserve any of them free.">
+<meta property="og:image" content="https://denysovski.github.io/BONED/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="assets/css/bone.css">
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/Flip.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/bone.js" defer></script>
+
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <nav class="nav-bar" aria-label="Main">
+    <div class="nav-side"><a class="nav-link only-wide" href="robots.html" aria-current="page"><span class="roll"><span>Robots</span><span aria-hidden="true">Robots</span></span></a><a class="nav-link only-wide" href="technology.html"><span class="roll"><span>Technology</span><span aria-hidden="true">Technology</span></span></a></div>
+    <a class="nav-logo" href="index.html" aria-label="BONE, home"><svg class="wm solid" viewBox="-2 -2 476 104" role="img" aria-label="BONE"><path class="o" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/><path class="i" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/></svg></a>
+    <div class="nav-side end"><a class="nav-link only-wide" href="company.html"><span class="roll"><span>Company</span><span aria-hidden="true">Company</span></span></a>
+      <a class="nav-cta only-wide" href="preorder.html">Pre-order <span class="count" data-count></span></a>
+      <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-theme="red">
+  <div class="menu-in">
+    <div>
+      <div class="menu-word"><svg class="wm " viewBox="-2 -2 476 104" role="img" aria-label="BONE"><path class="o" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/><path class="i" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/></svg></div>
+      <div class="menu-small">
+        <a href="robot-one.html">BONE One <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="robot-arm.html">BONE Arm <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="robot-mini.html">BONE Mini <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a href="support.html">Support <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="credits.html">Photo credits <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="privacy.html">Privacy <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+    <ul class="menu-big">
+      <li><a href="index.html"><small>Start</small>Home</a></li>
+      <li><a href="robots.html" aria-current="page"><small>Three models</small>Robots</a></li>
+      <li><a href="technology.html"><small>How they work</small>Technology</a></li>
+      <li><a href="company.html"><small>Who and when</small>Company</a></li>
+      <li><a href="support.html"><small>Questions</small>Support</a></li>
+      <li><a href="preorder.html"><small>Reserve free</small>Pre-order</a></li>
+    </ul>
+    <div class="menu-foot"><p class="meta">Pre-orders open. You pay nothing until your robot ships.</p><img src="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=240&h=240&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=96&h=96&fit=crop&crop=entropy&auto=format&q=70&sat=-100 96w, https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=144&h=144&fit=crop&crop=entropy&auto=format&q=70&sat=-100 144w, https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=240&h=240&fit=crop&crop=entropy&auto=format&q=70&sat=-100 240w" sizes="120px" width="240" height="240" alt="" class="menu-thumb" loading="lazy" decoding="async"></div>
+  </div>
+</div>
+<main id="main">
+
+<section class="page-head" data-theme="dark">
+  <div class="wrap grid">
+    <h1 class="h-1" data-rise><span class="rise-line"><span>Robots</span></span></h1>
+    <div class="shop-bar"><p class="lead">Three robots, one system. All of them can be reserved free today.</p></div>
+  </div>
+</section>
+<section class="sec-tight" data-theme="dark" aria-label="All robots">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Filter robots" data-filter>
+      <button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Humanoid">Humanoid</button><button type="button" aria-pressed="false" data-f="Arm">Arm</button><button type="button" aria-pressed="false" data-f="Companion">Companion</button>
+    </div>
+    <p class="vh" aria-live="polite" data-filter-status></p>
+    <div class="cards" data-cards>
+      <article class="card" data-kind="Humanoid" data-tilt>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=900&h=1125&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=360&h=450&fit=crop&crop=entropy&auto=format&q=70&sat=-100 360w, https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=540&h=675&fit=crop&crop=entropy&auto=format&q=70&sat=-100 540w, https://images.unsplash.com/photo-1625314868143-20e93ce3ff33?w=900&h=1125&fit=crop&crop=entropy&auto=format&q=70&sat=-100 900w" sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw" width="900" height="1125" alt="Polished steel robot torso against a black background" loading="lazy" decoding="async"><span class="tag">Ships Autumn 2027</span></div>
+        <div class="body"><div class="row"><h2><a class="stretched" href="robot-one.html">BONE One</a></h2><span class="price">From €18,900</span></div><p class="dim">A full-size home humanoid that tidies, carries and fetches.</p></div>
+        <div class="actions"><a class="btn sm red" href="preorder.html?m=one" data-reserve="one">Reserve free</a><a class="btn sm line" href="robot-one.html">Details</a></div>
+      </article>
+      <article class="card" data-kind="Arm" data-tilt>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1786539861520-6e91dc64a958?w=900&h=1125&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1786539861520-6e91dc64a958?w=360&h=450&fit=crop&crop=entropy&auto=format&q=70&sat=-100 360w, https://images.unsplash.com/photo-1786539861520-6e91dc64a958?w=540&h=675&fit=crop&crop=entropy&auto=format&q=70&sat=-100 540w, https://images.unsplash.com/photo-1786539861520-6e91dc64a958?w=900&h=1125&fit=crop&crop=entropy&auto=format&q=70&sat=-100 900w" sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw" width="900" height="1125" alt="Robotic arm with black joints and a mechanical hand" loading="lazy" decoding="async"><span class="tag">Ships Spring 2027</span></div>
+        <div class="body"><div class="row"><h2><a class="stretched" href="robot-arm.html">BONE Arm</a></h2><span class="price">From €4,900</span></div><p class="dim">A counter-top arm for the kitchen and the workshop.</p></div>
+        <div class="actions"><a class="btn sm red" href="preorder.html?m=arm" data-reserve="arm">Reserve free</a><a class="btn sm line" href="robot-arm.html">Details</a></div>
+      </article>
+      <article class="card" data-kind="Companion" data-tilt>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=900&h=1125&fit=crop&crop=entropy&auto=format&q=70&sat=-100" srcset="https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=360&h=450&fit=crop&crop=entropy&auto=format&q=70&sat=-100 360w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=540&h=675&fit=crop&crop=entropy&auto=format&q=70&sat=-100 540w, https://images.unsplash.com/photo-1737644467636-6b0053476bb2?w=900&h=1125&fit=crop&crop=entropy&auto=format&q=70&sat=-100 900w" sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw" width="900" height="1125" alt="White robot head with exposed joints on black" loading="lazy" decoding="async"><span class="tag">Ships Winter 2026</span></div>
+        <div class="body"><div class="row"><h2><a class="stretched" href="robot-mini.html">BONE Mini</a></h2><span class="price">From €1,290</span></div><p class="dim">A small companion that watches the house while you are out.</p></div>
+        <div class="actions"><a class="btn sm red" href="preorder.html?m=mini" data-reserve="mini">Reserve free</a><a class="btn sm line" href="robot-mini.html">Details</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec" data-theme="light" id="compare" aria-labelledby="h-cmp">
+  <div class="wrap">
+    <div class="label-col"><h2 class="meta" id="h-cmp">Compare</h2><p class="lead">The numbers side by side.</p></div>
+    <div class="table-scroll"><table class="compare">
+      <thead><tr><th scope="col"><span class="vh">Spec</span></th><th scope="col">BONE One</th><th scope="col">BONE Arm</th><th scope="col">BONE Mini</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Kind</th><td data-l="BONE One:">Humanoid</td><td data-l="BONE Arm:">Arm</td><td data-l="BONE Mini:">Companion</td></tr>
+        <tr><th scope="row">Planned price</th><td data-l="BONE One:">€18,900</td><td data-l="BONE Arm:">€4,900</td><td data-l="BONE Mini:">€1,290</td></tr>
+        <tr><th scope="row">Ships</th><td data-l="BONE One:">Autumn 2027</td><td data-l="BONE Arm:">Spring 2027</td><td data-l="BONE Mini:">Winter 2026</td></tr>
+        <tr><th scope="row">Height</th><td data-l="BONE One:">168 cm</td><td data-l="BONE Arm:">Not applicable</td><td data-l="BONE Mini:">38 cm</td></tr>
+        <tr><th scope="row">Reach</th><td data-l="BONE One:">Not applicable</td><td data-l="BONE Arm:">85 cm</td><td data-l="BONE Mini:">Not applicable</td></tr>
+        <tr><th scope="row">Weight</th><td data-l="BONE One:">52 kg</td><td data-l="BONE Arm:">9 kg</td><td data-l="BONE Mini:">3.4 kg</td></tr>
+        <tr><th scope="row">Battery</th><td data-l="BONE One:">2.1 kWh, swappable</td><td data-l="BONE Arm:">Not applicable</td><td data-l="BONE Mini:">14 h, self-docking</td></tr>
+        <tr><th scope="row">Compute</th><td data-l="BONE One:">On-device, no cloud needed</td><td data-l="BONE Arm:">On-device</td><td data-l="BONE Mini:">On-device</td></tr>
+        <tr><th scope="row">Connectivity</th><td data-l="BONE One:">Wi-Fi 7, Bluetooth 5.4</td><td data-l="BONE Arm:">Wi-Fi 7, Bluetooth 5.4</td><td data-l="BONE Mini:">Wi-Fi 7, Bluetooth 5.4</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="sec" data-theme="red" aria-labelledby="h-nl2">
+  <div class="wrap news">
+    <h2 class="h-1" id="h-nl2" data-rise><span class="rise-line"><span>Hear first</span></span><span class="rise-line"><span>when it ships</span></span></h2>
+    <form class="news-form" data-news novalidate>
+      <div class="field"><label for="nl2-email">Email</label>
+      <div class="inline-form"><input class="input" id="nl2-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="nl2-hint nl2-err"><button class="btn dark" type="submit">Subscribe</button></div>
+      <p class="hint" id="nl2-hint">One email when ordering opens. Unsubscribe in one click.</p>
+      <p class="err" id="nl2-err" aria-live="polite"></p></div>
+      <p class="done" role="status">You are on the list. See you at launch.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot" data-theme="carbon">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-news">
+        <h2>Newsletter</h2>
+        <p>One short letter when a robot is ready to order. Nothing else.</p>
+        <form class="news-form" data-news novalidate>
+          <div class="field"><label class="vh" for="fn-email">Email</label>
+          <div class="inline-form"><input class="input" id="fn-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="fn-err"><button class="btn sm" type="submit">Subscribe</button></div>
+          <p class="err" id="fn-err" aria-live="polite"></p></div>
+          <p class="done" role="status">You are on the list. <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+        </form>
+      </div>
+      <div><h2>Robots</h2><ul><li><a href="robot-one.html">BONE One</a></li><li><a href="robot-arm.html">BONE Arm</a></li><li><a href="robot-mini.html">BONE Mini</a></li><li><a href="robots.html#compare">Compare</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="technology.html">Technology</a></li><li><a href="company.html">Company</a></li><li><a href="company.html#roadmap">Roadmap</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="preorder.html">Pre-order</a></li><li><a href="support.html">Support</a></li><li><a href="support.html#contact">Contact</a></li><li><a href="https://github.com/denysovski/BONED" rel="noopener">Source on GitHub</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Pre-order terms</a></li><li><a href="privacy.html#cookies">No cookies</a></li></ul></div>
+    </div>
+    <div class="foot-tiles">
+      <div><span class="meta">Status</span><b><span class="status-dot" aria-hidden="true"></span>Pre-orders open</b></div>
+      <div><span class="meta">Prague</span><b><time data-clock>--:--</time></b></div>
+      <div><span class="meta">Next to ship</span><b>BONE Mini, winter 2026</b></div>
+      <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="foot-word" aria-hidden="true"><svg class="wm " viewBox="-2 -2 476 104" role="img" aria-label=""><path class="o" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/><path class="i" d="M6 6H66L88 28V38L76 50L88 62V72L66 94H6Z M6 50H76 M146 6H202L224 28V72L202 94H146L124 72V28Z M254 94V6L342 94V6 M466 6H378V94H466 M378 50H448"/></svg></div>
+    <div class="foot-bottom">
+      <p>© 2026 BONE. A design concept by <a href="https://github.com/denysovski" rel="noopener">denysovski</a>. Specs are design targets.</p>
+      <a class="tlink" href="#top" data-top><span>Back to top</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

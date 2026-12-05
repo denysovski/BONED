@@ -1,0 +1,16 @@
+# BONE
+
+> Design concept for home robots you can reserve free: BONE One (humanoid), BONE Arm (counter-top arm), BONE Mini (companion). Specs are design targets.
+
+- [Home](https://denysovski.github.io/BONED/index.html): BONE makes home robots that tidy, carry and keep watch, with all thinking done on the robot. Reserve one free; pay nothing until it ships.
+- [Robots](https://denysovski.github.io/BONED/robots.html): Three BONE robots for the home: One, a full-size humanoid; Arm, a counter-top arm; Mini, a small companion. Reserve any of them free.
+- [BONE One](https://denysovski.github.io/BONED/robot-one.html): BONE One: A full-size home humanoid that tidies, carries and fetches. Planned price from €18,900, ships Autumn 2027. Reserve free.
+- [BONE Arm](https://denysovski.github.io/BONED/robot-arm.html): BONE Arm: A counter-top arm for the kitchen and the workshop. Planned price from €4,900, ships Spring 2027. Reserve free.
+- [BONE Mini](https://denysovski.github.io/BONED/robot-mini.html): BONE Mini: A small companion that watches the house while you are out. Planned price from €1,290, ships Winter 2026. Reserve free.
+- [Technology](https://denysovski.github.io/BONED/technology.html): How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.
+- [Company](https://denysovski.github.io/BONED/company.html): BONE is a design concept for home robots made in Prague: why it exists, how it is built and when each robot is planned to ship.
+- [Support](https://denysovski.github.io/BONED/support.html): Answers about BONE pre-orders, privacy, delivery and cancelling, and a form to ask anything else.
+- [Pre-order](https://denysovski.github.io/BONED/preorder.html): Reserve a BONE robot in three steps. No card and no deposit: you confirm and pay only when it is ready to ship.
+- [Privacy](https://denysovski.github.io/BONED/privacy.html): What this site stores and what it does not: no cookies, no tracking, preferences kept in your browser.
+- [Pre-order terms](https://denysovski.github.io/BONED/terms.html): How a BONE reservation works: free, no card, cancel any time, confirm and pay only when it ships.
+- [Photo credits](https://denysovski.github.io/BONED/credits.html): The photographers whose Unsplash photos are used on this site.

@@ -1,0 +1,22 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Site is built from source
+        run: npm run check
+      - name: ProUI scans (design rules and security)
+        run: |
+          git clone --depth 1 https://github.com/denysovski/ProUI /tmp/proui
+          node /tmp/proui/scripts/proui-scan.mjs src
+          node /tmp/proui/scripts/proui-security-scan.mjs src --build site
+      - name: Dependency audit
+        run: npm audit --audit-level=high
