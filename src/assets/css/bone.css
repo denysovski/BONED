@@ -596,6 +596,8 @@ html.nav-red-open .nav-bar { background: rgb(17 17 17 / .9); color: var(--ink); 
 .contact-points li { display: flex; gap: 10px; align-items: center; }
 .contact-points .arrow { color: var(--red-strong); }
 .panel { background: #f7f7f5; border-radius: 20px; padding: clamp(20px, 3.4vw, 40px); box-shadow: 0 0 0 1px rgb(17 17 17 / .06); display: grid; gap: 22px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; align-items: start; }
+@media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
 .form-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .form-foot .hint { margin: 0; font-size: .8125rem; color: var(--paper-dim); }
 .contact-form .done { display: none; gap: 16px; align-items: flex-start; }
