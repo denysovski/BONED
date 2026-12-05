@@ -31,10 +31,11 @@ A showcase for three home robots: big Swiss type, black and signal red, greyscal
 | **The robots** | **BONE One** (humanoid), **BONE Arm** (counter-top arm) and **BONE Mini** (companion). A showcase: nothing is sold. |
 | **Pages** | Home, Robots with filter and comparison, three product pages, Technology, Company with roadmap, Support, Privacy, Photo credits and 404. |
 | **Like an app** | Pages swap without reloading: links are prefetched on hover, a column cover rises, the next page is swapped in under it and the cover falls away. Back and forward work. |
+| **Loads in parts** | Only the first screen's photos load at start. The next section's photos load one section ahead, the rest trickle in behind two at a time, and each photo fades in out of a soft blur once it has really arrived. The page sets up the first screen at once and everything else in idle slices. |
 | **Forms** | Newsletter and contact with inline errors, and an own dropdown (keyboard, flips up near the bottom, stays on top). |
 | **Logo** | A mark, not a word: a head-on robot visor in a cut octagon with one red sensor. It sits in the navigation, the menu, the footer, the loader and the app icon. |
 | **Navigation** | A centred pill with the logo mark in the middle. It docks on scroll, hides on the way down and turns light or dark with the section under it. *Menu* opens a full-screen red system screen. |
-| **Motion** | Lines rise, words ink in, a zoom through the O of the wordmark, a 3D turn with callouts, a sideways day, a sticky picture that wipes, cards that grow into sheets, a drag viewer, an infinite draggable field of parts, a rebus headline and column page transitions. |
+| **Motion** | Lines rise, words ink in, a zoom through the O of the wordmark, a 3D turn with callouts, a sideways day, a sticky picture that wipes, cards that grow into sheets, a drag viewer, an infinite draggable field of parts, a rebus headline and column page transitions. On scroll: rows rise, cards lift with a slight tilt, picture frames open, the index draws its lines and headings rise line by line out of a mask, each once. |
 | **Sound** | Off by default. A switch in the footer turns on short interface sounds named after Bencho's set. |
 | **Quality** | No layout shift when the menu opens, reduced motion respected, keyboard and focus throughout, AA contrast (axe: 0 issues), CSP on every page, no cookies, no tracking, ProUI design and security scans in CI. |
 
@@ -44,7 +45,7 @@ A showcase for three home robots: big Swiss type, black and signal red, greyscal
 
 | | |
 |---|---|
-| ![Loader](docs/screens/00-loader.jpg) **Loader.** Once per visit: hairlines cross, the mark rises, a red scan passes over the visor, then the screen parts in two. | ![Zoom](docs/screens/02-zoom.jpg) **BONE.** The only place the name is set large, in Inter Tight. |
+| ![Loader](docs/screens/00-loader.jpg) **Loader.** Once per visit, as long as the first screen really needs (1.1 to 3.2 s): hairlines cross, the mark rises, a red scan passes over the visor, then the screen parts in two and the hero opens behind it. | ![Zoom](docs/screens/02-zoom.jpg) **BONE.** The only place the name is set large, in Inter Tight. |
 | ![Zoom](docs/screens/03-zoom-photo.jpg) **Zoom through the O.** The word grows until you pass through its O into the photo behind it. | ![Robots](docs/screens/04-index.jpg) **The robots.** A ruled index; on desktop a photo follows the pointer. |
 | ![Turn](docs/screens/05-turn.jpg) **Turn.** BONE One rotates in depth while its specs arrive around it. | ![Day](docs/screens/06-day.jpg) **A day with BONE One.** Five moments of a Tuesday, scrolled sideways with parallax inside each photo. |
 | ![Bento](docs/screens/07-bento.jpg) **Built to be trusted.** Bento cards that grow into detail sheets. | ![Steps](docs/screens/08-steps.jpg) **The first week.** A sticky picture wipes as each step comes into focus. |
