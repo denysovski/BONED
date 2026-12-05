@@ -316,11 +316,18 @@
     const card = $('[data-follow-card]', main);
     if (card && fine && !reduce) {
       const im = $('img', card), xTo = gsap.quickTo(card, 'x', { duration: .6, ease: 'power3' }), yTo = gsap.quickTo(card, 'y', { duration: .6, ease: 'power3' });
+      // Scrolling moves the rows under a still pointer without a pointerleave, so after every scroll we look again
+      // at what is really under the pointer, and hide the photo unless it is a row.
+      let px = -1, py = -1, cur = null;
+      const hide = () => { cur = null; gsap.to(card, { opacity: 0, scale: .85, rotation: 0, duration: .4, overwrite: 'auto' }); };
+      const show = (a) => { if (cur === a) return; cur = a; im.src = a.dataset.follow; gsap.to(card, { opacity: 1, scale: 1, rotation: -3, duration: .5, overwrite: 'auto' }); };
       $$('[data-follow]', main).forEach((a) => {
-        a.addEventListener('pointerenter', () => { im.src = a.dataset.follow; gsap.to(card, { opacity: 1, scale: 1, rotation: -3, duration: .5 }); });
-        a.addEventListener('pointerleave', () => gsap.to(card, { opacity: 0, scale: .85, rotation: 0, duration: .4 }));
-        a.addEventListener('pointermove', (e) => { xTo(e.clientX + 40); yTo(e.clientY); });
+        a.addEventListener('pointerenter', (e) => { px = e.clientX; py = e.clientY; xTo(px + 40); yTo(py); show(a); });
+        a.addEventListener('pointerleave', hide);
+        a.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; xTo(px + 40); yTo(py); });
       });
+      const check = () => { if (!cur) return; const a = px < 0 ? null : document.elementFromPoint(px, py)?.closest('[data-follow]'); if (a && main.contains(a)) show(a); else hide(); };
+      addEventListener('scroll', check, { passive: true }); cleanups.push(() => removeEventListener('scroll', check));
     }
     });
 

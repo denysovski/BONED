@@ -56,10 +56,10 @@ export const home = () => ({
       <div class="turn-card">${img('chest', { w: 900, ratio: 3 / 4, sizes: '(max-width: 760px) 70vw, 460px' })}</div>
       <div class="turn-card back">${img('stand', { w: 900, ratio: 3 / 4, sizes: '(max-width: 760px) 70vw, 460px' })}</div>
     </div>
-    <p class="callout" data-callout data-x="-78" data-y="-30"><b>34</b> degrees of freedom</p>
-    <p class="callout" data-callout data-x="40" data-y="-18"><b>6</b> depth cameras</p>
-    <p class="callout" data-callout data-x="-70" data-y="22"><b>11</b> joints in each hand</p>
-    <p class="callout" data-callout data-x="44" data-y="28"><b>2.1 kWh</b> swappable battery</p>
+    <p class="callout" data-callout data-x="-78" data-y="-30"><b>34</b><span>degrees of freedom</span></p>
+    <p class="callout" data-callout data-x="40" data-y="-18"><b>6</b><span>depth cameras</span></p>
+    <p class="callout" data-callout data-x="-70" data-y="22"><b>11</b><span>joints in each hand</span></p>
+    <p class="callout" data-callout data-x="44" data-y="28"><b>2.1 kWh</b><span>swappable battery</span></p>
   </div>
 </section>
 
