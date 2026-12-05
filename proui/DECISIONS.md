@@ -25,3 +25,6 @@ Read first in every session. Newest at the bottom.
 | 2026-12-06 | Menu: big list sits bottom right, no photo, larger mark and side links | Owner's feedback |
 | 2026-12-06 | Hero: rounded frame, large logo mark under the headline; on scroll the hero pins, sinks back and darkens while the next section slides over it | Owner's feedback |
 | 2026-12-06 | Bento cards turn red on hover; detail sheets grow out of the card and shrink back, with a fading backdrop and a cross to close | Owner's feedback |
+| 2026-12-06 | Clean URLs (/robots, /technology, /): links, canonicals and sitemap drop .html; the router keeps one name per page | Owner's request; GitHub Pages serves robots.html at /robots |
+| 2026-12-06 | Bento cards and sheets in the outline of the logo mark, with contact pins, a jointed rail and one real figure each (no counting numbers, hard rule) | Owner asked for a robotic, SD-card-like window style |
+| 2026-12-06 | Robots page cards: no zoom on hover; a blurred plate with the lead and three specs | Owner's feedback |

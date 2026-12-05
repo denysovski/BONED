@@ -207,9 +207,9 @@
     d.showModal(); lenis?.stop(); d._from = from; d._closing = false;
     requestAnimationFrame(() => d.classList.add('is-open'));
     if (reduce) return;
-    const kids = $$('.sheet-in > *, .sheet-close', d);
+    const kids = $$('.sheet-in > *, .sheet-close, .c-pins', d);
     gsap.timeline()
-      .fromTo(d, { ...toward(d, from), opacity: 0, borderRadius: 28 }, { x: 0, y: 0, scale: 1, opacity: 1, borderRadius: 14, duration: .75, ease: 'expo.out' })
+      .fromTo(d, { ...toward(d, from), opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .75, ease: 'expo.out' })
       .fromTo(kids, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'expo.out', clearProps: 'opacity,transform' }, .15);
   }
   function sheetClose(d) {
@@ -218,7 +218,7 @@
     if (reduce || !d._from) return done();
     gsap.timeline({ onComplete: done })
       .to($$('.sheet-in > *, .sheet-close', d), { opacity: 0, y: 10, duration: .2, stagger: .03, ease: 'power2.in' })
-      .to(d, { ...toward(d, d._from), opacity: 0, borderRadius: 28, duration: .55, ease: 'expo.inOut' }, .1);
+      .to(d, { ...toward(d, d._from), opacity: 0, duration: .55, ease: 'expo.inOut' }, .1);
   }
   function sheetWire(d) {
     $('[data-close]', d).addEventListener('click', () => sheetClose(d));

@@ -88,11 +88,11 @@ export const home = () => ({
     <div class="grid" style-x><h2 class="h-2 h-plain" id="h-tech" data-rise>${lines('Built to be trusted', 'in a living room')}</h2></div>
     <div class="bento" data-bento>
       <div class="big">${img('mech2', { w: 1400, ratio: 4 / 3, sizes: '(max-width: 860px) 100vw, 66vw' })}<div class="cap"><h3>Thinks on the robot</h3><p class="cap-p">Maps, faces and voices are processed inside the robot. No cloud account is needed to use it.</p></div></div>
-      ${[['hands', 'Hands that feel', 'Force sensing in every finger, so a glass and a pan get different grips.'],
-         ['privacy', 'A real camera shutter', 'A physical cover you can see, and a light whenever a camera is on.'],
-         ['quiet', 'Quiet by design', 'Belt-driven joints keep it at 23 dB when idle, quieter than a fridge.'],
-         ['safe', 'Stops on touch', 'Soft limits on force and speed near people, pets and children.']]
-        .map(([k, h, p], i) => `<button class="card ${i < 2 ? 'w2' : 'w3'}" type="button" data-sheet="${k}"><span class="plus" aria-hidden="true">${plus}</span>${icon(k)}<span><h3>${h}</h3><p>${p}</p></span></button>`).join('\n      ')}
+      ${[['hands', 'Hands that feel', 'Force sensing in every finger, so a glass and a pan get different grips.', '11', 'joints per hand'],
+         ['privacy', 'A real camera shutter', 'A physical cover you can see, and a light whenever a camera is on.', '0', 'uploads'],
+         ['quiet', 'Quiet by design', 'Belt-driven joints keep it at 23 dB when idle, quieter than a fridge.', '23', 'dB idle'],
+         ['safe', 'Stops on touch', 'Soft limits on force and speed near people, pets and children.', '25', 'N stop limit']]
+        .map(([k, h, p, n, u], i) => `<button class="card chip-card ${i < 2 ? 'w2' : 'w3'}" type="button" data-sheet="${k}">${CHIP}<span class="plus" aria-hidden="true">${plus}</span>${icon(k)}<span class="c-spec" aria-hidden="true"><b>${n}</b>${u}</span><span><h3>${h}</h3><p>${p}</p></span></button>`).join('\n      ')}
     </div>
   </div>
   ${sheets()}
@@ -138,6 +138,11 @@ function icon(k) {
   return `<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
+// Robot-hardware details shared by the bento cards and their sheets: contact pins like a memory card and a rail
+// with joints. Purely decorative, hidden from assistive tech.
+const CHIP = '<span class="c-pins" aria-hidden="true">' + '<i></i>'.repeat(7) + '</span><span class="c-rail" aria-hidden="true"><i></i><i></i><i></i></span>';
+const SPEC = { hands: ['11', 'joints per hand'], privacy: ['0', 'uploads'], quiet: ['23', 'dB idle'], safe: ['25', 'N stop limit'] };
+
 function sheets() {
   const S = {
     hands: ['Hands that feel', 'hand', 'Each hand has 11 joints and a force sensor in every fingertip. BONE One learns how hard to hold an object the first time it lifts it, and remembers. Fragile things are moved slowly, with two hands, and never over a person.'],
@@ -145,9 +150,9 @@ function sheets() {
     quiet: ['Quiet by design', 'joint', 'Joints are driven by belts instead of gears, and the cooling fan stops when the robot rests. Our design target is 23 dB when idle and under 40 dB while walking on carpet.'],
     safe: ['Stops on touch', 'mech', 'Every joint measures its own load. If BONE meets an unexpected force above 25 N it stops and backs away. Near children and pets it halves its speed.'],
   };
-  return Object.entries(S).map(([k, [h, im, p]]) => `<dialog class="sheet" data-sheet-for="${k}" aria-labelledby="sh-${k}">
+  return Object.entries(S).map(([k, [h, im, p]]) => `<dialog class="sheet chip-sheet" data-sheet-for="${k}" aria-labelledby="sh-${k}">
     <button class="sheet-close" type="button" data-close aria-label="Close">${cross}</button>
-    <div class="sheet-in">${img(im, { w: 1200, ratio: 16 / 9, alt: '', sizes: '760px' })}<h3 class="h-3" id="sh-${k}">${h}</h3><p class="dim">${p}</p></div>
+    ${CHIP}<div class="sheet-in">${img(im, { w: 1200, ratio: 16 / 9, alt: '', sizes: '760px' })}<div class="sheet-head"><h3 class="h-3" id="sh-${k}">${h}</h3><span class="c-spec" aria-hidden="true"><b>${SPEC[k][0]}</b>${SPEC[k][1]}</span></div><p class="dim">${p}</p></div>
   </dialog>`).join('\n');
 }
 
@@ -195,7 +200,8 @@ export const shop = () => ({
     <p class="vh" aria-live="polite" data-filter-status></p>
     <div class="cards" data-cards>
       ${ROBOTS.map((r) => `<article class="card" data-kind="${r.kind}" data-tilt>
-        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">${esc(r.kind)}</span></div>
+        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">${esc(r.kind)}</span>
+          <div class="ov"><p>${esc(r.lead)}</p><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}<small>${esc(u)}</small></dd></div>`).join('')}</dl><span class="ov-go">See ${esc(r.name)} ${arrow}</span></div></div>
         <div class="body"><div class="row"><h2><a class="stretched" href="robot-${r.slug}.html">${esc(r.name)}</a></h2><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(r.line)}</p></div>
       </article>`).join('\n      ')}
     </div>
