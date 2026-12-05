@@ -160,9 +160,9 @@
     gsap.set(word, { transformOrigin: `${(174 + 2) / 476 * 100}% 50%` }); // centre of the O
     gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: true } })
       .to(word, { scale: 46, ease: 'power3.in', duration: 1 })
-      .to(under, { opacity: 1, ease: 'none', duration: .25 }, .62)
-      .to(word, { opacity: 0, duration: .1 }, .9)
-      .from($('img', under), { scale: 1.3, ease: 'none', duration: .4 }, .6);
+      .to(under, { opacity: 1, ease: 'none', duration: .3 }, .42)
+      .to(word, { opacity: 0, duration: .15 }, .62)
+      .from($('img', under), { scale: 1.3, ease: 'none', duration: .58 }, .42);
   }
 
   /* ---------- robot index: a photo follows the pointer ---------- */
