@@ -5,7 +5,7 @@
   const form = $('[data-checkout]'); if (!form) return;
   const ROBOTS = {
     one: { name: 'BONE One', price: 18900, ships: 'Autumn 2027', img: 'photo-1625314868143-20e93ce3ff33' },
-    arm: { name: 'BONE Arm', price: 4900, ships: 'Spring 2027', img: 'photo-1786539861520-6e91dc64a958' },
+    arm: { name: 'BONE Arm', price: 4900, ships: 'Spring 2027', img: 'photo-1535378273068-9bb67d5beacd' },
     mini: { name: 'BONE Mini', price: 1290, ships: 'Winter 2026', img: 'photo-1737644467636-6b0053476bb2' },
   };
   const FIN = { steel: 'Brushed steel', graphite: 'Graphite', bone: 'Bone white' };

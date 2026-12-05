@@ -1,5 +1,7 @@
 // Shared pieces for the BONE build: images, wordmark, icons, head, navigation, menu, footer.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const ver = (f) => createHash('sha1').update(readFileSync(new URL('../src/assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 
 export const IMG = JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8'));
 export const ROBOTS = JSON.parse(readFileSync(new URL('../src/data/robots.json', import.meta.url), 'utf8'));
@@ -116,15 +118,15 @@ export function page({ file, title, description, body, theme = 'dark', scripts =
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="assets/css/bone.css">
+<link rel="stylesheet" href="assets/css/bone.css?v=${ver('css/bone.css')}">
 ${schema ? `<script type="application/ld+json">${schema}</script>` : ''}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/Flip.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/sound.js" defer></script>
-<script src="assets/js/bone.js" defer></script>
-${scripts.map((s) => `<script src="assets/js/${s}" defer></script>`).join('\n')}
+<script src="assets/js/sound.js?v=${ver('js/sound.js')}" defer></script>
+<script src="assets/js/bone.js?v=${ver('js/bone.js')}" defer></script>
+${scripts.map((s) => `<script src="assets/js/${s}?v=${ver('js/' + s)}" defer></script>`).join('\n')}
 </head>
 <body id="top">
 ${loader ? `<div class="loader" data-loader aria-hidden="true">${wordmark('', '')}<p class="meta">Waking up</p><div class="bar"><i></i></div></div>` : ''}
