@@ -771,7 +771,7 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .rnav-k { font-size: .6875rem; color: rgb(255 255 255 / .78); font-weight: 500; transition: color .35s; }
 .rnav a:hover { background: rgb(255 255 255 / .08); }
 .rnav a[aria-current="true"] { background: var(--red-strong); }
-.rnav a[aria-current="true"] .rnav-k { color: rgb(255 255 255 / .85); }
+.rnav a[aria-current="true"] .rnav-k { color: #fff; }
 .rb { padding-block: clamp(72px, 9vw, 140px) 0; }
 .rb + .rb { border-top: 1px solid var(--line); margin-top: clamp(72px, 9vw, 140px); }
 .rb-intro { display: grid; justify-items: center; text-align: center; gap: 18px; max-width: 760px; margin: 0 auto clamp(36px, 5vw, 64px); }
