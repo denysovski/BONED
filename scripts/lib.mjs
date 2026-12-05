@@ -30,6 +30,7 @@ export const mark = (cls = '', label = '') =>
 
 export const arrow = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const plus = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+export const cross = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const chip = (label, href, cls = '') => `<a class="btn chip ${cls}" href="${href}">${label}<i>${arrow}</i></a>`;
 
 const NAV_L = [['robots.html', 'Robots'], ['technology.html', 'Technology']];

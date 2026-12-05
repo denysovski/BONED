@@ -23,3 +23,5 @@ Read first in every session. Newest at the bottom.
 | 2026-12-05 | One family of reveals: rise and fade, card lift with a small tilt, frame that opens, line that draws, masked heading lines; each plays once and never before the loader or the page cover has gone | Owner asked for better load and scroll animations; EF-20 one kit |
 | 2026-12-06 | Only seven photos on the whole site, the owner's picks; every image place maps to one of them (src/data/images.json `use`) | Owner's request |
 | 2026-12-06 | Menu: big list sits bottom right, no photo, larger mark and side links | Owner's feedback |
+| 2026-12-06 | Hero: rounded frame, large logo mark under the headline; on scroll the hero pins, sinks back and darkens while the next section slides over it | Owner's feedback |
+| 2026-12-06 | Bento cards turn red on hover; detail sheets grow out of the card and shrink back, with a fading backdrop and a cross to close | Owner's feedback |

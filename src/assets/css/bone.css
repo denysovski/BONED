@@ -190,7 +190,11 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .hero-bg { position: absolute; inset: 0; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transform: scale(1.08); }
 .hero-frame { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; gap: var(--gut);
-  background: var(--carbon); border-radius: var(--r); padding: clamp(18px, 2.4vw, 36px); min-height: calc(100svh - 92px - var(--gut)); overflow: clip; perspective: 1200px; }
+  background: var(--carbon); border-radius: clamp(20px, 2.4vw, 36px); padding: clamp(18px, 2.4vw, 36px); min-height: calc(100svh - 92px - var(--gut)); overflow: clip; perspective: 1200px; }
+.hero-frame { transform-origin: 50% 0%; will-change: transform; }
+.hero-shade { position: absolute; inset: 0; z-index: 4; background: #000; opacity: 0; pointer-events: none; }
+/* The section after the hero slides over it like a sheet while the hero sinks back (bone.js pins the hero). */
+.over { position: relative; z-index: 3; background: var(--night); border-radius: clamp(20px, 2.4vw, 36px) clamp(20px, 2.4vw, 36px) 0 0; box-shadow: 0 -30px 80px rgb(0 0 0 / .55); }
 .hero-top { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 20px; }
 .hero h1 { grid-column: 1 / span 8; grid-row: 2; align-self: start; position: relative; z-index: 2; margin-top: clamp(8px, 3vw, 40px); }
 .hero-robot { position: absolute; inset: 8% 12% 0 30%; z-index: 1; transform-style: preserve-3d; }
@@ -304,17 +308,21 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .bento h3 { margin: 0 0 6px; font-size: var(--t-4); font-weight: 500; letter-spacing: -.01em; }
 .bento p { margin: 0; color: var(--ink-dim); font-size: var(--t-small); max-width: 38ch; }
 .bento .icon { width: 28px; height: 28px; }
-.bento button.card { cursor: pointer; transition: background-color .3s; }
-.bento button.card:hover { background: #1c1c1c; }
-[data-theme="light"] .bento button.card:hover { background: #fff; }
+.bento button.card { cursor: pointer; transition: background-color .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease); }
+.bento button.card p, .bento .plus { transition: color .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease); }
+.bento button.card:is(:hover, :focus-visible), [data-theme="light"] .bento button.card:is(:hover, :focus-visible) { background: var(--red-strong); color: #fff; border-color: transparent; }
+.bento button.card:is(:hover, :focus-visible) p { color: rgb(255 255 255 / .9); }
+.bento button.card:is(:hover, :focus-visible) .plus { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7); transform: rotate(90deg); }
 .bento .plus { position: absolute; right: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line-strong); }
 @media (max-width: 860px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento .big { grid-column: span 2; min-height: 360px; } .bento .w2, .bento .w3 { grid-column: span 2; } }
 
 dialog.sheet { width: min(760px, 100% - 2 * var(--gut)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--carbon); color: var(--ink); overflow: auto; }
-dialog.sheet::backdrop { background: rgb(0 0 0 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.sheet-in { padding: clamp(22px, 4vw, 44px); display: grid; gap: 18px; }
-.sheet-close { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .08); display: grid; place-items: center; }
-.sheet img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); }
+dialog.sheet::backdrop { background: rgb(0 0 0 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .55s var(--ease); }
+dialog.sheet.is-open::backdrop { opacity: 1; }
+.sheet-in { padding: 76px clamp(22px, 4vw, 44px) clamp(22px, 4vw, 44px); display: grid; gap: 18px; }
+.sheet-close { position: absolute; right: 18px; top: 16px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .08); color: #fff; display: grid; place-items: center; transition: background-color .3s, transform .5s var(--ease); }
+.sheet-close:hover { background: var(--red-strong); transform: rotate(90deg); }
+.sheet img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
 
 /* steps that change a sticky picture */
 .steps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gut); }
@@ -651,10 +659,15 @@ html.motion:not(.no-intro) .rise-line > span { transform: translateY(110%); }
 html.motion:not(.no-intro) :is(
   .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div,
   .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *,
-  .news-form, .hero-top > *, .hero-foot > *, .hero-stat, .foot-top > div, .foot-tiles > div, .foot-bottom, .p-hero .lead, .day-intro > p,
+  .news-form, .hero-top > *, .hero-foot > *, .hero-stat, .hero-mark, .foot-top > div, .foot-tiles > div, .foot-bottom, .p-hero .lead, .day-intro > p,
   .cards .card, .bento > .card, .bento .big, .ph-frame, .viewer, .tiles .tile, .index li, .foot-sign .mark, .foot-sign .btn, .foot-line, .rebus > *, .xg-tile
 ):not(.rv-on) { opacity: 0; }
 html.motion:not(.no-intro) :is(main h2.h-2:not([data-rise]), main h2.h-3:not([data-rise])):not(.rv-on) { visibility: hidden; }
 html.motion:not(.no-intro) .hero-robot:not(.rv-on) { clip-path: inset(100% 0 0 0); }
 html.motion:not(.no-intro) .hero-bg:not(.rv-on), html.motion:not(.no-intro) .p-hero .bgimg:not(.rv-on) { opacity: 0; }
 .split-line-mask { padding-bottom: .08em; margin-bottom: -.08em; }
+
+/* The logo mark, large, in the open space under the headline. */
+.hero-mark { position: absolute; z-index: 2; left: 27%; bottom: 17%; width: clamp(110px, 12vw, 220px); color: #fff; --eye: var(--red); filter: drop-shadow(0 20px 40px rgb(0 0 0 / .45)); }
+.hero-mark .mark { width: 100%; height: auto; display: block; }
+@media (max-width: 860px) { .hero-mark { left: auto; right: 8%; top: 34%; bottom: auto; width: 84px; } }

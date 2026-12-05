@@ -198,6 +198,35 @@
   let cleanups = [], mm = null;
   const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); cleanups.push(() => t.removeEventListener(ev, fn, o)); };
 
+
+  // Detail sheets: grow out of the thing that opened them, the backdrop fades in, the content follows; closing runs
+  // it backwards into the same place. Shared by the bento cards and the parts field.
+  const toward = (d, from) => { const a = from.getBoundingClientRect(), z = d.getBoundingClientRect();
+    return { x: a.left + a.width / 2 - (z.left + z.width / 2), y: a.top + a.height / 2 - (z.top + z.height / 2), scale: Math.max(.2, a.width / z.width) }; };
+  function sheetOpen(d, from) {
+    d.showModal(); lenis?.stop(); d._from = from; d._closing = false;
+    requestAnimationFrame(() => d.classList.add('is-open'));
+    if (reduce) return;
+    const kids = $$('.sheet-in > *, .sheet-close', d);
+    gsap.timeline()
+      .fromTo(d, { ...toward(d, from), opacity: 0, borderRadius: 28 }, { x: 0, y: 0, scale: 1, opacity: 1, borderRadius: 14, duration: .75, ease: 'expo.out' })
+      .fromTo(kids, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'expo.out', clearProps: 'opacity,transform' }, .15);
+  }
+  function sheetClose(d) {
+    if (d._closing || !d.open) return; d._closing = true; d.classList.remove('is-open');
+    const done = () => { d.close(); gsap.set(d, { clearProps: 'all' }); };
+    if (reduce || !d._from) return done();
+    gsap.timeline({ onComplete: done })
+      .to($$('.sheet-in > *, .sheet-close', d), { opacity: 0, y: 10, duration: .2, stagger: .03, ease: 'power2.in' })
+      .to(d, { ...toward(d, d._from), opacity: 0, borderRadius: 28, duration: .55, ease: 'expo.inOut' }, .1);
+  }
+  function sheetWire(d) {
+    $('[data-close]', d).addEventListener('click', () => sheetClose(d));
+    d.addEventListener('cancel', (e) => { e.preventDefault(); sheetClose(d); });
+    d.addEventListener('click', (e) => { if (e.target === d) sheetClose(d); });
+    d.addEventListener('close', () => { lenis?.start(); gsap.set($$('.sheet-in > *, .sheet-close', d), { clearProps: 'opacity,transform' }); d._from?.focus({ preventScroll: true }); });
+  }
+
   let gen = 0;
   const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 120 }) : (f) => setTimeout(f, 16);
 
@@ -228,7 +257,7 @@
     // First screen: the hero photo opens from below, the background settles, the small print follows.
     const hero = $('.hero', main), ph = $('.p-hero', main);
     if (hero && !reduce) {
-      const bgWrap = $('.hero-bg', hero), bg = $('img', bgWrap), rob = $('.hero-robot', hero), robImg = $('img', rob), bits = $$('.hero-top > *, .hero-foot > *, .hero-stat', hero);
+      const bgWrap = $('.hero-bg', hero), bg = $('img', bgWrap), rob = $('.hero-robot', hero), robImg = $('img', rob), bits = $$('.hero-top > *, .hero-foot > *, .hero-stat, .hero-mark', hero);
       gate.then(() => {
         [bgWrap, rob, ...bits].forEach((e) => e.classList.add('rv-on'));
         gsap.timeline({ defaults: { ease: 'expo.out' } })
@@ -289,6 +318,11 @@
       const robot = $('[data-depth]', stage), bg = $('.hero-bg img', main);
       gsap.to(bg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to(robot, { yPercent: 10, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      // The hero stays put and sinks back into the dark while the next section slides up over it.
+      const hero = $('.hero', main), shade = $('.hero-shade', hero);
+      gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, pin: true, pinSpacing: false } })
+        .to(stage, { scale: .86, yPercent: 4, ease: 'none' }, 0)
+        .to(shade, { opacity: .75, ease: 'none' }, 0);
       if (fine) {
         const rx = gsap.quickTo(robot, 'rotationY', { duration: 1.2, ease: 'power3' }), ry = gsap.quickTo(robot, 'rotationX', { duration: 1.2, ease: 'power3' }), mx = gsap.quickTo(robot, 'x', { duration: 1.2, ease: 'power3' });
         stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; rx(x * 10); ry(-y * 6); mx(x * -24); });
@@ -363,19 +397,9 @@
     task(() => {
     // Bento cards open into a sheet that grows out of them.
     $$('[data-sheet]', main).forEach((b) => b.addEventListener('click', () => {
-      const d = $(`[data-sheet-for="${b.dataset.sheet}"]`, main); if (!d) return;
-      d.showModal(); lenis?.stop(); d._from = b;
-      if (!reduce) { const a = b.getBoundingClientRect(), z = d.getBoundingClientRect();
-        gsap.fromTo(d, { x: a.left + a.width / 2 - (z.left + z.width / 2), y: a.top + a.height / 2 - (z.top + z.height / 2), scale: a.width / z.width, opacity: .4 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .6 }); }
+      const d = $(`[data-sheet-for="${b.dataset.sheet}"]`, main); if (d) sheetOpen(d, b);
     }));
-    $$('dialog.sheet', main).forEach((d) => {
-      const close = () => { if (reduce || !d._from) { d.close(); return; } const a = d._from.getBoundingClientRect(), z = d.getBoundingClientRect();
-        gsap.to(d, { x: a.left + a.width / 2 - (z.left + z.width / 2), y: a.top + a.height / 2 - (z.top + z.height / 2), scale: a.width / z.width, opacity: 0, duration: .4, ease: 'expo.in', onComplete: () => { d.close(); gsap.set(d, { clearProps: 'all' }); } }); };
-      $('[data-close]', d).addEventListener('click', close);
-      d.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
-      d.addEventListener('click', (e) => { if (e.target === d) close(); });
-      d.addEventListener('close', () => { lenis?.start(); d._from?.focus({ preventScroll: true }); });
-    });
+    $$('dialog.sheet:not([data-xg-sheet])', main).forEach(sheetWire);
     });
 
     task(() => {
@@ -506,16 +530,9 @@
       tiles.forEach((t) => t.addEventListener('click', (e) => {
         if (moved > 6) { e.preventDefault(); return; }
         const im = $('img', t); sImg.src = im.currentSrc.replace(/w=\d+&h=\d+/, 'w=1200&h=675'); $('[data-xg-title]', sheet).textContent = t.dataset.title; $('[data-xg-fact]', sheet).textContent = t.dataset.fact;
-        sheet.showModal(); lenis?.stop(); sheet._from = t;
-        if (!reduce) { const a = t.getBoundingClientRect(), z = sheet.getBoundingClientRect();
-          gsap.fromTo(sheet, { x: a.left + a.width / 2 - (z.left + z.width / 2), y: a.top + a.height / 2 - (z.top + z.height / 2), scale: a.width / z.width, opacity: .5 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .65 }); }
+        sheetOpen(sheet, t);
       }));
-      const close = () => { if (reduce) { sheet.close(); return; } const a = sheet._from.getBoundingClientRect(), z = sheet.getBoundingClientRect();
-        gsap.to(sheet, { x: a.left + a.width / 2 - (z.left + z.width / 2), y: a.top + a.height / 2 - (z.top + z.height / 2), scale: a.width / z.width, opacity: 0, duration: .4, ease: 'expo.in', onComplete: () => { sheet.close(); gsap.set(sheet, { clearProps: 'all' }); } }); };
-      $('[data-close]', sheet).addEventListener('click', close);
-      sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
-      sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
-      sheet.addEventListener('close', () => { lenis?.start(); sheet._from?.focus({ preventScroll: true }); });
+      sheetWire(sheet);
       cleanups.push(() => cancelAnimationFrame(raf));
     }
     });

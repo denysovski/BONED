@@ -1,5 +1,5 @@
 // Page bodies. Copy follows ProUI: short headings, real facts only, nothing invented about people or customers.
-import { IMG, PHOTOS, ROBOTS, SITE, esc, eur, img, arrow, plus, chip } from './lib.mjs';
+import { IMG, PHOTOS, ROBOTS, SITE, esc, eur, img, arrow, plus, cross, chip, mark } from './lib.mjs';
 
 const R = Object.fromEntries(ROBOTS.map((r) => [r.slug, r]));
 const lines = (...l) => l.map((x) => `<span class="rise-line"><span>${x}</span></span>`).join('');
@@ -12,9 +12,10 @@ export const home = () => ({
   body: `
 <section class="hero" data-theme="dark" aria-labelledby="h-hero">
   <div class="hero-bg" aria-hidden="true">${img('outside', { w: 1800, ratio: 16 / 9, lazy: false, alt: '', sizes: '100vw' })}</div>
-  <div class="hero-frame marks" data-tilt-stage>
+  <div class="hero-frame" data-tilt-stage>
     <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
+    <div class="hero-mark" aria-hidden="true">${mark()}</div>
     <div class="hero-robot" data-depth="1">${img('chest', { w: 1400, ratio: 4 / 5, eager: true, sizes: '(max-width: 860px) 100vw, 60vw' })}</div>
     <div class="hero-stat" data-hero-stat><b>6<span class="unit">h</span></b><span class="meta">Runtime, BONE One</span><br><br><b>23<span class="unit">dB</span></b><span class="meta">When idle</span></div>
     <div class="hero-foot">
@@ -22,9 +23,10 @@ export const home = () => ({
       <div class="hero-actions"><a class="btn line" href="technology.html">How they work</a>${chip('See the robots', 'robots.html', 'red')}</div>
     </div>
   </div>
+  <div class="hero-shade" aria-hidden="true"></div>
 </section>
 
-<section class="sec" data-theme="dark" aria-label="What BONE does">
+<section class="sec over" data-theme="dark" aria-label="What BONE does">
   <div class="wrap grid">
     <p class="two-tone wide-tone" data-fill>A robot for the chores that never end. <span>It learns your home in a day, works while you sleep and never sends a picture anywhere.</span></p>
   </div>
@@ -144,7 +146,7 @@ function sheets() {
     safe: ['Stops on touch', 'mech', 'Every joint measures its own load. If BONE meets an unexpected force above 25 N it stops and backs away. Near children and pets it halves its speed.'],
   };
   return Object.entries(S).map(([k, [h, im, p]]) => `<dialog class="sheet" data-sheet-for="${k}" aria-labelledby="sh-${k}">
-    <button class="sheet-close" type="button" data-close aria-label="Close">${plus.replace('class="arrow"', 'class="arrow" style-x')}</button>
+    <button class="sheet-close" type="button" data-close aria-label="Close">${cross}</button>
     <div class="sheet-in">${img(im, { w: 1200, ratio: 16 / 9, alt: '', sizes: '760px' })}<h3 class="h-3" id="sh-${k}">${h}</h3><p class="dim">${p}</p></div>
   </dialog>`).join('\n');
 }
@@ -333,7 +335,7 @@ export const technology = () => ({
     }).join('')}
   </div>
   <dialog class="sheet xg-sheet" data-xg-sheet aria-labelledby="xg-title">
-    <button class="sheet-close" type="button" data-close aria-label="Close">${plus}</button>
+    <button class="sheet-close" type="button" data-close aria-label="Close">${cross}</button>
     <div class="sheet-in"><img data-xg-img src="" alt="" width="1200" height="675"><h3 class="h-3" id="xg-title" data-xg-title></h3><p class="dim" data-xg-fact></p></div>
   </dialog>
 </section>
