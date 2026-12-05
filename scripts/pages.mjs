@@ -194,7 +194,7 @@ export const shop = () => ({
     <p class="vh" aria-live="polite" data-filter-status></p>
     <div class="cards" data-cards>
       ${ROBOTS.map((r) => `<article class="card" data-kind="${r.kind}" data-tilt>
-        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">Ships ${esc(r.ships)}</span></div>
+        <div class="ph">${img(r.hero, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw' })}<span class="tag">Ships ${esc(r.ships)}</span></div>
         <div class="body"><div class="row"><h2><a class="stretched" href="robot-${r.slug}.html">${esc(r.name)}</a></h2><span class="price">From ${eur(r.price)}</span></div><p class="dim">${esc(r.line)}</p></div>
         <div class="actions"><a class="btn sm red" href="preorder.html?m=${r.slug}" data-reserve="${r.slug}">Reserve free</a><a class="btn sm line" href="robot-${r.slug}.html">Details</a></div>
       </article>`).join('\n      ')}
@@ -415,7 +415,7 @@ export const preorder = () => ({
       <form class="co-form" data-checkout novalidate>
         <ol class="co-steps" data-co-steps><li aria-current="step">Robot</li><li>Your details</li><li>Review</li></ol>
         <fieldset class="co-panel" data-panel="0"><legend class="vh">Choose a robot and finish</legend>
-          <div class="pick" role="radiogroup" aria-label="Robot">${ROBOTS.map((r, i) => `<input type="radio" name="model" id="m-${r.slug}" value="${r.slug}"${i ? '' : ' checked'}><label for="m-${r.slug}">${img(r.hero, { w: 144, ratio: 1, alt: '', sizes: '72px' })}<span><b>${esc(r.name)}</b><small>${esc(r.line)}</small></span><span>${eur(r.price)}</span></label>`).join('')}</div>
+          <div class="pick" role="radiogroup" aria-label="Robot">${ROBOTS.map((r, i) => `<input type="radio" name="model" id="m-${r.slug}" value="${r.slug}"${i ? '' : ' checked'}><label for="m-${r.slug}">${img(r.hero, { w: 144, ratio: 1, alt: '', sizes: '72px', lazy: false })}<span><b>${esc(r.name)}</b><small>${esc(r.line)}</small></span><span>${eur(r.price)}</span></label>`).join('')}</div>
           <div class="field"><span class="label-txt">Finish</span><div class="swatches" role="radiogroup" aria-label="Finish" data-co-finish>${['steel', 'graphite', 'bone'].map((c, i) => `<button class="swatch" type="button" role="radio" aria-checked="${i ? 'false' : 'true'}" data-finish="${c}"><i class="sw-${c}" aria-hidden="true"></i>${{ steel: 'Brushed steel', graphite: 'Graphite', bone: 'Bone white' }[c]}</button>`).join('')}</div></div>
           <div class="field"><span class="label-txt">Set-up at home</span>
             <label class="check"><input type="checkbox" name="setup" checked> Technician set-up on delivery, included</label>
