@@ -111,10 +111,10 @@ p { margin: 0 0 1em; }
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); transition: background-color .45s var(--ease), color .45s var(--ease), box-shadow .45s, width .6s var(--ease); }
 html.nav-light .nav-bar { background: rgb(236 236 233 / .8); color: var(--paper-ink); box-shadow: inset 0 0 0 1px rgb(17 17 17 / .1); }
 html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
-.nav.is-docked .nav-bar { width: min(640px, 100% - 2 * var(--gut)); }
+.nav.is-docked .nav-bar { width: min(740px, 100% - 2 * var(--gut)); }
 .nav-side { display: flex; gap: 2px; }
 .nav-side.end { justify-content: flex-end; }
-.nav-link { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 999px; font-size: .875rem; font-weight: 500; overflow: hidden; }
+.nav-link { white-space: nowrap; position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 999px; font-size: .875rem; font-weight: 500; overflow: hidden; }
 .nav-link .roll { position: relative; display: grid; overflow: hidden; height: 1.2em; line-height: 1.2em; }
 .nav-link .roll span { transition: transform .45s var(--ease); }
 .nav-link .roll span + span { position: absolute; left: 0; top: 0; transform: translateY(110%); }
@@ -123,7 +123,7 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--red); }
 .nav-logo { display: grid; place-items: center; height: 40px; padding: 0 14px; }
 .nav-logo svg { height: 20px; width: auto; }
-.nav-cta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border-radius: 999px; background: var(--red-strong); color: #fff; font-size: .875rem; font-weight: 500; transition: transform .18s var(--ease), background-color .2s; }
+.nav-cta { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border-radius: 999px; background: var(--red-strong); color: #fff; font-size: .875rem; font-weight: 500; transition: transform .18s var(--ease), background-color .2s; }
 .nav-cta:hover { background: #c90808; }
 .nav-cta:active { transform: scale(.97); }
 .nav-cta .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: #fff; color: var(--red-strong); font: 600 .7rem/20px var(--font); text-align: center; }
