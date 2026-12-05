@@ -78,7 +78,7 @@ export const home = () => ({
        ['14:00', 'Delivery taken in', 'Groceries to the fridge and the pantry, cold things first.', 'hand'],
        ['19:00', 'Table set', 'Set for the people at home tonight, cleared when you stand up.', 'neck'],
        ['23:30', 'House checked', 'Doors locked, windows closed, then back to the dock to charge.', 'stand']]
-      .map(([t, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, sizes: '(max-width: 760px) 100vw, 640px' })}</div><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
+      .map(([t, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, lazy: false, sizes: '(max-width: 760px) 100vw, 640px' })}</div><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
   </div>
 </section>
 
@@ -316,7 +316,7 @@ export const technology = () => ({
          ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'mech2'],
          ['Privacy', 'Everything is processed on the robot. A physical shutter covers the cameras, and a light shows when they are on.', 'face'],
          ['Power', 'A 2.1 kWh battery you can swap in seconds, and a dock the robot finds by itself.', 'stand']]
-        .map(([h, p, k]) => `<article class="hcase-panel"><div class="ph">${img(k, { w: 1200, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 60vw' })}</div><div class="txt"><h3 class="h-2">${h}</h3><p class="dim">${p}</p></div></article>`).join('\n      ')}
+        .map(([h, p, k]) => `<article class="hcase-panel"><div class="ph">${img(k, { w: 1200, ratio: 4 / 3, lazy: false, sizes: '(max-width: 760px) 100vw, 60vw' })}</div><div class="txt"><h3 class="h-2">${h}</h3><p class="dim">${p}</p></div></article>`).join('\n      ')}
     </div>
   </div>
 </section>

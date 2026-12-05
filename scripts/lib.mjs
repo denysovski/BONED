@@ -10,11 +10,11 @@ export const eur = (n) => '€' + n.toLocaleString('en-GB');
 
 // Unsplash image CDN, greyscale on the server (sat=-100), cropped to the ratio we lay out.
 const src = (id, w, h) => `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&crop=entropy&auto=format&q=70&sat=-100`;
-export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, alt, attrs = '' } = {}) {
+export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, lazy = true, alt, attrs = '' } = {}) {
   const p = IMG[key]; if (!p) throw new Error('No image ' + key);
   const h = Math.round(w / ratio);
   const set = [0.4, 0.6, 1].map((f) => { const ww = Math.round(w * f); return `${src(p.id, ww, Math.round(ww / ratio))} ${ww}w`; }).join(', ');
-  return `<img src="${src(p.id, w, h)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt ?? p.alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${attrs ? ' ' + attrs : ''}>`;
+  return `<img src="${src(p.id, w, h)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt ?? p.alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : lazy ? 'loading="lazy"' : ''} decoding="async"${attrs ? ' ' + attrs : ''}>`;
 }
 export const imgUrl = (key, w = 1200, ratio = 4 / 5) => src(IMG[key].id, w, Math.round(w / ratio));
 
