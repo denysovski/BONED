@@ -556,6 +556,17 @@
     }), { rootMargin: '0px 0px 200% 0px' });
     [...main.children, $('footer')].forEach((x) => x && io.observe(x));
     cleanups.push(() => io.disconnect());
+    // Once the first screen has settled, the rest trickles in behind, two at a time in page order, so a fast scroll
+    // still finds pictures waiting. Not on a data saver or a very slow line.
+    const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    const my = gen;
+    const trickle = () => {
+      if (my !== gen) return;
+      const next = $$('img[loading="lazy"]', main).filter((i) => !i.complete).slice(0, 2); if (!next.length) return;
+      next.forEach((i) => { i.loading = 'eager'; });
+      Promise.all(next.map((i) => imgReady(i, 4000))).then(() => setTimeout(trickle, 120));
+    };
+    setTimeout(trickle, 2500);
   }
 
   // Scroll reveals. One family of moves: rise and fade for text and rows, a lift with a little tilt for cards, a
