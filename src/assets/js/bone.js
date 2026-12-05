@@ -535,7 +535,7 @@
 
     // Things arrive as they scroll in (see reveals), and the pictures of the next sections load just ahead of you.
     task(() => reveals(main, gate));
-    gate.then(() => imgReady($('.hero img, .p-hero img', main), 1500)).then(() => { if (my === gen) ahead(main); });
+    Promise.race([gate.then(() => imgReady($('.hero img, .p-hero img', main), 1500)), wait(2500)]).then(() => { if (my === gen) ahead(main); });
 
     return new Promise((done) => {
       const next = (dl) => {
@@ -553,7 +553,7 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; io.unobserve(e.target);
       $$('img[loading="lazy"]', e.target).forEach((im) => { im.loading = 'eager'; });
-    }), { rootMargin: '0px 0px 150% 0px' });
+    }), { rootMargin: '0px 0px 200% 0px' });
     [...main.children, $('footer')].forEach((x) => x && io.observe(x));
     cleanups.push(() => io.disconnect());
   }
