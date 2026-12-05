@@ -352,6 +352,7 @@ textarea.input { padding: 16px 18px; min-height: 168px; line-height: 1.5; resize
 .paper .input:focus, [data-theme="light"] .input:focus { border-color: var(--paper-ink); box-shadow: 0 0 0 4px rgb(17 17 17 / .08); }
 .label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .err { font-size: .8125rem; font-weight: 500; min-height: 1.2em; }
+.panel .err:empty { display: none; }
 [data-theme="light"] .err { color: var(--red-strong); }
 .inline-form { display: flex; gap: 8px; }
 .inline-form .input { flex: 1; min-width: 0; }
