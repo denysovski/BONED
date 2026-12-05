@@ -37,17 +37,17 @@ A pre-order store for three home robots: big Swiss type, black and signal red, g
 
 | | |
 |---|---|
-| ![Hero](docs/screens/01-hero.jpg) **Hero.** A dark frame on a photo, three lines of type and the robot turning gently toward the pointer. | ![Zoom](docs/screens/02-zoom.jpg) **Zoom through the O.** The outlined wordmark grows until you pass through its O into the next photo. |
-| ![Robots](docs/screens/03-index.jpg) **The robots.** A ruled index; on desktop a photo follows the pointer. | ![Turn](docs/screens/04-turn.jpg) **Turn.** BONE One rotates through 180° in depth while its specs arrive around it. |
-| ![Day](docs/screens/05-day.jpg) **A day with BONE One.** Five moments of a Tuesday, scrolled sideways. | ![Bento](docs/screens/06-bento.jpg) **Built to be trusted.** Bento cards that grow into detail sheets. |
-| ![Steps](docs/screens/07-steps.jpg) **How pre-orders work.** A sticky picture wipes as each step comes into focus. | ![Newsletter](docs/screens/08-newsletter.jpg) **Newsletter and footer.** Red sign-up, live Prague clock, status, sound switch and the giant wordmark. |
+| **Hero.** A dark frame on a photo, three lines of type and the robot turning gently toward the pointer. | **Zoom through the O.** The outlined wordmark grows until you pass through its O into the next photo. |
+| **The robots.** A ruled index; on desktop a photo follows the pointer. | **Turn.** BONE One rotates through 180° in depth while its specs arrive around it. |
+| **A day with BONE One.** Five moments of a Tuesday, scrolled sideways. | **Built to be trusted.** Bento cards that grow into detail sheets. |
+| **How pre-orders work.** A sticky picture wipes as each step comes into focus. | **Newsletter and footer.** Red sign-up, live Prague clock, status, sound switch and the giant wordmark. |
 
 ## Store
 
 | | |
 |---|---|
-| ![Robots](docs/screens/10-robots.jpg) **Robots.** Filter by kind with a Flip animation, then compare side by side. | ![Product](docs/screens/11-product.jpg) **Product page.** Line drawing with dimensions, key numbers, drag viewer, finishes and specifications, with a reserve bar that stays in reach. |
-| ![Checkout](docs/screens/12-checkout.jpg) **Pre-order.** Robot, details, review; the summary follows you and *Due today* stays €0. | ![Menu](docs/screens/13-menu.jpg) **Menu.** The red system screen with large links and quick links. |
+| **Robots.** Filter by kind with a Flip animation, then compare side by side. | **Product page.** Line drawing with dimensions, key numbers, drag viewer, finishes and specifications, with a reserve bar that stays in reach. |
+| **Pre-order.** Robot, details, review; the summary follows you and *Due today* stays €0. | **Menu.** The red system screen with large links and quick links. |
 
 ---
 
