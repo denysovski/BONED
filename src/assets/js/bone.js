@@ -234,7 +234,7 @@
   // when the browser is idle, so the first frames never wait on work for sections far below. The returned promise
   // settles when all of it is in place. `gate` is when the page may start to move: after the preloader, or as the
   // route cover leaves.
-  function initPage(gate = Promise.resolve()) {
+  function initPage(gate = Promise.resolve(), now = false) {
     const my = ++gen; mm = gsap.matchMedia();
     const main = $('#main'), tasks = [], task = (f) => tasks.push(f);
     gate = gate.then(() => imgReady($('.hero-robot img, .p-hero img', main), 900)); // the first picture is there before the page moves
@@ -561,6 +561,8 @@
     task(() => reveals(main, gate));
     Promise.race([gate.then(() => imgReady($('.hero img, .p-hero img', main), 1500)), wait(2500)]).then(() => { if (my === gen) ahead(main); });
 
+    // After a route change the cover hides the work, so everything runs at once and the cover can leave right away.
+    if (now) { tasks.forEach((f) => { try { f(); } catch (err) { console.error(err); } }); ScrollTrigger.refresh(); return Promise.resolve(); }
     return new Promise((done) => {
       const next = (dl) => {
         if (my !== gen) return done();
@@ -665,9 +667,13 @@
   /* ================= router: pages swap under a cover, never a blank reload ================= */
 
   const cache = new Map();
-  const same = (u) => u.origin === location.origin && /\.html$|\/$/.test(u.pathname);
-  const fetchPage = (href) => { const k = href.split('#')[0]; if (!cache.has(k)) cache.set(k, fetch(k, { credentials: 'same-origin' }).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))); return cache.get(k); };
-  const prefetch = (e) => { const a = e.target.closest?.('a[href]'); if (!a || a.target === '_blank') return; const u = new URL(a.href, location.href); if (same(u) && u.pathname !== location.pathname) fetchPage(u.href).catch(() => cache.delete(u.href.split('#')[0])); };
+  const same = (u) => u.origin === location.origin && /(\.html|\/[^./]*)$/.test(u.pathname);
+  // One name per page whatever the spelling: /robots, /robots.html; / and /index.html.
+  const key = (p) => p.replace(/\.html$/, '').replace(/\/index$/, '/');
+  const clean = (u) => { const c = new URL(u.href); c.pathname = key(c.pathname); return c; };
+  if (key(location.pathname) !== location.pathname) history.replaceState(history.state, '', clean(location).href);
+  const fetchPage = (href) => { const k = clean(new URL(href)).href.split('#')[0]; if (!cache.has(k)) cache.set(k, fetch(k, { credentials: 'same-origin' }).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))); return cache.get(k); };
+  const prefetch = (e) => { const a = e.target.closest?.('a[href]'); if (!a || a.target === '_blank') return; const u = new URL(a.href, location.href); if (same(u) && key(u.pathname) !== key(location.pathname)) fetchPage(u.href).catch(() => cache.delete(u.href.split('#')[0])); };
   document.addEventListener('pointerover', prefetch, { passive: true });
   document.addEventListener('focusin', prefetch);
   document.addEventListener('touchstart', prefetch, { passive: true });
@@ -681,7 +687,8 @@
     if (busy) return; busy = true; closeMenu(false);
     const c = reduce ? null : makeCover();
     // The cover never holds the page hostage: if animation frames are throttled, a timer finishes the step.
-    const coverIn = c ? Promise.race([new Promise((r) => gsap.fromTo(c.children, { yPercent: 100 }, { yPercent: 0, duration: .5, ease: 'expo.inOut', stagger: .04, onComplete: r })), wait(900).then(() => gsap.set(c.children, { yPercent: 0 }))]) : Promise.resolve();
+    if (c) gsap.to('#main', { y: -60, opacity: .4, duration: .55, ease: 'power3.in' }); // the old page eases away under the cover
+    const coverIn = c ? Promise.race([new Promise((r) => gsap.fromTo(c.children, { yPercent: 100, y: 0 }, { yPercent: 0, y: 0, duration: .5, ease: 'expo.inOut', stagger: .035, onComplete: r })), wait(900).then(() => gsap.set(c.children, { yPercent: 0, y: 0 }))]) : Promise.resolve();
     let text;
     try { [text] = await Promise.all([fetchPage(url.href), coverIn]); } catch { busy = false; location.href = url.href; return; }
     const doc = new DOMParser().parseFromString(text, 'text/html'), next = doc.getElementById('main');
@@ -690,9 +697,8 @@
     document.title = doc.title;
     for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]']) { const a = $(sel), b = doc.querySelector(sel); if (a && b) a.replaceWith(b.cloneNode(true)); }
     $('#main').replaceWith(document.adoptNode(next));
-    const file = url.pathname.split('/').pop() || 'index.html';
-    $$('.nav a[href], #menu a[href]').forEach((a) => { const f = a.getAttribute('href').split('?')[0]; f === file ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-    if (push) history.pushState({ bone: 1 }, '', url.href);
+    $$('.nav a[href], #menu a[href]').forEach((a) => { key(new URL(a.href).pathname) === key(url.pathname) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    if (push) history.pushState({ bone: 1 }, '', clean(url).href);
     // Page scripts (checkout) load once, then init themselves.
     for (const s of doc.querySelectorAll('script[src]')) {
       const p = new URL(s.getAttribute('src'), url.href).pathname;
@@ -702,13 +708,10 @@
     nav?.classList.remove('is-hidden', 'is-docked');
     // The new page sets itself up under the cover (at most 1.2 s), then its intro plays as the cover leaves.
     let open; const gate = new Promise((r) => (open = r));
-    let ready = Promise.resolve();
-    try { ready = initPage(gate); } catch (err) { console.error(err); }
-    await Promise.race([ready, wait(1200)]);
-    ScrollTrigger.refresh();
+    try { initPage(gate, true); } catch (err) { console.error(err); }
     if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
     $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
-    if (c) { gsap.to(c.children, { yPercent: -100, duration: .6, ease: 'expo.inOut', stagger: .04, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 180); }
+    if (c) { gsap.to(c.children, { yPercent: -100, duration: .65, ease: 'expo.inOut', stagger: .035, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 60); }
     else open();
     busy = false;
   }
@@ -718,7 +721,7 @@
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (!same(url) || a.getAttribute('href').startsWith('#')) return;
-    if (url.pathname === location.pathname && url.search === location.search) { if (url.hash) { e.preventDefault(); const t = $(url.hash); if (t) jump(t); } return; }
+    if (key(url.pathname) === key(location.pathname) && url.search === location.search) { if (url.hash) { e.preventDefault(); const t = $(url.hash); if (t) jump(t); } return; }
     e.preventDefault(); go(url);
   });
   addEventListener('popstate', () => go(new URL(location.href), false));

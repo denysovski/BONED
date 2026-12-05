@@ -12,13 +12,16 @@ const written = new Map();
 const put = (rel, data) => written.set(rel, data);
 
 const pages = [P.home(), P.shop(), ...ROBOTS.map(P.product), P.technology(), P.company(), P.support(), P.privacy(), P.credits(), P.notFound()];
-for (const p of pages) put(p.file, page(p).replace(/ style-x/g, ''));
+// Clean addresses: GitHub Pages serves robots.html at /robots, so links, canonicals and the sitemap use /robots and /.
+const slug = (file) => (file === 'index.html' ? '' : file.replace(/\.html$/, ''));
+const clean = (html) => html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (m, f, h = '') => `href="${f === 'index' ? './' : f}${h}"`);
+for (const p of pages) put(p.file, clean(page(p).replace(/ style-x/g, '')));
 
 const today = '2026-12-05';
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== '404.html')
-  .map((p) => `  <url><loc>${SITE.url}/${p.file === 'index.html' ? '' : p.file}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  .map((p) => `  <url><loc>${SITE.url}/${slug(p.file)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
-put('llms.txt', `# BONE\n\n> Design concept for home robots: BONE One (humanoid), BONE Arm (counter-top arm), BONE Mini (companion). Specs are design targets.\n\n${pages.filter((p) => p.file !== '404.html').map((p) => `- [${p.title || 'Home'}](${SITE.url}/${p.file}): ${p.description}`).join('\n')}\n`);
+put('llms.txt', `# BONE\n\n> Design concept for home robots: BONE One (humanoid), BONE Arm (counter-top arm), BONE Mini (companion). Specs are design targets.\n\n${pages.filter((p) => p.file !== '404.html').map((p) => `- [${p.title || 'Home'}](${SITE.url}/${slug(p.file)}): ${p.description}`).join('\n')}\n`);
 put('site.webmanifest', JSON.stringify({ name: 'BONE', short_name: 'BONE', start_url: './', display: 'standalone', background_color: '#0a0a0a', theme_color: '#0a0a0a',
   icons: [{ src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 put('.nojekyll', '');

@@ -115,7 +115,7 @@ export function page({ file, title, description, body, theme = 'dark', scripts =
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="${SITE.url}/${file === 'index.html' ? '' : file}">
+<link rel="canonical" href="${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BONE">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE.url}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
