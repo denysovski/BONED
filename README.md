@@ -105,6 +105,6 @@ npm run check      # fails if the built pages are not up to date with the source
 
 ## Credits
 
-Photos from [Unsplash](https://unsplash.com) by [mrsunburnt](https://unsplash.com/@mrsunburnt), [wesleyshen](https://unsplash.com/@wesleyshen), [asecasvik](https://unsplash.com/@asecasvik), [geraltyichen](https://unsplash.com/@geraltyichen), [tommaomaoer](https://unsplash.com/@tommaomaoer), [gabrielemalaspina](https://unsplash.com/@gabrielemalaspina), [dilip_28](https://unsplash.com/@dilip_28), [possessedphotography](https://unsplash.com/@possessedphotography), [enchantedtools](https://unsplash.com/@enchantedtools) and [cashmacanaya](https://unsplash.com/@cashmacanaya), shown in greyscale. Type: Inter Tight (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
+Seven photos from [Unsplash](https://unsplash.com) by [Xu Haiwei](https://unsplash.com/@mrsunburnt), [Wesley Shen](https://unsplash.com/@wesleyshen) and [geraltyichen](https://unsplash.com/@geraltyichen), shown in greyscale. Type: Inter Tight (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
 
 BONE is a design concept. Specs are design targets; forms check what you type but send nothing.

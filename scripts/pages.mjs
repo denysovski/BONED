@@ -1,5 +1,5 @@
 // Page bodies. Copy follows ProUI: short headings, real facts only, nothing invented about people or customers.
-import { IMG, ROBOTS, SITE, esc, eur, img, arrow, plus, chip } from './lib.mjs';
+import { IMG, PHOTOS, ROBOTS, SITE, esc, eur, img, arrow, plus, chip } from './lib.mjs';
 
 const R = Object.fromEntries(ROBOTS.map((r) => [r.slug, r]));
 const lines = (...l) => l.map((x) => `<span class="rise-line"><span>${x}</span></span>`).join('');
@@ -295,9 +295,9 @@ export const technology = () => ({
 <section class="sec" data-theme="light" aria-label="What BONE does">
   <div class="wrap">
     <p class="rebus" data-rebus>
-      <span>Robots</span> <span class="rb-img">${img('hand', { w: 400, ratio: 1.6, alt: 'Robot hand', sizes: '160px' })}</span> <span>that tidy,</span>
+      <span>Robots</span> <span class="rb-img">${img('hand', { w: 400, ratio: 1.6, sizes: '160px' })}</span> <span>that tidy,</span>
       <span>fetch</span> <span class="rb-ico" aria-hidden="true">${icon('hands')}</span> <span>and keep</span> <span class="rb-out">watch</span>
-      <span class="rb-img">${img('face', { w: 400, ratio: 1.6, alt: 'Robot face', sizes: '160px' })}</span> <span>while you</span> <span class="rb-out">rest</span>
+      <span class="rb-img">${img('face', { w: 400, ratio: 1.6, sizes: '160px' })}</span> <span>while you</span> <span class="rb-out">rest</span>
     </p>
   </div>
 </section>
@@ -431,8 +431,8 @@ export const privacy = () => simple('privacy.html', 'Privacy', 'What this site s
 <p>Photos load from Unsplash's image service, which receives your IP address like any web server. See <a href="https://unsplash.com/privacy" rel="noopener">Unsplash's privacy policy</a>.</p>`);
 
 export const credits = () => simple('credits.html', 'Photo credits', 'The photographers whose Unsplash photos are used on this site.', 'Photo credits', `
-<p class="lead">Every photo on this site is from Unsplash, shown in black and white.</p>
-<dl class="spec-rows">${[...new Set(Object.values(IMG).filter((p) => p.by).map((p) => p.by))].map((u) => `<div><dt><a href="https://unsplash.com/@${u}?utm_source=bone&utm_medium=referral" rel="noopener">@${u}</a></dt><dd>${Object.values(IMG).filter((p) => p.by === u).length} photo${Object.values(IMG).filter((p) => p.by === u).length > 1 ? 's' : ''}</dd></div>`).join('')}</dl>
+<p class="lead">Every photo on this site is one of these seven from Unsplash, shown in black and white.</p>
+<dl class="spec-rows">${Object.values(PHOTOS).map((p) => `<div><dt><a href="https://unsplash.com/photos/${p.page}?utm_source=bone&utm_medium=referral" rel="noopener">${esc(p.alt)}</a></dt><dd>by <a href="https://unsplash.com/@${p.by}?utm_source=bone&utm_medium=referral" rel="noopener">${esc(p.name)}</a></dd></div>`).join('')}</dl>
 <p class="meta">Licence: <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>.</p>`);
 
 export const notFound = () => ({ file: '404.html', title: 'Page not found', description: 'This page does not exist.', body: `

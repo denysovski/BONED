@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const ver = (f) => createHash('sha1').update(readFileSync(new URL('../src/assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 
-export const IMG = JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8'));
+const IMAGES = JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8'));
+export const PHOTOS = IMAGES.photos;
+export const IMG = Object.fromEntries(Object.entries(IMAGES.use).map(([k, v]) => [k, PHOTOS[v]]));
 export const ROBOTS = JSON.parse(readFileSync(new URL('../src/data/robots.json', import.meta.url), 'utf8'));
 export const SITE = { name: 'BONE', url: 'https://denysovski.github.io/BONED', lang: 'en', year: 2026 };
 
@@ -60,7 +62,7 @@ export function nav(current) {
       ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when'], ['support.html', 'Support', 'Questions']]
         .map(([h, t, s]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ''}><small>${s}</small>${t}</a></li>`).join('\n      ')}
     </ul>
-    <div class="menu-foot"><p class="meta" style-free>Home robots, designed in Prague.</p>${img('profile', { w: 240, ratio: 1, cls: 'menu-thumb', sizes: '120px', alt: '' })}</div>
+    <div class="menu-foot"><p class="meta" style-free>Home robots, designed in Prague.</p></div>
   </div>
 </div>`.replace(' style-free', '');
 }
