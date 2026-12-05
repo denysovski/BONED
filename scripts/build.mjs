@@ -1,12 +1,12 @@
-// Builds the static site into site/: pages from scripts/pages.mjs, assets, vendor libraries and fonts.
-// Usage: node scripts/build.mjs [--check]   (--check fails if the committed site/ is out of date)
+// Builds the static site into the repository root (GitHub Pages serves main / root): pages from scripts/pages.mjs, assets, vendor libraries and fonts.
+// Usage: node scripts/build.mjs [--check]   (--check fails if the committed pages are out of date)
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { page, ROBOTS, SITE } from './lib.mjs';
 import * as P from './pages.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
-const out = join(root, 'site');
+const out = root;
 const check = process.argv.includes('--check');
 const written = new Map();
 const put = (rel, data) => written.set(rel, data);
@@ -26,10 +26,10 @@ put('.nojekyll', '');
 let stale = 0;
 for (const [rel, data] of written) {
   const f = join(out, rel);
-  if (check) { if (!existsSync(f) || readFileSync(f, 'utf8') !== data) { console.error('out of date: site/' + rel); stale++; } continue; }
+  if (check) { if (!existsSync(f) || readFileSync(f, 'utf8') !== data) { console.error('out of date: ' + rel); stale++; } continue; }
   mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, data);
 }
-if (check) { if (stale) { console.error('Run npm run build.'); process.exit(1); } console.log('site/ is up to date.'); process.exit(0); }
+if (check) { if (stale) { console.error('Run npm run build.'); process.exit(1); } console.log('Pages are up to date.'); process.exit(0); }
 
 // Assets, vendor libraries (self-hosted, no CDN) and fonts.
 cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
@@ -39,4 +39,4 @@ for (const f of ['gsap.min.js', 'ScrollTrigger.min.js', 'Flip.min.js']) copyFile
 copyFileSync(nm('lenis/dist/lenis.min.js'), join(out, 'assets/vendor/lenis.min.js'));
 copyFileSync(nm('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2'), join(out, 'assets/fonts/inter-tight.woff2'));
 copyFileSync(nm('@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2'), join(out, 'assets/fonts/geist-mono.woff2'));
-console.log(`${pages.length} pages and assets written to site/`);
+console.log(`${pages.length} pages and assets written to the repository root`);

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="site/assets/og.png" alt="BONE: robots that live quietly at home. Reserve free." width="100%">
+<img src="assets/og.png" alt="BONE: robots that live quietly at home. Reserve free." width="100%">
 
 # BONE
 
@@ -59,8 +59,8 @@ The site follows the [ProUI](https://github.com/denysovski/ProUI) workflow: brie
 
 ```bash
 npm install
-npm run dev        # builds site/ and serves it on http://localhost:8820
-npm run check      # fails if site/ is not built from the current source
+npm run dev        # builds the pages and serves them on http://localhost:8820
+npm run check      # fails if the built pages are not up to date with the source
 ```
 
 | Folder | What it holds |
@@ -68,9 +68,9 @@ npm run check      # fails if site/ is not built from the current source
 | [`src/assets`](src/assets) | CSS, JavaScript, icons and the social image |
 | [`src/data`](src/data) | Robots and photos as JSON |
 | [`scripts`](scripts) | The build, page bodies and the image renderer |
-| [`site`](site) | The built site that is deployed |
+| Root `*.html`, [`assets`](assets) | The built site, served by GitHub Pages from `main` |
 
-GitHub Pages deploys `site/` on every push to `main` (Settings → Pages → Source: GitHub Actions).
+GitHub Pages serves the built pages from `main` (Settings → Pages → Deploy from a branch, root).
 
 ## Credits
 

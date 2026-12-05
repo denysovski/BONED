@@ -14,7 +14,7 @@ ICON = '''<html><body style="margin:0;width:512px;height:512px;background:#fb151
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
-        tmp = ROOT / 'site/_og.html'; tmp.write_text(OG)
+        tmp = ROOT / '_og.html'; tmp.write_text(OG)
         pg = await b.new_page(viewport={'width': 1200, 'height': 630}); await pg.goto(tmp.as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300); tmp.unlink()
         await pg.screenshot(path=str(ROOT / 'src/assets/og.png'))
         for s in (180, 192, 512):

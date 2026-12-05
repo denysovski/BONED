@@ -17,6 +17,6 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/denysovski/ProUI /tmp/proui
           node /tmp/proui/scripts/proui-scan.mjs src
-          node /tmp/proui/scripts/proui-security-scan.mjs src --build site
+          node /tmp/proui/scripts/proui-security-scan.mjs src --build .
       - name: Dependency audit
         run: npm audit --audit-level=high
