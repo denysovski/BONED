@@ -775,14 +775,15 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .model-foot dd { margin: 0; font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 4.5em; }
 .model-foot dd small { font-size: .75rem; margin-left: .2em; color: var(--ink-dim); }
 .model-foot dt { font-size: .75rem; color: var(--ink-dim); }
-.model-go { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; background: #fff; color: #111; flex: none; transition: background-color .4s var(--ease), color .4s var(--ease); }
-.model:hover .model-go { background: var(--red-strong); color: #fff; }
+.model-go { display: inline-flex; align-items: center; padding: 5px 5px 5px 22px; border-radius: 999px; background: var(--red-strong); flex: none; }
+.model-go i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--red-strong); font-style: normal; }
+.model-go i svg { width: 15px; height: 15px; }
 .model-all { background: var(--red-strong); color: #fff; box-shadow: none; grid-template-rows: 1fr auto auto; }
 .model-all-t { align-self: center; justify-self: center; font-size: var(--t-2); font-weight: 500; letter-spacing: -.035em; line-height: .95; text-transform: uppercase; text-align: center; }
 .model-all-s { font-size: var(--t-small); max-width: 34ch; }
 .model-all .model-go { justify-self: end; }
 .model-all:hover { background: var(--red); }
-.model-all:hover .model-go { background: #111; }
+.model-all .model-go { background: #111; }
 @media (max-width: 760px) { .models { grid-template-columns: 1fr; } .model { min-height: 0; } .model-pic { aspect-ratio: 16 / 10; } }
 
 /* Robots page: a sticky jump bar, then every robot written out. */
