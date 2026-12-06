@@ -286,6 +286,9 @@
       if (hc && ht) {
         const dist = () => ht.scrollWidth - innerWidth;
         gsap.to(ht, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } });
+        // It arrives as a smaller window and grows to fill the screen just as it pins.
+        if (!reduce) gsap.fromTo($('.hcase-pin', hc), { scale: .78, borderRadius: 40 }, { scale: 1, borderRadius: 0, ease: 'none',
+          scrollTrigger: { trigger: hc, start: 'top 95%', end: 'top top', scrub: true } });
       }
     });
     });
@@ -439,6 +442,10 @@
       gsap.to(rnav, { x: () => parseFloat(getComputedStyle(wrap).paddingLeft) - rnav.offsetLeft, duration: .8, ease: 'expo.inOut',
         scrollTrigger: { trigger: first, start: 'top 200px', toggleActions: 'play none none reverse', invalidateOnRefresh: true, refreshPriority: -1 } });
     }
+    // Ready to be taken care of: words rise out of a blur as the section scrolls in.
+    const ready = $('[data-ready]', main);
+    if (ready && !reduce) gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: 'blur(18px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: .08, ease: 'power2.out',
+      scrollTrigger: { trigger: ready, start: 'top 80%', end: 'center 55%', scrub: .6, refreshPriority: -1 } });
     // Let them do it: the pie fills when it comes into view.
     const pie = $('[data-pie]', main);
     if (pie && !reduce) { const v = +pie.dataset.pie; gsap.set(pie, { strokeDasharray: '0 100' }); ScrollTrigger.create({ trigger: pie, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(pie, { strokeDasharray: `${v} 100`, duration: 1.6, delay: .3, ease: 'expo.out' })) }); }
@@ -531,14 +538,26 @@
       xg.addEventListener('keydown', (e) => { const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!k || e.target !== xg) return; e.preventDefault(); vx = k[0] * 16; vy = k[1] * 16; kick(); });
       if (!reduce) ScrollTrigger.create({ trigger: xg, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { y -= s.getVelocity() / 260; render(); } });
       if (!reduce) { gsap.set(tiles, { opacity: 0 }); tiles.forEach((t) => t.classList.add('rv-on')); ScrollTrigger.create({ trigger: xg, start: 'top 85%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(tiles, { opacity: 1, duration: .9, ease: 'power2.out', stagger: { each: .025, from: 'center' }, clearProps: 'opacity' })) }); }
-      // Open a part.
-      const sheet = $('[data-xg-sheet]', main), sImg = $('[data-xg-img]', sheet);
-      tiles.forEach((t) => t.addEventListener('click', (e) => {
-        if (moved > 6) { e.preventDefault(); return; }
-        const im = $('img', t); sImg.src = im.currentSrc.replace(/w=\d+&h=\d+/, 'w=1200&h=675'); $('[data-xg-title]', sheet).textContent = t.dataset.title; $('[data-xg-fact]', sheet).textContent = t.dataset.fact;
-        sheetOpen(sheet, t);
-      }));
-      sheetWire(sheet);
+      // Open a card: the whole section fills with red from the card, big white words in the middle.
+      const sec = xg.closest('.xg-sec'), panel = $('[data-xg-panel]', main), pin = $('.xg-panel-in', panel); let from = null;
+      const at = (t) => { const a = t.getBoundingClientRect(), b = sec.getBoundingClientRect(); return `${a.left - b.left + a.width / 2}px ${a.top - b.top + a.height / 2}px`; };
+      const openPanel = (t) => {
+        from = t; $('[data-xg-title]', panel).textContent = t.dataset.title; $('[data-xg-fact]', panel).textContent = t.dataset.fact;
+        panel.hidden = false; $('[data-xg-close]', panel).focus({ preventScroll: true });
+        if (reduce) return;
+        gsap.timeline().fromTo(panel, { clipPath: `circle(0% at ${at(t)})` }, { clipPath: `circle(150% at ${at(t)})`, duration: .9, ease: 'expo.inOut' })
+          .fromTo(pin.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, stagger: .07, ease: 'expo.out' }, .35);
+      };
+      const closePanel = () => {
+        if (panel.hidden) return;
+        const done = () => { panel.hidden = true; gsap.set([panel, ...pin.children], { clearProps: 'all' }); from?.focus({ preventScroll: true }); };
+        if (reduce || !from) return done();
+        gsap.timeline({ onComplete: done }).to(pin.children, { opacity: 0, y: -10, duration: .2, stagger: .03 })
+          .to(panel, { clipPath: `circle(0% at ${at(from)})`, duration: .7, ease: 'expo.inOut' }, .1);
+      };
+      tiles.forEach((t) => t.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); return; } openPanel(t); }));
+      $('[data-xg-close]', panel).addEventListener('click', closePanel);
+      panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
       cleanups.push(() => cancelAnimationFrame(raf));
     }
     });

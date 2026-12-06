@@ -309,8 +309,8 @@ export const technology = () => ({
   file: 'technology.html', title: 'Technology', description: 'How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.',
   body: `
 <section class="page-head tech-head" data-theme="light">
+  <div class="tech-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="ghost" aria-hidden="true">Motion</p>
     <h1 class="h-1" data-rise>${lines('Machines that', 'learn the home')}</h1>
   </div>
 </section>
@@ -327,37 +327,56 @@ export const technology = () => ({
   <div class="hcase-pin">
     <h2 class="vh" id="h-sys">The system</h2>
     <div class="hcase-track" data-hcase-track>
-      ${[['Perception', 'Six depth cameras and four microphones build a live map of every room. It knows the difference between a sock and a cable.', 'neck'],
-         ['Hands', 'Eleven joints and fingertip force sensors per hand. Grip is learned once per object and remembered.', 'hand'],
-         ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'mech2'],
-         ['Privacy', 'Everything is processed on the robot. A physical shutter covers the cameras, and a light shows when they are on.', 'face'],
-         ['Power', 'A 2.1 kWh battery you can swap in seconds, and a dock the robot finds by itself.', 'stand']]
-        .map(([h, p, k]) => `<article class="hcase-panel"><div class="ph">${img(k, { w: 1200, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 60vw' })}</div><div class="txt"><h3 class="h-2">${h}</h3><p class="dim">${p}</p></div></article>`).join('\n      ')}
+      ${[['Perception', 'Six depth cameras and four microphones build a live map of every room.', 'neck', 'Sock or cable? It knows.', [['6', 'depth cameras'], ['4', 'microphones']], ['See BONE One', 'robots.html#one']],
+         ['Hands', 'Grip is learned once per object and remembered, so a glass and a pan get different hands.', 'hand', 'A force sensor in every fingertip', [['11', 'joints per hand'], ['8', 'kg with two hands']], ['See BONE Arm', 'robots.html#arm']],
+         ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'mech2', 'Checks every step', [['1', 'planner, on board'], ['0', 'cloud calls needed']], null],
+         ['Privacy', 'Everything is processed on the robot. A shutter you can see covers the cameras.', 'face', 'Light on means camera on', [['1', 'physical shutter'], ['0', 'video uploads']], ['Read the privacy notes', 'privacy.html']],
+         ['Power', 'A battery you can swap in seconds, and a dock the robot finds by itself.', 'stand', 'Docks by itself at night', [['2.1', 'kWh, swappable'], ['90', 'min to 80 %']], ['Compare the robots', 'robots.html#compare']]]
+        .map(([h, p, k, bub, st, btn], i) => `<article class="hcase-panel v${i % 3}">
+        <div class="ph">${img(k, { w: 1400, ratio: [16 / 10, 3 / 4, 1][i % 3], sizes: '(max-width: 760px) 100vw, 60vw' })}<span class="hc-bubble"><i aria-hidden="true"></i>${bub}</span></div>
+        <div class="txt"><h3 class="h-2">${h}</h3><p class="dim">${p}</p>
+          <dl class="hc-stats">${st.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join('')}</dl>
+          ${btn ? `<a class="tlink" href="${btn[1]}"><span>${btn[0]}</span> ${arrow}</a>` : ''}</div>
+      </article>`).join('\n      ')}
     </div>
+  </div>
+</section>
+<section class="ready" data-theme="dark" aria-labelledby="h-ready" data-ready>
+  <div class="wrap">
+    <h2 class="ready-t" id="h-ready">${'Ready to be taken <em>care</em> of?'.split(' ').map((w) => `<span class="rw"><span>${w}</span></span>`).join(' ')}</h2>
+    <p class="ready-a">${chip('See the robots', 'robots.html', 'red')}</p>
   </div>
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-learn">
   <div class="wrap grid">
-    <h2 class="h-2" id="h-learn" data-rise>${lines('It learns by', 'watching you')}</h2>
+    <div class="learn-head"><h2 class="h-2" id="h-learn" data-rise>${lines('It learns by', 'watching you')}</h2>
+      <figure class="learn-pic">${img('joint', { w: 640, ratio: 4 / 3, sizes: '320px' })}<figcaption>Shown once, practised overnight.</figcaption></figure></div>
     <div class="learn-text"><p class="lead">Show it once how you fold a towel or where the cups go. It practises in a simulation of your home overnight and asks before trying something new.</p>
     <dl class="spec-rows"><div><dt>Imitation</dt><dd>Learns a task from one or two demonstrations</dd></div><div><dt>Practice</dt><dd>Rehearses overnight in a copy of your rooms</dd></div><div><dt>Asking</dt><dd>Checks with you before any new kind of task</dd></div></dl></div>
   </div>
 </section>
 <section class="sec xg-sec" data-theme="dark" aria-labelledby="h-orbit">
-  <div class="wrap"><div class="sec-head"><h2 class="h-2" id="h-orbit">Look closer</h2><p class="lead">Drag the field in any direction, or use the arrow keys. Open a part to read about it.</p></div></div>
-  <div class="xg" data-xg tabindex="0" aria-label="Robot parts. Drag or use the arrow keys to move, Enter to open a part.">
+  <div class="wrap"><div class="sec-head"><h2 class="h-2" id="h-orbit">Look closer</h2><p class="lead">Drag the field in any direction, or use the arrow keys. Open a card to read about it.</p></div></div>
+  <div class="xg" data-xg tabindex="0" aria-label="What the robots do. Drag or use the arrow keys to move, Enter to open a card.">
     ${Array.from({ length: 36 }, (_, n) => {
-      const P = [['hand', 'Hand', '11 joints and a force sensor in every fingertip.'], ['profile', 'Visor', 'Six depth cameras behind one dark strip.'], ['mech', 'Torso', 'The 2.1 kWh battery slides out from behind the chest plate.'],
-        ['face', 'Head', 'A physical camera shutter and a light whenever a camera is on.'], ['mech2', 'Spine', 'Belt-driven joints keep it at 23 dB when idle.'], ['arm', 'Arm', 'Seven axes and 0.1 mm repeatability for the counter top.'],
-        ['stand', 'Stance', 'Walks at up to 1.2 m/s and stops on touch.'], ['shadow', 'Graphite', 'A matte, wipe-clean finish that hides fingerprints.'], ['outside', 'Outdoors', 'Sealed joints for balconies and gardens.'], ['group', 'Family', 'Three robots that share one map of your home.']];
+      const P = [['group', 'Family', 'Three robots share one map of your home, so the one nearest does the job.'],
+        ['face', 'Security', 'Mini checks doors and windows while you are out, and calls you if something is off.'],
+        ['arm', 'Kitchen', 'Arm stirs, holds and passes, then folds flat against the wall when dinner is done.'],
+        ['profile', 'Care', 'Reminders for medicine and appointments, and a story read aloud at bedtime.'],
+        ['chest', 'Communication', 'Talk to it in English, Czech, German or Spanish. It answers, and asks before anything new.'],
+        ['full', 'Cleaning', 'Dishes to the rack, toys to the box, crumbs off the table. Every day, without being asked.'],
+        ['stand', 'Energy', 'It docks by itself at night, swaps a 2.1 kWh battery in seconds and rests at 23 dB.'],
+        ['mech', 'Privacy', 'Video never leaves the robot. A shutter you can see, and a light whenever a camera is on.'],
+        ['hand', 'Learning', 'Show it a task once or twice. It practises overnight in a copy of your rooms.'],
+        ['outside', 'Garden', 'Sealed joints for balconies and gardens: watering, carrying, sweeping the terrace.']];
       const [k, t, f] = P[(n * 3 + Math.floor(n / 9)) % P.length];
-      return `<button class="xg-tile" type="button" data-xg-tile data-title="${t}" data-fact="${f}" data-img="${k}">${img(k, { w: 520, ratio: 4 / 5, alt: '', sizes: '260px' })}<span class="xg-cap"><b>${t}</b></span></button>`;
+      return `<button class="xg-tile" type="button" data-xg-tile data-title="${t}" data-fact="${f}">${img(k, { w: 520, ratio: 4 / 5, alt: '', sizes: '260px' })}<span class="xg-cap"><b>${t}</b></span></button>`;
     }).join('')}
   </div>
-  <dialog class="sheet xg-sheet" data-xg-sheet aria-labelledby="xg-title">
-    <button class="sheet-close" type="button" data-close aria-label="Close">${cross}</button>
-    <div class="sheet-in"><img data-xg-img src="" alt="" width="1200" height="675"><h3 class="h-3" id="xg-title" data-xg-title></h3><p class="dim" data-xg-fact></p></div>
-  </dialog>
+  <div class="xg-panel" data-xg-panel role="region" aria-live="polite" aria-labelledby="xg-title" hidden>
+    <button class="sheet-close" type="button" data-xg-close aria-label="Close">${cross}</button>
+    <div class="xg-panel-in"><p class="xg-k">Look closer</p><h3 class="xg-t" id="xg-title" data-xg-title></h3><p class="xg-f" data-xg-fact></p></div>
+  </div>
 </section>
 ${newsletter('nl3')}
 `});

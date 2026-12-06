@@ -545,7 +545,6 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 
 /* technology page */
 .tech-head { position: relative; overflow: clip; }
-.ghost { position: absolute; right: -2vw; bottom: -4vw; margin: 0; font-size: clamp(6rem, 26vw, 26rem); line-height: .8; letter-spacing: -.045em; font-weight: 600; text-transform: uppercase; color: rgb(17 17 17 / .06); pointer-events: none; user-select: none; }
 .tech-head .h-1 { position: relative; }
 .rebus { margin: 0 auto; max-width: 18ch; text-align: center; font-size: clamp(2.2rem, 6.4vw, 6.4rem); line-height: 1.02; letter-spacing: -.045em; text-transform: uppercase; font-weight: 500; }
 .rebus > span { display: inline-block; vertical-align: middle; }
@@ -554,16 +553,32 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 .rb-img img { width: 100%; height: 100%; object-fit: cover; }
 .rb-ico { width: .9em; height: .78em; display: inline-grid !important; place-items: center; border-radius: 999px; background: var(--red-strong); color: #fff; }
 .rb-ico svg { width: .5em; height: .5em; }
-.rb-out { padding-right: .1em; -webkit-text-fill-color: transparent; -webkit-text-stroke: max(1.5px, .022em) currentColor; font-style: italic; }
-@supports not (-webkit-text-stroke: 1px black) { .rb-out { -webkit-text-fill-color: currentColor; } }
+.rb-out { padding-right: .08em; font-style: italic; color: var(--red-strong); }
 .hcase { overflow: clip; }
 .hcase-pin { min-height: 100svh; display: flex; align-items: center; }
-.hcase-track { display: flex; gap: var(--gut); padding: 0 var(--gut); width: max-content; }
-.hcase-panel { width: min(86vw, 1100px, 120svh); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gut); align-items: end; }
-.hcase-panel .ph { aspect-ratio: 4 / 3; max-height: 72svh; border-radius: var(--r); overflow: hidden; background: var(--carbon); }
-.hcase-panel .ph img { width: 100%; height: 100%; object-fit: cover; }
-.hcase-panel .txt { display: grid; gap: 16px; padding-bottom: 8px; }
-@media (max-width: 760px) { .hcase-pin { min-height: auto; padding-block: var(--sec); } .hcase-track { flex-direction: column; width: auto; } .hcase-panel { width: 100%; grid-template-columns: 1fr; } }
+.hcase-track { display: flex; gap: clamp(48px, 6vw, 110px); padding: 0 var(--gut) 0 max(var(--gut), 7vw); width: max-content; align-items: center; }
+.hcase { overflow: clip; background: var(--paper); }
+.hcase-pin { background: var(--night); transform-origin: 50% 50%; will-change: transform; }
+.hcase-panel { position: relative; display: grid; gap: clamp(16px, 2vw, 28px); align-content: center; }
+.hcase-panel .ph { position: relative; border-radius: clamp(18px, 2vw, 28px); overflow: hidden; background: var(--carbon); }
+.hcase-panel .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hcase-panel .txt { display: grid; gap: 14px; align-content: start; justify-items: start; }
+.hcase-panel .txt p { margin: 0; max-width: 40ch; }
+/* Three layouts in turn: text above a wide picture; a tall picture with the text low beside it; text above, square picture below it. */
+.hcase-panel.v0 { width: min(80vw, 1060px); grid-template-rows: auto auto; }
+.hcase-panel.v0 .ph { order: 2; height: min(52svh, 520px); }
+.hcase-panel.v1 { width: min(64vw, 920px); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; }
+.hcase-panel.v1 .ph { height: min(72svh, 720px); }
+.hcase-panel.v2 { width: min(52vw, 640px); }
+.hcase-panel.v2 .ph { order: 2; height: min(46svh, 460px); width: 78%; justify-self: end; }
+.hc-bubble { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-size: .8125rem; font-weight: 500; color: #111; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hc-bubble i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.hcase-panel.v1 .hc-bubble { top: auto; bottom: 16px; }
+.hc-stats { margin: 4px 0 0; display: flex; gap: clamp(20px, 3vw, 40px); }
+.hc-stats div { display: grid; gap: 4px; }
+.hc-stats dd { margin: 0; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+.hc-stats dt { font-size: var(--t-small); color: var(--ink-dim); }
+@media (max-width: 760px) { .hcase-pin { min-height: auto; padding-block: var(--sec); } .hcase-track { flex-direction: column; width: auto; gap: 64px; } .hcase-panel.v0, .hcase-panel.v1, .hcase-panel.v2 { width: 100%; grid-template-columns: 1fr; } .hcase-panel .ph, .hcase-panel.v2 .ph { height: auto; aspect-ratio: 4 / 3; width: 100%; } }
 @media (max-width: 420px) { .nav-cta { padding: 0 12px; } .nav-menu-btn { padding: 0 12px; } .nav-logo { padding: 0 8px; } .nav-logo .mark { height: 24px; width: 24px; } }
 /* the bar (with Close) stays above the open menu */
 html.nav-red-open .nav { z-index: calc(var(--z-overlay) + 1); transform: none; }
@@ -809,3 +824,54 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .rb-rows dd { margin: 0; font-size: var(--t-small); }
 .rb-interest p { margin: 0 0 16px; max-width: 48ch; }
 @media (max-width: 860px) { .rb-spec { grid-template-columns: 1fr; } .rb-spec-pic { position: relative; top: 0; aspect-ratio: 16 / 10; } .rnav-wrap { top: 76px; justify-content: flex-start; } }
+
+/* Technology head: a clean red glow where the big word used to sit, fading out inside its own box so nothing is cut. */
+.tech-glow { position: absolute; right: calc(var(--gut) * 2); top: 50%; translate: 0 -50%; width: min(52%, 860px); aspect-ratio: 16 / 10; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(251 21 21) 0%, rgb(251 21 21 / .85) 30%, rgb(251 21 21 / .35) 62%, rgb(251 21 21 / 0) 100%); }
+html.motion .tech-glow { animation: glow 14s ease-in-out infinite alternate; }
+@keyframes glow { to { transform: scale(1.06); } }
+@media (max-width: 760px) { .tech-glow { width: 92%; right: 4%; } }
+
+/* Ready to be taken care of: words rise out of a blur. */
+.ready { padding-block: clamp(120px, 18vw, 260px); text-align: center; }
+.ready-t { margin: 0 auto; max-width: 14ch; font-size: clamp(3rem, 9vw, 9.5rem); font-weight: 500; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
+.ready-t .rw { display: inline-block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
+.ready-t .rw > span { display: inline-block; }
+.ready-t em { font-style: italic; color: var(--red); padding-right: .06em; }
+.ready-a { margin: clamp(28px, 4vw, 48px) 0 0; display: flex; justify-content: center; }
+
+/* Learn: a small picture under the heading, clear of the text beside it. */
+.learn-head { grid-column: 1 / 7; display: grid; gap: clamp(24px, 3vw, 40px); align-content: start; }
+.learn-pic { margin: 0; width: min(320px, 100%); }
+.learn-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; }
+.learn-pic figcaption { margin-top: 10px; font-size: var(--t-small); color: var(--ink-dim); }
+
+/* Look closer: a card opens a red panel over the whole section. */
+.xg-sec { position: relative; }
+.xg-panel { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: var(--gut); background: var(--red-strong); color: #fff; text-align: center; }
+.xg-panel[hidden] { display: none; }
+.xg-panel .sheet-close { top: clamp(16px, 2vw, 28px); right: clamp(16px, 2vw, 28px); background: rgb(255 255 255 / .16); }
+.xg-panel .sheet-close:hover { background: #111; }
+.xg-panel-in { display: grid; gap: clamp(16px, 2vw, 28px); justify-items: center; max-width: 1100px; }
+.xg-k { margin: 0; font-size: var(--t-small); font-weight: 500; color: rgb(255 255 255 / .85); }
+.xg-t { margin: 0; font-size: clamp(3rem, 10vw, 10rem); font-weight: 500; letter-spacing: -.05em; line-height: .9; text-transform: uppercase; }
+.xg-f { margin: 0; max-width: 24ch; font-size: clamp(1.5rem, 3.2vw, 3rem); line-height: 1.1; letter-spacing: -.025em; }
+
+/* No stray text caret or selection on the interface: the caret only shows where you can type, and headings,
+   buttons, links and labels cannot be selected by a click. Long reading text stays selectable. */
+body { caret-color: transparent; }
+input, textarea, [contenteditable="true"] { caret-color: auto; }
+:is(button, .btn, .chip, a, label, .nav, #menu, .h-1, .h-2, .h-3, .meta, .rebus, .ready-t, .xg-t, .zoom-word, .two-tone, .stat, .model, .card, .tile, .rnav, .seg, summary) { -webkit-user-select: none; user-select: none; }
+
+/* Follow the prototypes: a faint white circuit of seams and contact pins, like the inside of a memory card. */
+section[data-theme="red"]:has(> .news) { position: relative; overflow: clip; isolation: isolate; }
+section[data-theme="red"]:has(> .news)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .09) 0 10px, transparent 10px 18px) right 8% top 0 / 230px 26px no-repeat,
+    linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) right 8% top 26px / 230px 1px no-repeat,
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 96px);
+  -webkit-mask-image: radial-gradient(120% 90% at 70% 30%, #000 20%, transparent 85%); mask-image: radial-gradient(120% 90% at 70% 30%, #000 20%, transparent 85%); }
+section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute; z-index: -1; right: 4%; bottom: 10%; width: min(34vw, 420px); aspect-ratio: 32 / 24; pointer-events: none;
+  border: 1px solid rgb(255 255 255 / .14); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%, 0 18%);
+  background: linear-gradient(135deg, transparent calc(18% - 1px), rgb(255 255 255 / .14) 18%, transparent calc(18% + 1px)); }
