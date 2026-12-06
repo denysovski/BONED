@@ -156,56 +156,83 @@
     document.fonts?.ready.then(build);
   }
 
-  // Hero photo: where the pointer passes, the picture breaks into large pixels and smears like liquid, then settles.
-  // Canvas 2D over the photo: a coarse grid holds heat and flow per cell; hot cells are drawn as one flat block taken
-  // from a block-sized copy of the photo, shifted against the flow. The loop only runs while something is still
-  // moving. Off on touch, small screens and reduced motion.
-  function pixelHover(stage, box) {
-    const img = box && $('img', box);
+  // Hero: where the pointer passes, the whole frame (photo, headline, text, buttons) breaks into large pixels that
+  // smear like liquid and then settle. Each pixel carries a 0 or a 1, mostly faint white. Canvas 2D over the frame:
+  // the frame is redrawn once into a block-sized copy (photo as shown, text with its own font, buttons and mark),
+  // a coarse grid holds heat and flow per cell, and hot cells are painted as one flat block taken against the flow.
+  // The loop runs only while something moves. Off on touch, small screens and reduced motion.
+  function pixelHover(stage) {
+    const img = $('.hero-robot img', stage);
     if (!img || reduce || !fine || !matchMedia('(min-width: 861px)').matches) return;
-    const cv = document.createElement('canvas'); cv.className = 'px-hover'; cv.setAttribute('aria-hidden', 'true'); box.append(cv);
-    const ctx = cv.getContext('2d'), low = document.createElement('canvas'), lctx = low.getContext('2d', { willReadFrequently: false });
-    const B = 26; let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, heat, vx, vy, tmp, raf = 0, px = null, py = null, ready = false;
-    const size = () => {
-      const w = box.offsetWidth, h = box.offsetHeight; if (!w || !h || !img.naturalWidth) return;
-      dpr = Math.min(devicePixelRatio || 1, 2); W = w; H = h; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
-      cols = Math.ceil(w / B); rows = Math.ceil(h / B); heat = new Float32Array(cols * rows); vx = new Float32Array(cols * rows); vy = new Float32Array(cols * rows); tmp = new Float32Array(cols * rows);
-      // The photo as the browser shows it (object-fit: cover, 50% 20%), shrunk to one pixel per block.
-      low.width = cols; low.height = rows; const iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(w / iw, h / ih), dw = iw * k, dh = ih * k;
-      lctx.imageSmoothingEnabled = true; lctx.imageSmoothingQuality = 'high'; lctx.clearRect(0, 0, cols, rows);
-      lctx.drawImage(img, ((w - dw) * .5) / B, ((h - dh) * .2) / B, dw / B, dh / B); ready = true;
+    const cv = document.createElement('canvas'); cv.className = 'px-hover'; cv.setAttribute('aria-hidden', 'true'); stage.append(cv);
+    const ctx = cv.getContext('2d'), full = document.createElement('canvas'), fctx = full.getContext('2d'), low = document.createElement('canvas'), lctx = low.getContext('2d');
+    const B = 26; let W = 0, H = 0, cols = 0, rows = 0, heat, vx, vy, tmp, bit, op, raf = 0, px = null, py = null, ready = false, dirty = true, building = null;
+    const rel = (el) => { const s = stage.getBoundingClientRect(), k = stage.offsetWidth / s.width, r = el.getBoundingClientRect(); return { x: (r.left - s.left) * k, y: (r.top - s.top) * k, w: r.width * k, h: r.height * k, k }; };
+    const pill = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+    const build = async () => {
+      W = stage.offsetWidth; H = stage.offsetHeight; if (!W || !H || !img.naturalWidth) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
+      cols = Math.ceil(W / B); rows = Math.ceil(H / B); const n = cols * rows;
+      if (!heat || heat.length !== n) { heat = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n); tmp = new Float32Array(n); bit = new Uint8Array(n); op = new Float32Array(n);
+        for (let i = 0; i < n; i++) { bit[i] = Math.random() < .5 ? 1 : 0; op[i] = .14 + Math.random() * Math.random() * .6; } }
+      full.width = W; full.height = H; const f = fctx; f.fillStyle = '#000'; f.fillRect(0, 0, W, H);
+      // the photo, as the browser shows it (object-fit: cover at 50% 20%), with its fade on the left
+      const p = rel(img), iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(p.w / iw, p.h / ih), dw = iw * k, dh = ih * k;
+      f.save(); f.beginPath(); f.rect(p.x, p.y, p.w, p.h); f.clip(); f.drawImage(img, p.x + (p.w - dw) * .5, p.y + (p.h - dh) * .2, dw, dh);
+      const g = f.createLinearGradient(p.x, 0, p.x + p.w * .14, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); f.fillStyle = g; f.fillRect(p.x, p.y, p.w * .14, p.h); f.restore();
+      // buttons
+      $$('.btn', stage).forEach((el) => { const r = rel(el), cs = getComputedStyle(el); f.fillStyle = cs.backgroundColor; if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') pill(f, r.x, r.y, r.w, r.h, r.h / 2);
+        else { f.strokeStyle = 'rgba(255,255,255,.35)'; f.beginPath(); f.roundRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1, r.h / 2); f.stroke(); }
+        const i = $('i', el); if (i) { const q = rel(i); f.fillStyle = getComputedStyle(i).backgroundColor; pill(f, q.x, q.y, q.w, q.h, q.h / 2); } });
+      // the logo mark
+      const m = $('.hero-mark svg', stage);
+      if (m) { const c = m.cloneNode(true), r = rel(m); c.setAttribute('width', r.w); c.setAttribute('height', r.h); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        $$('path', m).forEach((q, i) => c.querySelectorAll('path')[i].setAttribute('fill', getComputedStyle(q).fill));
+        await new Promise((ok) => { const im = new Image(); im.onload = () => { f.drawImage(im, r.x, r.y, r.w, r.h); ok(); }; im.onerror = ok; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.outerHTML); }); }
+      // every word of text, in its own font and colour, where it sits
+      const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT, { acceptNode: (t) => t.nodeValue.trim() && !t.parentElement.closest('.btn i, svg, [hidden]') ? 1 : 2 });
+      for (let t; (t = walk.nextNode());) {
+        const el = t.parentElement, cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+        f.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; f.fillStyle = cs.color; f.textBaseline = 'alphabetic';
+        const up = cs.textTransform === 'uppercase', rg = document.createRange(), re = /\S+/g; let mt;
+        while ((mt = re.exec(t.nodeValue))) { rg.setStart(t, mt.index); rg.setEnd(t, mt.index + mt[0].length); const rr = rg.getBoundingClientRect(); if (!rr.width) continue;
+          const s0 = stage.getBoundingClientRect(), kk = stage.offsetWidth / s0.width, fs = parseFloat(cs.fontSize);
+          f.fillText(up ? mt[0].toUpperCase() : mt[0], (rr.left - s0.left) * kk, (rr.top - s0.top) * kk + rr.height * kk * .5 + fs * .36); } }
+      low.width = cols; low.height = rows; lctx.imageSmoothingEnabled = true; lctx.imageSmoothingQuality = 'high'; lctx.drawImage(full, 0, 0, cols * B, rows * B, 0, 0, cols, rows);
+      ready = true; dirty = false;
     };
+    const ensure = () => (dirty && !building ? (building = build().finally(() => (building = null))) : building);
     const tick = () => {
-      raf = 0; if (!ready) return;
-      let live = false;
-      // heat spreads a little to its neighbours (the liquid edge) and cools; the flow drifts along and fades
+      raf = 0; if (!ready) return; let live = false;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c;
-        const n = (c > 0 ? heat[i - 1] : 0) + (c < cols - 1 ? heat[i + 1] : 0) + (r > 0 ? heat[i - cols] : 0) + (r < rows - 1 ? heat[i + cols] : 0);
-        tmp[i] = (heat[i] * .8 + n * .05) * .955; }
-      heat.set(tmp);
-      ctx.clearRect(0, 0, W, H);
+        const nb = (c > 0 ? heat[i - 1] : 0) + (c < cols - 1 ? heat[i + 1] : 0) + (r > 0 ? heat[i - cols] : 0) + (r < rows - 1 ? heat[i + cols] : 0);
+        tmp[i] = (heat[i] * .8 + nb * .05) * .955; }
+      heat.set(tmp); ctx.clearRect(0, 0, W, H);
+      ctx.font = `500 ${Math.round(B * .5)}px ui-monospace, SFMono-Regular, Menlo, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c, h = heat[i];
         vx[i] *= .9; vy[i] *= .9;
-        if (h < .12) { heat[i] = h < .01 ? 0 : h; continue; }
+        if (h < .12) { if (h < .01) heat[i] = 0; continue; }
         live = true;
         const sc = Math.min(cols - 1, Math.max(0, Math.round(c - vx[i]))), sr = Math.min(rows - 1, Math.max(0, Math.round(r - vy[i])));
-        ctx.drawImage(low, sc, sr, 1, 1, c * B, r * B, B, B); }
+        ctx.drawImage(low, sc, sr, 1, 1, c * B, r * B, B, B);
+        if (Math.random() < .02) bit[i] ^= 1;
+        ctx.fillStyle = `rgba(255,255,255,${(op[i] * Math.min(1, h * 1.6)).toFixed(3)})`; ctx.fillText(bit[i] ? '1' : '0', c * B + B / 2, r * B + B / 2 + 1); }
       if (live) raf = requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
     };
     const move = (e) => {
-      if (!ready) return; const rc = cv.getBoundingClientRect(), sx = W / rc.width, sy = H / rc.height;
-      const x = (e.clientX - rc.left) * sx, y = (e.clientY - rc.top) * sy, dx = px == null ? 0 : x - px, dy = py == null ? 0 : y - py; px = x; py = y;
-      if (x < -B || y < -B || x > W + B || y > H + B) return;
+      if (!ready) { ensure(); return; }
+      const rc = stage.getBoundingClientRect(), k = W / rc.width, x = (e.clientX - rc.left) * k, y = (e.clientY - rc.top) * k;
+      const dx = px == null ? 0 : x - px, dy = py == null ? 0 : y - py; px = x; py = y;
       const R = 3.2, cx = x / B, cy = y / B;
       for (let r = Math.max(0, Math.floor(cy - R)); r <= Math.min(rows - 1, Math.ceil(cy + R)); r++) for (let c = Math.max(0, Math.floor(cx - R)); c <= Math.min(cols - 1, Math.ceil(cx + R)); c++) {
         const d = Math.hypot(c + .5 - cx, r + .5 - cy); if (d > R) continue; const f = 1 - d / R, i = r * cols + c;
         heat[i] = Math.min(1.4, heat[i] + f * .55); vx[i] = Math.max(-4, Math.min(4, vx[i] + dx / B * f * .9)); vy[i] = Math.max(-4, Math.min(4, vy[i] + dy / B * f * .9)); }
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    const leave = () => { px = py = null; };
-    if (img.complete) size(); else img.addEventListener('load', size, { once: true });
-    const ro = new ResizeObserver(() => { ready = false; size(); }); ro.observe(box);
-    on(stage, 'pointermove', move, { passive: true }); on(stage, 'pointerleave', leave);
+    // the copy is rebuilt whenever the pointer comes back, so it always matches the frame as it now looks
+    const enter = () => { px = py = null; dirty = true; if (!raf) ensure(); };
+    const ro = new ResizeObserver(() => { dirty = true; ready = false; }); ro.observe(stage);
+    on(stage, 'pointerenter', enter); on(stage, 'pointermove', move, { passive: true }); on(stage, 'pointerleave', () => { px = py = null; });
     cleanups.push(() => { ro.disconnect(); cancelAnimationFrame(raf); cv.remove(); });
   }
 
@@ -437,7 +464,7 @@
       gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, pin: true, pinSpacing: false } })
         .to(stage, { scale: .86, yPercent: 4, ease: 'none' }, 0)
         .to(shade, { opacity: .75, ease: 'none' }, 0);
-      pixelHover(stage, $('.hero-robot', stage));
+      pixelHover(stage);
     });
 
     task(() => {
