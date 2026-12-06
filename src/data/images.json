@@ -25,12 +25,22 @@
     "ph-one": { "file": "ph-one", "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
     "ph-arm": { "file": "ph-arm", "pos": "50% 50%", "alt": "Two BONE hands placing black cubes on a table" },
     "ph-mini": { "file": "ph-mini", "pos": "50% 50%", "alt": "BONE Mini in profile, close up" },
+    "xg-side": { "file": "xg-side", "pos": "50% 50%", "alt": "BONE robot from the side" },
+    "xg-front": { "file": "xg-front", "pos": "50% 50%", "alt": "BONE robot face on" },
+    "xg-stage": { "file": "xg-stage", "pos": "50% 50%", "alt": "BONE robot standing in a studio" },
+    "xg-stand": { "file": "xg-stand", "pos": "50% 50%", "alt": "BONE robot standing at an angle" },
+    "xg-arm": { "file": "xg-arm", "pos": "50% 50%", "alt": "BONE arm and hand" },
+    "xg-head": { "file": "xg-head", "pos": "50% 50%", "alt": "BONE robot head" },
+    "xg-body": { "file": "xg-body", "pos": "50% 50%", "alt": "BONE One, full figure" },
+    "xg-portrait": { "file": "xg-portrait", "pos": "50% 50%", "alt": "BONE robot head and shoulders" },
+    "xg-profile": { "file": "xg-profile", "pos": "50% 50%", "alt": "BONE robot in profile" },
+    "xg-hand": { "file": "xg-hand", "pos": "50% 50%", "alt": "BONE hand reaching for a cube" },
     "profile": { "file": "profile", "pos": "48% 40%", "alt": "BONE Mini in close up from the side, glossy black visor" }
   },
   "use": {
     "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
     "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
     "arm": "arm", "outside": "stage",
-    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini", "turn-front": "turn-front", "turn-back": "turn-back", "trust": "trust", "spec-one": "spec-one", "spec-arm": "spec-arm", "spec-mini": "spec-mini", "v-front": "v-front", "v-body": "v-body", "v-profile": "v-profile", "v-hands": "v-hands", "ph-one": "ph-one", "ph-arm": "ph-arm", "ph-mini": "ph-mini"
+    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini", "turn-front": "turn-front", "turn-back": "turn-back", "trust": "trust", "spec-one": "spec-one", "spec-arm": "spec-arm", "spec-mini": "spec-mini", "xg-side": "xg-side", "xg-front": "xg-front", "xg-stage": "xg-stage", "xg-stand": "xg-stand", "xg-arm": "xg-arm", "xg-head": "xg-head", "xg-body": "xg-body", "xg-portrait": "xg-portrait", "xg-profile": "xg-profile", "xg-hand": "xg-hand", "v-front": "v-front", "v-body": "v-body", "v-profile": "v-profile", "v-hands": "v-hands", "ph-one": "ph-one", "ph-arm": "ph-arm", "ph-mini": "ph-mini"
   }
 }

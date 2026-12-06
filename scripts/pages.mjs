@@ -387,16 +387,16 @@ export const technology = () => ({
   <div class="wrap"><div class="sec-head"><h2 class="h-2" id="h-orbit">Look closer</h2><p class="lead">Drag the field in any direction, or use the arrow keys. Open a card to read about it.</p></div></div>
   <div class="xg" data-xg tabindex="0" aria-label="What the robots do. Drag or use the arrow keys to move, Enter to open a card.">
     ${Array.from({ length: 36 }, (_, n) => {
-      const P = [['group', 'Family', 'Three robots share one map of your home, so the one nearest does the job.'],
-        ['face', 'Security', 'Mini checks doors and windows while you are out, and calls you if something is off.'],
-        ['arm', 'Kitchen', 'Arm stirs, holds and passes, then folds flat against the wall when dinner is done.'],
-        ['profile', 'Care', 'Reminders for medicine and appointments, and a story read aloud at bedtime.'],
-        ['chest', 'Communication', 'Talk to it in English, Czech, German or Spanish. It answers, and asks before anything new.'],
-        ['full', 'Cleaning', 'Dishes to the rack, toys to the box, crumbs off the table. Every day, without being asked.'],
-        ['stand', 'Energy', 'It docks by itself at night, swaps a 2.1 kWh battery in seconds and rests at 23 dB.'],
-        ['mech', 'Privacy', 'Video never leaves the robot. A shutter you can see, and a light whenever a camera is on.'],
-        ['hand', 'Learning', 'Show it a task once or twice. It practises overnight in a copy of your rooms.'],
-        ['outside', 'Garden', 'Sealed joints for balconies and gardens: watering, carrying, sweeping the terrace.']];
+      const P = [['xg-stage', 'Family', 'Three robots share one map of your home, so the one nearest does the job.'],
+        ['xg-front', 'Security', 'Mini checks doors and windows while you are out, and calls you if something is off.'],
+        ['xg-hand', 'Kitchen', 'Arm stirs, holds and passes, then folds flat against the wall when dinner is done.'],
+        ['xg-profile', 'Care', 'Reminders for medicine and appointments, and a story read aloud at bedtime.'],
+        ['xg-portrait', 'Communication', 'Talk to it in English, Czech, German or Spanish. It answers, and asks before anything new.'],
+        ['xg-body', 'Cleaning', 'Dishes to the rack, toys to the box, crumbs off the table. Every day, without being asked.'],
+        ['xg-stand', 'Energy', 'It docks by itself at night, swaps a 2.1 kWh battery in seconds and rests at 23 dB.'],
+        ['xg-head', 'Privacy', 'Video never leaves the robot. A shutter you can see, and a light whenever a camera is on.'],
+        ['xg-arm', 'Learning', 'Show it a task once or twice. It practises overnight in a copy of your rooms.'],
+        ['xg-side', 'Garden', 'Sealed joints for balconies and gardens: watering, carrying, sweeping the terrace.']];
       const [k, t, f] = P[(n * 3 + Math.floor(n / 9)) % P.length];
       return `<button class="xg-tile" type="button" data-xg-tile data-title="${t}" data-fact="${f}">${img(k, { w: 520, ratio: 4 / 5, alt: '', sizes: '260px' })}<span class="xg-cap"><b>${t}</b></span></button>`;
     }).join('')}
