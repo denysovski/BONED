@@ -730,6 +730,13 @@ html.motion:not(.no-intro) .hero-bg:not(.rv-on), html.motion:not(.no-intro) .p-h
 /* Sheets: the same shape, larger cuts, the picture rounded with a fine outline. */
 dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radius: 0; clip-path: var(--shape); background: var(--edge); isolation: isolate; overflow: hidden auto; }
 .chip-sheet::before { content: ""; position: absolute; inset: 1px; z-index: -1; clip-path: var(--shape); background: var(--plate); }
+/* Opened cards are red, like the hover that opens them; text white, the close button black. */
+dialog.chip-sheet, [data-theme="light"] dialog.chip-sheet { --plate: var(--red-strong); --edge: rgb(255 255 255 / .35); --rail: rgb(255 255 255 / .45); --num: #fff; color: #fff; }
+.chip-sheet .dim, .chip-sheet .c-spec, .chip-sheet .c-spec b, .chip-sheet h3 { color: #fff; }
+.chip-sheet .dim { color: rgb(255 255 255 / .88); }
+.chip-sheet .c-pins i { background: rgb(255 255 255 / .55); }
+.chip-sheet .sheet-close { background: #111; color: #fff; }
+.chip-sheet .sheet-close:hover { background: #000; }
 .chip-sheet .c-pins { left: calc(var(--tl) + 30px); }
 .chip-sheet .c-pins i { height: 16px; }
 .chip-sheet .sheet-in img { border-radius: 16px; outline: 1px solid rgb(255 255 255 / .1); outline-offset: -1px; }

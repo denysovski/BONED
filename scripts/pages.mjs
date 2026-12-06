@@ -31,7 +31,7 @@ export const home = () => ({
     <p class="two-tone wide-tone" data-fill>A robot for the chores that never end. <span>It learns your home in a day, works while you sleep and never sends a picture anywhere.</span></p>
     <div class="letdo" data-letdo>
       <svg class="letdo-pie" viewBox="0 0 42 42" role="img" aria-label="35 of 60 minutes, about 58 percent"><circle class="pie-bg" cx="21" cy="21" r="15.9155"/><circle class="pie-arc" cx="21" cy="21" r="15.9155" pathLength="100" data-pie="58"/></svg>
-      <div><p class="letdo-t">Let them do it.</p><p class="letdo-s">Design target: 35 of a home's 60 daily minutes of tidying, carrying and fetching. That is about 213 hours a year back.</p></div>
+      <div><p class="letdo-t">Let them do it.</p><p class="letdo-s">35 of your 60 daily chore minutes, taken over. About 213 hours a year back.</p></div>
     </div>
   </div>
 </section>

@@ -166,7 +166,7 @@
     if (!img || reduce || !fine || !matchMedia('(min-width: 861px)').matches) return;
     const cv = document.createElement('canvas'); cv.className = 'px-hover'; cv.setAttribute('aria-hidden', 'true'); stage.append(cv);
     const ctx = cv.getContext('2d'), full = document.createElement('canvas'), fctx = full.getContext('2d'), low = document.createElement('canvas'), lctx = low.getContext('2d');
-    const B = 26; let W = 0, H = 0, cols = 0, rows = 0, heat, vx, vy, tmp, bit, op, raf = 0, px = null, py = null, ready = false, dirty = true, building = null;
+    const B = 26; let keep = [], W = 0, H = 0, cols = 0, rows = 0, heat, vx, vy, tmp, bit, op, raf = 0, px = null, py = null, ready = false, dirty = true, building = null;
     const rel = (el) => { const s = stage.getBoundingClientRect(), k = stage.offsetWidth / s.width, r = el.getBoundingClientRect(); return { x: (r.left - s.left) * k, y: (r.top - s.top) * k, w: r.width * k, h: r.height * k, k }; };
     const pill = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
     const build = async () => {
@@ -180,7 +180,8 @@
       const p = rel(img), iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(p.w / iw, p.h / ih), dw = iw * k, dh = ih * k;
       f.save(); f.beginPath(); f.rect(p.x, p.y, p.w, p.h); f.clip(); f.drawImage(img, p.x + (p.w - dw) * .5, p.y + (p.h - dh) * .2, dw, dh);
       const g = f.createLinearGradient(p.x, 0, p.x + p.w * .14, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); f.fillStyle = g; f.fillRect(p.x, p.y, p.w * .14, p.h); f.restore();
-      // buttons
+      // buttons stay out of the effect: their cells are never heated
+      keep = $$('.hero-actions .btn', stage).map((el) => { const r = rel(el); return [Math.floor(r.x / B), Math.floor(r.y / B), Math.ceil((r.x + r.w) / B), Math.ceil((r.y + r.h) / B)]; });
       $$('.btn', stage).forEach((el) => { const r = rel(el), cs = getComputedStyle(el); f.fillStyle = cs.backgroundColor; if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') pill(f, r.x, r.y, r.w, r.h, r.h / 2);
         else { f.strokeStyle = 'rgba(255,255,255,.35)'; f.beginPath(); f.roundRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1, r.h / 2); f.stroke(); }
         const i = $('i', el); if (i) { const q = rel(i); f.fillStyle = getComputedStyle(i).backgroundColor; pill(f, q.x, q.y, q.w, q.h, q.h / 2); } });
@@ -213,6 +214,7 @@
         vx[i] *= .9; vy[i] *= .9;
         if (h < .12) { if (h < .01) heat[i] = 0; continue; }
         live = true;
+        if (keep.some(([a, b, e, g]) => c >= a && c < e && r >= b && r < g)) { heat[i] = 0; continue; }
         const sc = Math.min(cols - 1, Math.max(0, Math.round(c - vx[i]))), sr = Math.min(rows - 1, Math.max(0, Math.round(r - vy[i])));
         ctx.drawImage(low, sc, sr, 1, 1, c * B, r * B, B, B);
         if (Math.random() < .02) bit[i] ^= 1;
@@ -225,7 +227,7 @@
       const dx = px == null ? 0 : x - px, dy = py == null ? 0 : y - py; px = x; py = y;
       const R = 3.2, cx = x / B, cy = y / B;
       for (let r = Math.max(0, Math.floor(cy - R)); r <= Math.min(rows - 1, Math.ceil(cy + R)); r++) for (let c = Math.max(0, Math.floor(cx - R)); c <= Math.min(cols - 1, Math.ceil(cx + R)); c++) {
-        const d = Math.hypot(c + .5 - cx, r + .5 - cy); if (d > R) continue; const f = 1 - d / R, i = r * cols + c;
+        const d = Math.hypot(c + .5 - cx, r + .5 - cy); if (d > R || keep.some(([a, b, e, g]) => c >= a && c < e && r >= b && r < g)) continue; const f = 1 - d / R, i = r * cols + c;
         heat[i] = Math.min(1.4, heat[i] + f * .55); vx[i] = Math.max(-4, Math.min(4, vx[i] + dx / B * f * .9)); vy[i] = Math.max(-4, Math.min(4, vy[i] + dy / B * f * .9)); }
       if (!raf) raf = requestAnimationFrame(tick);
     };
@@ -472,10 +474,19 @@
     const zoom = $('[data-zoom]', main);
     if (zoom && !reduce) {
       const word = $('[data-zoom-word]', zoom), under = $('[data-zoom-under]', zoom);
-      const origin = () => { const o = $('[data-zoom-o]', word); gsap.set(word, { transformOrigin: `${o.offsetLeft + o.offsetWidth / 2}px ${o.offsetTop + o.offsetHeight * .5}px` }); };
-      origin(); document.fonts?.ready.then(origin); on(window, 'resize', origin);
-      gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6 } })
-        .to(word, { scale: 60, ease: 'power3.in', duration: 1 })
+      // The zoom aims at the middle of the O's counter, measured from the glyph's ink (not its line box), and the word
+      // slides so that point ends in the middle of the screen.
+      const pin = word.parentElement, aim = { x: 0, y: 0, dx: 0, dy: 0 };
+      const origin = () => {
+        const o = $('[data-zoom-o]', word), cs = getComputedStyle(o), m = document.createElement('canvas').getContext('2d');
+        m.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const t = m.measureText('O');
+        const lead = (o.offsetHeight - (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent)) / 2, base = o.offsetTop + lead + t.fontBoundingBoxAscent;
+        aim.x = o.offsetLeft + (t.actualBoundingBoxRight - t.actualBoundingBoxLeft) / 2; aim.y = base - (t.actualBoundingBoxAscent - t.actualBoundingBoxDescent) / 2;
+        aim.dx = pin.clientWidth / 2 - (word.offsetLeft + aim.x); aim.dy = pin.clientHeight / 2 - (word.offsetTop + aim.y);
+        gsap.set(word, { transformOrigin: `${aim.x}px ${aim.y}px` }); };
+      origin(); document.fonts?.ready.then(() => { origin(); ScrollTrigger.refresh(); }); on(window, 'resize', origin);
+      gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } })
+        .to(word, { scale: 60, x: () => aim.dx, y: () => aim.dy, ease: 'power3.in', duration: 1 })
         .to(under, { opacity: 1, ease: 'none', duration: .3 }, .42)
         .to(word, { opacity: 0, duration: .15 }, .62)
         .from($('img', under), { scale: 1.3, ease: 'none', duration: .58 }, .42);
