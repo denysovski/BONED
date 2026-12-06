@@ -201,25 +201,18 @@ export const shop = () => ({
 ${ROBOTS.map((r) => `<section class="rb" id="${r.slug}" data-theme="dark" data-rb="${r.slug}" aria-labelledby="rb-${r.slug}">
   <div class="wrap">
     <div class="rb-intro">
-      <p class="meta">${esc(r.kind)} · ${esc(r.build[0][1])}</p>
-      <h2 class="h-1" id="rb-${r.slug}" data-rise>${lines(r.name)}</h2>
-      <p class="lead">${esc(r.line)} ${esc(r.lead)}</p>
-      <p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red')}<a class="btn line" href="#h-nl2">Follow the prototype</a></p>
+      <div><p class="rb-quote">${esc(r.quote)}</p><h2 class="h-1" id="rb-${r.slug}" data-rise>${lines(r.name)}</h2></div>
+      <div class="rb-intro-r"><p class="lead">${esc(r.line)}</p><p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red')}<a class="btn line" href="#h-nl2">Follow the prototype</a></p></div>
     </div>
-    <div class="rb-stage">${img(r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}</div>
-
-    <div class="rb-uses">
-      <article class="rb-use rb-use-wide">${img(r.images[1], { w: 1600, ratio: 21 / 9, sizes: '100vw' })}<div class="rb-cap"><h3 class="h-3">${esc(r.uses[0][0])}</h3><p>${esc(r.uses[0][1])}</p></div></article>
-      <div class="rb-feat"><h3 class="h-2">What it is for</h3><p class="dim">${esc(r.uses.map((u) => u[0]).join(', ').replace(/, ([^,]*)$/, ' and $1'))}. Every task is learned in your home and stays there.</p></div>
-      ${r.uses.slice(1).map((u, i) => `<article class="rb-use">${img(r.images[i + 2], { w: 900, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 33vw' })}<div class="rb-cap"><h3 class="h-3">${esc(u[0])}</h3><p>${esc(u[1])}</p></div></article>`).join('')}
-    </div>
+    <figure class="rb-stage" tabindex="0">${img(r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}
+      <figcaption class="rb-stage-cap"><b>${esc(r.name)}</b><span>${esc(r.lead)}</span><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}<small>${esc(u)}</small></dd></div>`).join('')}</dl></figcaption>
+    </figure>
 
     <div class="rb-spec">
       <div class="rb-spec-pic">${img(r.images[3], { w: 1100, ratio: 4 / 5, sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
       <div class="rb-spec-text">
         <h3 class="h-2">Inside ${esc(r.name)}</h3>
         <div class="rb-big">${r.stats.slice(0, 2).map(([n, u, l]) => `<div><span class="meta">${esc(l)}</span><b>${esc(n)}<small>${esc(u)}</small></b></div>`).join('')}</div>
-        <div class="rb-block"><h4>Technology</h4><dl class="rb-tech">${r.tech.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
         <div class="rb-block"><h4>Specifications</h4><dl class="rb-rows">${r.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
         <div class="rb-block"><h4>Components</h4><dl class="rb-rows">${r.parts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
         <div class="rb-block"><h4>Production</h4><dl class="rb-rows">${r.build.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>

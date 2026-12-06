@@ -164,7 +164,8 @@
     "First test homes",
     "Autumn 2027"
    ]
-  ]
+  ],
+  "quote": "Almost a human."
  },
  {
   "slug": "arm",
@@ -331,7 +332,8 @@
     "Test kitchens",
     "Spring 2027"
    ]
-  ]
+  ],
+  "quote": "A second pair of hands."
  },
  {
   "slug": "mini",
@@ -498,6 +500,7 @@
     "First real homes",
     "Winter 2026"
    ]
-  ]
+  ],
+  "quote": "Small, and always home."
  }
 ]
