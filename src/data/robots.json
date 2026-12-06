@@ -9,7 +9,7 @@
   "ships": "Autumn 2027",
   "line": "A full-size home humanoid that tidies, carries and fetches.",
   "lead": "One walks your home at a calm 1.2 m/s, learns where things live, and does the quiet work: dishes to the rack, laundry to the shelf, groceries to the fridge.",
-  "hero": "chest",
+  "hero": "hero-one",
   "images": [
    "chest",
    "profile",
@@ -178,7 +178,7 @@
   "ships": "Spring 2027",
   "line": "A counter-top arm for the kitchen and the workshop.",
   "lead": "Arm clamps to a worktop and gives you a second pair of hands: it stirs, holds, sorts and passes, and parks itself flat against the wall.",
-  "hero": "hand",
+  "hero": "hero-arm",
   "images": [
    "hand",
    "arm",
@@ -347,7 +347,7 @@
   "ships": "Winter 2026",
   "line": "A small companion that watches the house while you are out.",
   "lead": "Mini rolls from room to room, checks windows and doors, reminds, reads aloud and calls you if something is off. It sees only what you allow.",
-  "hero": "face",
+  "hero": "hero-mini",
   "images": [
    "face",
    "mech",

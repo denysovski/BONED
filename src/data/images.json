@@ -1,16 +1,20 @@
 {
-  "_note": "The six robot photos on the site, cut from the owner's own concept sheet and self-hosted in greyscale at 560, 1100 and 1650 px (assets/img/p-<file>-<w>.webp). `pos` is the object-position each crop keeps in view. `use` maps every place on the site to one of them.",
+  "_note": "The robot photos on the site, cut from the owner's own concept sheet and self-hosted in greyscale at 560, 1100 and 1650 px (assets/img/p-<file>-<w>.webp). `pos` is the object-position each crop keeps in view. `use` maps every place on the site to one of them.",
   "photos": {
     "side":  { "file": "side",  "pos": "42% 30%", "alt": "A BONE humanoid in profile, its dark visor catching the light" },
     "front": { "file": "front", "pos": "50% 30%", "alt": "A BONE humanoid face on, head and shoulders on black" },
     "stage": { "file": "stage", "pos": "52% 50%", "alt": "A BONE humanoid standing in front of a white wall" },
     "stand": { "file": "stand", "pos": "52% 40%", "alt": "A BONE humanoid standing at an angle in a bright hall" },
     "arm":   { "file": "arm",   "pos": "60% 88%", "alt": "Close up of a BONE arm and hand" },
-    "head":  { "file": "head",  "pos": "50% 35%", "alt": "A BONE humanoid head with a black visor on grey" }
+    "head":  { "file": "head",  "pos": "50% 35%", "alt": "A BONE humanoid head with a black visor on grey" },
+    "body":  { "file": "body",  "pos": "50% 45%", "alt": "BONE One standing, full figure, on black" },
+    "hands": { "file": "hands", "pos": "50% 55%", "alt": "BONE Arm hands placing two black cubes on a table" },
+    "profile": { "file": "profile", "pos": "48% 40%", "alt": "BONE Mini in close up from the side, glossy black visor" }
   },
   "use": {
     "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
     "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
-    "arm": "arm", "outside": "stage"
+    "arm": "arm", "outside": "stage",
+    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile"
   }
 }

@@ -16,7 +16,7 @@ export const home = () => ({
     <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
     <div class="hero-mark" aria-hidden="true">${mark()}</div>
-    <div class="hero-robot" data-depth="1"><picture><source type="image/webp" srcset="assets/img/hero-bg-900.webp 900w, assets/img/hero-bg-1600.webp 1600w, assets/img/hero-bg-2400.webp 2400w" sizes="100vw"><img src="assets/img/hero-bg-1600.jpg" srcset="assets/img/hero-bg-900.jpg 900w, assets/img/hero-bg-1600.jpg 1600w, assets/img/hero-bg-2400.jpg 2400w" sizes="100vw" width="2400" height="1349" alt="A chrome BONE robot with a red light across its visor, standing in the dark" fetchpriority="high" decoding="async"></picture></div>
+    <div class="hero-robot" data-depth="1"><picture><source type="image/webp" srcset="assets/img/hero-bg-900.webp 900w, assets/img/hero-bg-1600.webp 1600w, assets/img/hero-bg-2400.webp 2400w" sizes="100vw"><img src="assets/img/hero-bg-1600.jpg" srcset="assets/img/hero-bg-900.jpg 900w, assets/img/hero-bg-1600.jpg 1600w, assets/img/hero-bg-2400.jpg 2400w" sizes="100vw" width="2400" height="1139" alt="A BONE humanoid face on, with a black visor, in the dark" fetchpriority="high" decoding="async"></picture></div>
     <div class="hero-stat" data-hero-stat><b>6<span class="unit">h</span></b><span class="meta">Runtime, BONE One</span><br><br><b>23<span class="unit">dB</span></b><span class="meta">When idle</span></div>
     <div class="hero-foot">
       <p>BONE builds home robots that tidy, carry and keep watch. Every model thinks on the robot itself, so nothing it sees leaves your home.</p>
