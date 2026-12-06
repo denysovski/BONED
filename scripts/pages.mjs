@@ -308,8 +308,8 @@ export const product = (r) => ({
 export const technology = () => ({
   file: 'technology.html', title: 'Technology', description: 'How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.',
   body: `
+<div class="tech-top" data-traces><svg class="traces" aria-hidden="true"></svg>
 <section class="page-head tech-head" data-theme="light">
-  <svg class="tech-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g data-tl="a"><line x1="754" y1="9" x2="806" y2="39"/><line x1="810" y1="126" x2="870" y2="90"/><line x1="581" y1="187" x2="619" y2="173"/><line x1="374" y1="187" x2="406" y2="209"/><line x1="413" y1="238" x2="447" y2="242"/><line x1="13" y1="314" x2="67" y2="310"/><line x1="17" y1="395" x2="63" y2="373"/><line x1="668" y1="48" x2="692" y2="48"/></g><g data-tl="b"><line x1="876" y1="42" x2="944" y2="30"/><line x1="707" y1="180" x2="773" y2="204"/><line x1="315" y1="201" x2="345" y2="183"/><line x1="465" y1="211" x2="495" y2="185"/><line x1="563" y1="238" x2="597" y2="218"/><line x1="109" y1="332" x2="131" y2="364"/><line x1="940" y1="165" x2="940" y2="195"/><line x1="250" y1="37" x2="250" y2="59"/><path d="M300 40h12M306 34v12 M880 470h12M886 464v12 M150 560h12M156 554v12"/></g></svg>
   <div class="wrap tech-grid">
     <h1 class="h-1" data-rise>${lines('Machines that', 'learn the home')}</h1>
     <div class="tech-pic tp-a">${img('neck', { w: 700, ratio: 2.4, sizes: '(max-width: 760px) 60vw, 26vw' })}</div>
@@ -325,6 +325,7 @@ export const technology = () => ({
     </p>
   </div>
 </section>
+</div>
 <section class="hcase" data-hcase data-theme="dark" aria-labelledby="h-sys">
   <div class="hcase-pin">
     <h2 class="vh" id="h-sys">The system</h2>

@@ -563,12 +563,12 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 .tech-head .h-1 { position: relative; }
 .rebus { margin: 0 auto; max-width: 18ch; text-align: center; font-size: clamp(2.2rem, 6.4vw, 6.4rem); line-height: 1.02; letter-spacing: -.045em; text-transform: uppercase; font-weight: 500; }
 .rebus > span { display: inline-block; vertical-align: middle; }
-.rb-img { height: .78em; aspect-ratio: 1.6; border-radius: 999px; overflow: hidden; transition: aspect-ratio .6s var(--ease); background: var(--carbon); }
+.rb-img { box-sizing: border-box; height: .78em; aspect-ratio: 1.6; border-radius: 999px; overflow: hidden; border: .065em solid var(--paper-ink); transition: aspect-ratio .7s var(--ease); background: var(--carbon); }
 .rb-img:hover { aspect-ratio: 2.4; }
 .rb-img img { width: 100%; height: 100%; object-fit: cover; }
-.rb-ico { width: .9em; height: .78em; display: inline-grid !important; place-items: center; border-radius: 999px; background: var(--red-strong); color: #fff; }
+.rb-ico { box-sizing: border-box; border: .065em solid var(--paper-ink); height: .78em; aspect-ratio: 1.15; width: auto; display: inline-grid !important; place-items: center; border-radius: 999px; background: var(--red-strong); color: #fff; }
 .rb-ico svg { width: .5em; height: .5em; }
-.rb-out { padding-right: .08em; font-style: italic; color: var(--red-strong); }
+.rb-out { font-style: normal; color: var(--red-strong); }
 .hcase { overflow: clip; }
 .hcase-pin { min-height: 100svh; display: flex; align-items: center; }
 .hcase-track { display: flex; gap: clamp(48px, 6vw, 110px); padding: 0 var(--gut) 0 max(var(--gut), 7vw); width: max-content; align-items: center; }
@@ -848,7 +848,7 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .ready-t { margin: 0 auto; max-width: 14ch; font-size: clamp(3rem, 9vw, 9.5rem); font-weight: 500; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
 .ready-t .rw { display: inline-block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
 .ready-t .rw > span { display: inline-block; }
-.ready-t em { font-style: italic; color: var(--red); padding-right: .06em; }
+.ready-t em { font-style: normal; color: var(--red); }
 .ready-a { margin: clamp(28px, 4vw, 48px) 0 0; display: flex; justify-content: center; }
 
 /* Learn: a small picture under the heading, clear of the text beside it. */
@@ -888,8 +888,15 @@ section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute;
   background: linear-gradient(135deg, transparent calc(18% - 1px), rgb(255 255 255 / .14) 18%, transparent calc(18% + 1px)); }
 
 /* Technology head: faint black strokes and marks scattered like parts on a workbench, and two small pictures. */
-.tech-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke: #111; stroke-width: 2.2; stroke-linecap: round; fill: none; opacity: .22; vector-effect: non-scaling-stroke; }
-.tech-lines * { vector-effect: non-scaling-stroke; }
+.tech-top { position: relative; background: var(--paper); }
+.traces { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; fill: none; stroke: #111; stroke-width: 1.5; stroke-linejoin: miter; }
+.traces path { opacity: .5; }
+.traces path.bus { stroke-width: 2.5; opacity: .7; }
+.traces .pad { fill: var(--paper); stroke: #111; stroke-width: 1.5; }
+.traces .via { fill: #111; stroke: none; }
+.traces .via.red { fill: var(--red); }
+.tech-top > section { position: relative; background: transparent; }
+.tech-top .tech-grid, .tech-top .rebus { position: relative; z-index: 2; }
 .tech-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: clamp(24px, 3vw, 44px); align-items: center; }
 .tech-grid .h-1 { grid-column: 1 / 9; grid-row: 1; }
 .tech-pic { border-radius: 16px; overflow: hidden; background: var(--paper-2, #dcdcd8); }

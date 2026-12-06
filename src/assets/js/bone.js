@@ -90,6 +90,56 @@
   // Menu: the page under it stays still (Lenis stops), nothing else changes size.
   $$('.menu-big li', menu || document).forEach((li, i) => li.firstElementChild.style.setProperty('--i', i));
   let lastFocus = null;
+  // Technology head: circuit traces, like the copper on a chip, run from the title and both photos down into the
+  // rebus. Routed from the real layout (straight runs, 45° corners, a pad at every end, vias where runs meet),
+  // redrawn on resize, and drawn in as you scroll.
+  function traces(box) {
+    if (!box) return;
+    const svg = $('svg.traces', box); if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const draw = () => {
+      svg.replaceChildren();
+      if (!matchMedia('(min-width: 761px)').matches) return [];
+      const o = box.getBoundingClientRect(), r = (el) => { const b = el.getBoundingClientRect(), x = +gsap.getProperty(el, 'x') || 0, y = +gsap.getProperty(el, 'y') || 0; return { l: b.left - o.left - x, t: b.top - o.top - y, r: b.right - o.left - x, b: b.bottom - o.top - y, w: b.width, h: b.height }; };
+      const T = r($('.tech-grid .h-1', box)), A = r($('.tp-a', box)), B = r($('.tp-b', box)), R = r($('.rebus', box));
+      const words = $$('.rebus > span', box), W1 = r(words[0]), P1 = r($('.rebus .rb-img', box));
+      svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+      const c = 16, top = R.t - 18, gap = top - B.b, yBus = B.b + gap * .62, y1 = B.b + gap * .2, y2 = B.b + gap * .82;
+      const xT = T.l + T.w * .66, xA = A.l + A.w * .3, xM = xT, xB = B.l + B.w * .8, x4 = B.l + B.w * .45, x5 = Math.max(B.l + 12, x4 - gap * .25);
+      const xR1 = W1.l + W1.w * .5, xR2 = P1.l + P1.w * .5;
+      const path = (pts) => { let d = `M${pts[0][0]} ${pts[0][1]}`;
+        for (let i = 1; i < pts.length - 1; i++) { const [p, q, n] = [pts[i - 1], pts[i], pts[i + 1]];
+          const a = Math.hypot(q[0] - p[0], q[1] - p[1]), b = Math.hypot(n[0] - q[0], n[1] - q[1]), k = Math.min(c, a / 2, b / 2);
+          d += ` L${q[0] - (q[0] - p[0]) / a * k} ${q[1] - (q[1] - p[1]) / a * k} L${q[0] + (n[0] - q[0]) / b * k} ${q[1] + (n[1] - q[1]) / b * k}`; }
+        const z = pts[pts.length - 1]; return d + ` L${z[0]} ${z[1]}`; };
+      const runs = [
+        [[B.r + 12, B.t + B.h / 2], [xT, B.t + B.h / 2], [xT, T.b + 14]],
+        [[xB, B.b + 12], [xB, y1], [xM, y1], [xM, yBus], [xA, yBus]],
+        [[xA, A.b + 12], [xA, A.b + (yBus - A.b) * .45], [xA - 40, A.b + (yBus - A.b) * .45 + 40], [xA - 40, yBus - 30], [xA, yBus]],
+        [[xR2, yBus], [xR2, top]],
+        [[x4, B.b + 12], [x4, B.b + 34], [x5, B.b + 34 + (x4 - x5)], [x5, y2], [xR1, y2], [xR1, top]],
+      ];
+      const els = runs.map((pts, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path(pts)); if (i === 1 || i === 2) p.setAttribute('class', 'bus'); svg.append(p); return p; });
+        const dot = (x, y, cls) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', cls === 'via' ? 5 : 4.5); e.setAttribute('class', cls); svg.append(e); return e; };
+      const pads = [[B.r + 12, B.t + B.h / 2], [xT, T.b + 14], [xB, B.b + 12], [xA, A.b + 12], [x4, B.b + 12], [xR1, top], [xR2, top]].map(([x, y]) => dot(x, y, 'pad'));
+      pads.push(dot(xA, yBus, 'via'), dot(xR2, yBus, 'via red'));
+      els.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+      return { els, pads };
+    };
+    let tl;
+    const build = () => { tl?.scrollTrigger?.kill(); tl?.kill(); const g = draw(); if (!g || !g.els.length) return;
+      if (reduce) { g.els.forEach((p) => (p.style.strokeDashoffset = 0)); return; }
+      gsap.set(g.pads, { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+      tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top top', end: () => `+=${Math.max(300, box.offsetHeight * .45)}`, scrub: .8 } })
+        .to(g.pads.slice(0, 5), { scale: 1, duration: .15, stagger: .03 }, 0)
+        .to(g.els, { strokeDashoffset: 0, duration: 1, ease: 'none', stagger: .06 }, .05)
+        .to(g.pads.slice(5), { scale: 1, duration: .15, stagger: .05 }, '>-0.15');
+    };
+    build();
+    let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 200); }).observe(box);
+    document.fonts?.ready.then(build);
+  }
+
   function openMenu() {
     if (!menu) return; lastFocus = document.activeElement; menu.classList.add('is-open'); menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.firstChild.textContent = 'Close ';
     lenis?.stop(); html.classList.add('nav-red-open'); setTimeout(() => $('.menu-big a', menu)?.focus({ preventScroll: true }), 350);
@@ -450,7 +500,7 @@
     if (ready && !reduce) gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: 'blur(18px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: .08, ease: 'power2.out',
       scrollTrigger: { trigger: ready, start: 'top 80%', end: 'center 55%', scrub: .6, refreshPriority: -1 } });
     // Technology head: the two layers of strokes drift at different speeds as you scroll.
-    if (!reduce) $$('[data-tl]', main).forEach((g, i) => gsap.to(g, { y: i ? -60 : -25, ease: 'none', scrollTrigger: { trigger: g.closest('section'), start: 'top top', end: 'bottom top', scrub: true } }));
+    traces($('[data-traces]', main));
     // Let them do it: the pie fills when it comes into view.
     const pie = $('[data-pie]', main);
     if (pie && !reduce) { const v = +pie.dataset.pie; gsap.set(pie, { strokeDasharray: '0 100' }); ScrollTrigger.create({ trigger: pie, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(pie, { strokeDasharray: `${v} 100`, duration: 1.6, delay: .3, ease: 'expo.out' })) }); }
@@ -677,7 +727,14 @@
       gsap.fromTo(b.map((li) => $('.n', li)).filter(Boolean), { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.2, stagger: .12, delay: .25, ease: 'expo.out', clearProps: 'transform,opacity' });
     });
     batch(RV.mark, (b) => play(b, { opacity: 0, rotation: -90, scale: .6 }, { opacity: 1, rotation: 0, scale: 1, duration: 1.4, ease: 'expo.out' }));
-    batch(RV.rebus, (b) => play(b, { opacity: 0, y: 30, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .9, stagger: .05, ease: 'expo.out' }), 'top 85%');
+    batch(RV.rebus, (b) => {
+      play(b, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .9, stagger: .05, ease: 'expo.out' });
+      // The picture pills open sideways from a closed circle; the border is drawn by the pill itself, so nothing clips it.
+      b.filter((el) => el.matches('.rb-img, .rb-ico')).forEach((el, i) => {
+        gsap.set(el, { transition: 'none' }); gsap.fromTo(el, { aspectRatio: 1 }, { aspectRatio: el.classList.contains('rb-ico') ? 1.15 : 1.6, duration: 1.3, delay: .25 + i * .12, ease: 'expo.inOut', clearProps: 'aspectRatio,transition' });
+        const im = $('img, svg', el); if (im) gsap.fromTo(im, { scale: 1.35 }, { scale: 1, duration: 1.6, delay: .25 + i * .12, ease: 'expo.out', clearProps: 'transform' });
+      });
+    }, 'top 85%');
 
     // Headings: lines rise out of a mask. Splits again on resize and when the font arrives, keeping its progress.
     if (window.SplitText) fresh(RV.split).forEach((h) => {
