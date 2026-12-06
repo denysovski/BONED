@@ -770,8 +770,8 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .rnav a:hover { background: rgb(255 255 255 / .08); }
 .rnav a[aria-current="true"] { background: var(--red-strong); }
 .rnav a[aria-current="true"] .rnav-k { color: #fff; }
-.rb { padding-block: clamp(72px, 9vw, 140px) 0; }
-.rb + .rb { border-top: 1px solid var(--line); margin-top: clamp(72px, 9vw, 140px); }
+.rb { padding-block: clamp(72px, 9vw, 140px); }
+.rb + .rb { border-top: 1px solid var(--line); }
 .rb .wrap { width: calc(100% - 2 * var(--gut)); }
 .rb-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gut); align-items: end; margin-bottom: clamp(28px, 4vw, 56px); }
 .rb-quote { margin: 0 0 14px; font-size: var(--t-4); font-weight: 500; letter-spacing: -.02em; color: var(--red); }
