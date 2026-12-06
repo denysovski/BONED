@@ -17,7 +17,7 @@
     "trust": { "file": "trust", "pos": "72% 30%", "alt": "A BONE robot in profile, its black visor catching the light" },
     "spec-one": { "file": "spec-one", "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
     "spec-arm": { "file": "spec-arm", "pos": "50% 50%", "alt": "A BONE robot face on, head and shoulders, on black" },
-    "spec-mini": { "file": "spec-mini", "pos": "50% 100%", "alt": "Two BONE hands placing black cubes on a table" },
+    "spec-mini": { "file": "spec-mini", "pos": "50% 50%", "alt": "A BONE hand reaching for a black cube on a table" },
     "v-front": { "file": "v-front", "pos": "50% 50%", "alt": "A BONE robot face on, head and shoulders, on black" },
     "v-body": { "file": "v-body", "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
     "v-profile": { "file": "v-profile", "pos": "50% 50%", "alt": "A BONE robot in profile, close up" },
