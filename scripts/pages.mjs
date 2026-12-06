@@ -109,9 +109,9 @@ export const home = () => ({
       ${ROBOTS.map((r) => `<article class="model">
         <div class="model-top"><h3 class="model-name"><a class="stretched" href="robots.html#${r.slug}">${esc(r.name)}</a> <span class="model-k">${({ one: 'Humanoid', arm: 'Prototype', mini: 'Companion' })[r.slug]}</span></h3></div>
         <div class="model-pic">${img(r.hero, { w: 900, ratio: 16 / 10, sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
-        <div class="model-foot"><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dd>${esc(n)}<small>${esc(u)}</small></dd><dt>${esc(l)}</dt></div>`).join('')}</dl><span class="model-go" aria-hidden="true"><i>${arrow}</i></span></div>
+        <div class="model-foot"><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dd>${esc(n)}<small>${esc(u)}</small></dd><dt>${esc(l)}</dt></div>`).join('')}</dl><span class="model-go" aria-hidden="true">See more<i>${arrow}</i></span></div>
       </article>`).join('\n      ')}
-      <a class="model model-all" href="robots.html"><span class="model-all-t">See all robots</span><span class="model-all-foot"><span class="model-all-s">Specifications, parts, technology and where each prototype stands.</span><span class="model-go" aria-hidden="true"><i>${arrow}</i></span></span></a>
+      <a class="model model-all" href="robots.html"><span class="model-all-t">See all robots</span><span class="model-all-foot"><span class="model-all-s">Specifications, parts, technology and where each prototype stands.</span><span class="model-go" aria-hidden="true">View all<i>${arrow}</i></span></span></a>
     </div>
   </div>
 </section>
