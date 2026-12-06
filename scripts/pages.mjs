@@ -399,10 +399,9 @@ export const company = () => ({
   <div class="wrap grid"><h1 class="h-1" data-rise>${lines('Company')}</h1><p class="two-tone">Homes are full of small, endless work. <span>BONE exists to take it over, without watching you while it does.</span></p></div>
 </section>
 <section class="sec-tight" data-theme="dark" aria-labelledby="h-mission">
-  <div class="wrap"><figure class="mission ph-frame parallax wide" data-parallax>${img('group', { w: 2000, ratio: 21 / 9, sizes: '100vw', alt: '' })}
+  <div class="wrap"><figure class="mission ph-frame wide"><img src="assets/img/mission-1821.webp" srcset="assets/img/mission-900.webp 900w, assets/img/mission-1821.webp 1821w" sizes="100vw" width="1821" height="864" alt="" loading="lazy" decoding="async">
     <figcaption class="mission-in"><h2 class="mission-t" id="h-mission">Give every home its evenings back.</h2>
-      <p class="mission-p">BONE is designed in Prague by <b>denysovski</b>, with <b>Ada Kroll</b> on hands and motion, <b>Tomas Vane</b> on the planner and <b>Mira Holt</b> on privacy.</p>
-      <p class="mission-n">Ada, Tomas and Mira are characters in this concept.</p></figcaption>
+      <p class="mission-p">BONE is designed in Prague by <b>denysovski</b>, with <b>Ada Kroll</b> on hands and motion, <b>Tomas Vane</b> on the planner and <b>Mira Holt</b> on privacy.</p></figcaption>
   </figure></div>
 </section>
 <section class="sec-tight" data-theme="dark" aria-label="BONE in figures">

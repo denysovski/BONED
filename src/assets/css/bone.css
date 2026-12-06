@@ -965,8 +965,9 @@ section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute;
 /* ================= company ================= */
 .label-col.no-rule { border-top: 0; padding-top: 0; }
 /* Mission: the photo darkened, a short line about why BONE exists in the middle. */
-.mission { position: relative; margin: 0; }
-.mission::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% 50%, rgb(0 0 0 / .72), rgb(0 0 0 / .45)); pointer-events: none; }
+.mission { position: relative; margin: 0; border-radius: clamp(20px, 2.4vw, 32px); overflow: hidden; aspect-ratio: 1821 / 864; background: #000; }
+.mission > img { width: 100%; height: 100%; object-fit: cover; display: block; } /* softly blurred in the file itself */
+.mission::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% 50%, rgb(0 0 0 / .55), rgb(0 0 0 / .3)); pointer-events: none; }
 .mission-in { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 18px; padding: var(--gut); text-align: center; color: #fff; }
 .mission-t { margin: 0; max-width: 16ch; font-size: clamp(2rem, 5.4vw, 5.6rem); font-weight: 500; letter-spacing: -.045em; line-height: .95; text-transform: uppercase; }
 .mission-p { margin: 0; max-width: 52ch; font-size: clamp(1rem, 1.4vw, 1.25rem); color: rgb(255 255 255 / .88); }
@@ -983,25 +984,21 @@ section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute;
 /* How we build. */
 .build { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 .build-c { display: grid; gap: 14px; align-content: start; }
+.build-pic { margin-bottom: clamp(14px, 1.6vw, 24px); }
+.build-c p { max-width: 34ch; }
 .build-c .h-3, .build-c p { margin: 0; }
 .build-pic { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--carbon); }
 .build-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 760px) { .build { grid-template-columns: 1fr; } }
 /* Collaborations: a cyber grid of hairlines with crosshair joints, one wordmark per cell. */
 .cyber { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
-.cy-cell { position: relative; display: grid; gap: 12px; align-content: start; min-height: clamp(260px, 22vw, 330px); padding: clamp(20px, 2.4vw, 32px); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
-  background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.4px); background-size: 16px 16px; transition: background-color .5s var(--ease); }
+.cy-cell { position: relative; display: grid; gap: 12px; align-content: start; min-height: clamp(260px, 22vw, 330px); padding: clamp(20px, 2.4vw, 32px); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); transition: background-color .5s var(--ease); }
 .cy-cell::before, .cy-cell::after { content: ""; position: absolute; width: 13px; height: 13px; pointer-events: none;
   background: linear-gradient(var(--red), var(--red)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--red), var(--red)) 0 50% / 100% 1px no-repeat; }
 .cy-cell::before { left: -7px; top: -7px; } .cy-cell::after { right: -7px; bottom: -7px; }
 .cy-cell:hover { background-color: rgb(255 255 255 / .03); }
 .cy-k { font-size: .75rem; font-weight: 500; color: var(--ink-dim); }
-.cy-logo { margin: 18px 0 10px; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
-.cy-cell:nth-child(2) .cy-logo { font-weight: 300; letter-spacing: .12em; }
-.cy-cell:nth-child(3) .cy-logo { font-style: italic; text-transform: lowercase; letter-spacing: -.05em; }
-.cy-cell:nth-child(4) .cy-logo { letter-spacing: .3em; font-weight: 500; }
-.cy-cell:nth-child(5) .cy-logo { font-weight: 700; letter-spacing: -.06em; }
-.cy-cell:nth-child(6) .cy-logo { color: var(--red); }
+.cy-logo { margin: 18px 0 10px; font-family: var(--font); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; color: #fff; text-transform: uppercase; }
 .cy-name { margin: 0; font-size: 1rem; font-weight: 500; }
 .cy-d { margin: 0 0 6px; font-size: var(--t-small); color: var(--ink-dim); max-width: 36ch; }
 @media (max-width: 900px) { .cyber { grid-template-columns: 1fr 1fr; } }
