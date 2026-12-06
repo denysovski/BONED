@@ -186,7 +186,7 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 /* ---------- hero (index) ---------- */
 .hero { position: relative; min-height: 100svh; padding: 92px var(--gut) var(--gut); display: grid; overflow: clip; }
 .hero-bg { position: absolute; inset: 0; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transform: scale(1.08); }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); } /* darkened and softly blurred in the file itself */
 .hero-frame { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; gap: var(--gut);
   background: var(--carbon); border-radius: clamp(20px, 2.4vw, 36px); padding: clamp(18px, 2.4vw, 36px); min-height: calc(100svh - 92px - var(--gut)); overflow: clip; perspective: 1200px; }
 .hero-frame { transform-origin: 50% 0%; will-change: transform; }

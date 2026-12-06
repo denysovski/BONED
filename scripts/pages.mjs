@@ -11,7 +11,7 @@ export const home = () => ({
   schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'BONE', url: SITE.url, logo: SITE.url + '/assets/icon-512.png' }),
   body: `
 <section class="hero" data-theme="dark" aria-labelledby="h-hero">
-  <div class="hero-bg" aria-hidden="true">${img('outside', { w: 1800, ratio: 16 / 9, lazy: false, alt: '', sizes: '100vw' })}</div>
+  <div class="hero-bg" aria-hidden="true"><img src="assets/img/hero-collage-1672.webp" srcset="assets/img/hero-collage-900.webp 900w, assets/img/hero-collage-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="" decoding="async"></div>
   <div class="hero-frame" data-tilt-stage>
     <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
