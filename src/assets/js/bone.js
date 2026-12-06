@@ -156,6 +156,59 @@
     document.fonts?.ready.then(build);
   }
 
+  // Hero photo: where the pointer passes, the picture breaks into large pixels and smears like liquid, then settles.
+  // Canvas 2D over the photo: a coarse grid holds heat and flow per cell; hot cells are drawn as one flat block taken
+  // from a block-sized copy of the photo, shifted against the flow. The loop only runs while something is still
+  // moving. Off on touch, small screens and reduced motion.
+  function pixelHover(stage, box) {
+    const img = box && $('img', box);
+    if (!img || reduce || !fine || !matchMedia('(min-width: 861px)').matches) return;
+    const cv = document.createElement('canvas'); cv.className = 'px-hover'; cv.setAttribute('aria-hidden', 'true'); box.append(cv);
+    const ctx = cv.getContext('2d'), low = document.createElement('canvas'), lctx = low.getContext('2d', { willReadFrequently: false });
+    const B = 26; let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, heat, vx, vy, tmp, raf = 0, px = null, py = null, ready = false;
+    const size = () => {
+      const w = box.offsetWidth, h = box.offsetHeight; if (!w || !h || !img.naturalWidth) return;
+      dpr = Math.min(devicePixelRatio || 1, 2); W = w; H = h; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
+      cols = Math.ceil(w / B); rows = Math.ceil(h / B); heat = new Float32Array(cols * rows); vx = new Float32Array(cols * rows); vy = new Float32Array(cols * rows); tmp = new Float32Array(cols * rows);
+      // The photo as the browser shows it (object-fit: cover, 50% 20%), shrunk to one pixel per block.
+      low.width = cols; low.height = rows; const iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(w / iw, h / ih), dw = iw * k, dh = ih * k;
+      lctx.imageSmoothingEnabled = true; lctx.imageSmoothingQuality = 'high'; lctx.clearRect(0, 0, cols, rows);
+      lctx.drawImage(img, ((w - dw) * .5) / B, ((h - dh) * .2) / B, dw / B, dh / B); ready = true;
+    };
+    const tick = () => {
+      raf = 0; if (!ready) return;
+      let live = false;
+      // heat spreads a little to its neighbours (the liquid edge) and cools; the flow drifts along and fades
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c;
+        const n = (c > 0 ? heat[i - 1] : 0) + (c < cols - 1 ? heat[i + 1] : 0) + (r > 0 ? heat[i - cols] : 0) + (r < rows - 1 ? heat[i + cols] : 0);
+        tmp[i] = (heat[i] * .8 + n * .05) * .955; }
+      heat.set(tmp);
+      ctx.clearRect(0, 0, W, H);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c, h = heat[i];
+        vx[i] *= .9; vy[i] *= .9;
+        if (h < .12) { heat[i] = h < .01 ? 0 : h; continue; }
+        live = true;
+        const sc = Math.min(cols - 1, Math.max(0, Math.round(c - vx[i]))), sr = Math.min(rows - 1, Math.max(0, Math.round(r - vy[i])));
+        ctx.drawImage(low, sc, sr, 1, 1, c * B, r * B, B, B); }
+      if (live) raf = requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
+    };
+    const move = (e) => {
+      if (!ready) return; const rc = cv.getBoundingClientRect(), sx = W / rc.width, sy = H / rc.height;
+      const x = (e.clientX - rc.left) * sx, y = (e.clientY - rc.top) * sy, dx = px == null ? 0 : x - px, dy = py == null ? 0 : y - py; px = x; py = y;
+      if (x < -B || y < -B || x > W + B || y > H + B) return;
+      const R = 3.2, cx = x / B, cy = y / B;
+      for (let r = Math.max(0, Math.floor(cy - R)); r <= Math.min(rows - 1, Math.ceil(cy + R)); r++) for (let c = Math.max(0, Math.floor(cx - R)); c <= Math.min(cols - 1, Math.ceil(cx + R)); c++) {
+        const d = Math.hypot(c + .5 - cx, r + .5 - cy); if (d > R) continue; const f = 1 - d / R, i = r * cols + c;
+        heat[i] = Math.min(1.4, heat[i] + f * .55); vx[i] = Math.max(-4, Math.min(4, vx[i] + dx / B * f * .9)); vy[i] = Math.max(-4, Math.min(4, vy[i] + dy / B * f * .9)); }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const leave = () => { px = py = null; };
+    if (img.complete) size(); else img.addEventListener('load', size, { once: true });
+    const ro = new ResizeObserver(() => { ready = false; size(); }); ro.observe(box);
+    on(stage, 'pointermove', move, { passive: true }); on(stage, 'pointerleave', leave);
+    cleanups.push(() => { ro.disconnect(); cancelAnimationFrame(raf); cv.remove(); });
+  }
+
   function openMenu() {
     if (!menu) return; lastFocus = document.activeElement; menu.classList.add('is-open'); menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.firstChild.textContent = 'Close ';
     lenis?.stop(); html.classList.add('nav-red-open'); setTimeout(() => $('.menu-big a', menu)?.focus({ preventScroll: true }), 350);
@@ -384,6 +437,7 @@
       gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, pin: true, pinSpacing: false } })
         .to(stage, { scale: .86, yPercent: 4, ease: 'none' }, 0)
         .to(shade, { opacity: .75, ease: 'none' }, 0);
+      pixelHover(stage, $('.hero-robot', stage));
     });
 
     task(() => {
