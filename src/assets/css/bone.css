@@ -1009,3 +1009,4 @@ img.op-turn-front, img.op-turn-back { object-position: 50% 50%; }
 .zoom-stats dd { margin: 0; font-size: clamp(3.2rem, 7vw, 7rem); font-weight: 500; letter-spacing: -.05em; line-height: .9; font-variant-numeric: tabular-nums; }
 .zoom-stats dt { margin-top: 10px; font-size: clamp(.9rem, 1.1vw, 1.05rem); color: rgb(255 255 255 / .78); max-width: 32ch; }
 @media (max-width: 760px) { .zoom-stats dt { font-size: .8rem; } }
+img.op-trust { object-position: 72% 30%; }

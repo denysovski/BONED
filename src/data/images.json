@@ -14,12 +14,13 @@
     "card-mini": { "file": "card-mini", "pos": "50% 35%", "alt": "BONE Mini head in close up from the side" },
     "turn-front": { "file": "turn-front", "pos": "50% 50%", "alt": "BONE One face on, head and shoulders, on black" },
     "turn-back":  { "file": "turn-back",  "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
+    "trust": { "file": "trust", "pos": "72% 30%", "alt": "A BONE robot in profile, its black visor catching the light" },
     "profile": { "file": "profile", "pos": "48% 40%", "alt": "BONE Mini in close up from the side, glossy black visor" }
   },
   "use": {
     "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
     "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
     "arm": "arm", "outside": "stage",
-    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini", "turn-front": "turn-front", "turn-back": "turn-back"
+    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini", "turn-front": "turn-front", "turn-back": "turn-back", "trust": "trust"
   }
 }

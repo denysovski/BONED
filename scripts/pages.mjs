@@ -91,7 +91,7 @@ export const home = () => ({
   <div class="wrap">
     <div class="grid" style-x><h2 class="h-2 h-plain" id="h-tech" data-rise>${lines('Built to be trusted', 'in a living room')}</h2></div>
     <div class="bento" data-bento>
-      <div class="big">${img('mech2', { w: 1400, ratio: 4 / 3, sizes: '(max-width: 860px) 100vw, 66vw' })}<div class="cap"><h3>Thinks on the robot</h3><p class="cap-p">Maps, faces and voices are processed inside the robot. No cloud account is needed to use it.</p></div></div>
+      <div class="big">${img('trust', { w: 1650, ratio: 2.3, sizes: '(max-width: 860px) 100vw, 66vw' })}<div class="cap"><h3>Thinks on the robot</h3><p class="cap-p">Maps, faces and voices are processed inside the robot. No cloud account is needed to use it.</p></div></div>
       ${[['hands', 'Hands that feel', 'Force sensing in every finger, so a glass and a pan get different grips.', '11', 'joints per hand'],
          ['privacy', 'A real camera shutter', 'A physical cover you can see, and a light whenever a camera is on.', '0', 'uploads'],
          ['quiet', 'Quiet by design', 'Belt-driven joints keep it at 23 dB when idle, quieter than a fridge.', '23', 'dB idle'],
