@@ -1,110 +1,143 @@
 <div align="center">
 
-<img src="assets/og.png" alt="BONE: robots that live quietly at home. Reserve free." width="100%">
-
 # BONE
 
 **Robots that live quietly at home.**
 
-A showcase for three home robots: big Swiss type, black and signal red, greyscale photography, GSAP motion, Lenis scrolling and page changes without reloads. Plain HTML, CSS and JavaScript, no framework.
+A showcase website for three home robots. Big Swiss type, black and signal red, greyscale renders,
+scroll-driven motion and page changes without a single reload. Plain HTML, CSS and JavaScript, no framework.
 
-[**Open the live site**](https://denysovski.github.io/BONED/) &nbsp;·&nbsp; [Robots](https://denysovski.github.io/BONED/robots.html) &nbsp;·&nbsp; [BONE One](https://denysovski.github.io/BONED/robot-one.html) &nbsp;·&nbsp; [Technology](https://denysovski.github.io/BONED/technology.html) &nbsp;·&nbsp; [Support](https://denysovski.github.io/BONED/support.html)
+[**Open the live site →**](https://denysovski.github.io/BONED/)
 
-![GSAP](https://img.shields.io/badge/GSAP%20%2B%20ScrollTrigger%20%2B%20Flip-000000?style=flat-square&labelColor=000000&logo=greensock&logoColor=white)
+[Robots](https://denysovski.github.io/BONED/robots) &nbsp;·&nbsp; [BONE One](https://denysovski.github.io/BONED/robot-one) &nbsp;·&nbsp; [BONE Arm](https://denysovski.github.io/BONED/robot-arm) &nbsp;·&nbsp; [BONE Mini](https://denysovski.github.io/BONED/robot-mini) &nbsp;·&nbsp; [Technology](https://denysovski.github.io/BONED/technology) &nbsp;·&nbsp; [Company](https://denysovski.github.io/BONED/company)
+
+![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger%20·%20Flip%20·%20SplitText-000000?style=flat-square&labelColor=000000&logo=greensock&logoColor=white)
 ![Lenis](https://img.shields.io/badge/Lenis-smooth%20scroll-000000?style=flat-square&labelColor=000000)
 ![No framework](https://img.shields.io/badge/framework-none-000000?style=flat-square&labelColor=000000)
 ![Accessibility](https://img.shields.io/badge/axe-0%20issues-000000?style=flat-square&labelColor=000000)
 ![ProUI](https://img.shields.io/badge/built%20with-ProUI-e00b0b?style=flat-square&labelColor=000000)
 
-<br>
-
-![Home](docs/screens/01-hero.jpg)
-
 </div>
 
----
+<br>
 
-## At a glance
-
-| | |
-|---|---|
-| **The robots** | **BONE One** (humanoid), **BONE Arm** (counter-top arm) and **BONE Mini** (companion). A showcase: nothing is sold. |
-| **Pages** | Home, Robots with filter and comparison, three product pages, Technology, Company with roadmap, Support, Privacy, Photo credits and 404. |
-| **Like an app** | Pages swap without reloading: links are prefetched on hover, a column cover rises, the next page is swapped in under it and the cover falls away. Back and forward work. |
-| **Loads in parts** | Only the first screen's photos load at start. The next section's photos load one section ahead, the rest trickle in behind two at a time, and each photo fades in out of a soft blur once it has really arrived. The page sets up the first screen at once and everything else in idle slices. |
-| **Forms** | Newsletter and contact with inline errors, and an own dropdown (keyboard, flips up near the bottom, stays on top). |
-| **Logo** | A mark, not a word: a head-on robot visor in a cut octagon with one red sensor. It sits in the navigation, the menu, the footer, the loader and the app icon. |
-| **Navigation** | A centred pill with the logo mark in the middle. It docks on scroll, hides on the way down and turns light or dark with the section under it. *Menu* opens a full-screen red system screen. |
-| **Motion** | Lines rise, words ink in, a zoom through the O of the wordmark, a 3D turn with callouts, a sideways day, a sticky picture that wipes, cards that grow into sheets, a drag viewer, an infinite draggable field of parts, a rebus headline and column page transitions. On scroll: rows rise, cards lift with a slight tilt, picture frames open, the index draws its lines and headings rise line by line out of a mask, each once. |
-| **Sound** | Off by default. A switch in the footer turns on short interface sounds named after Bencho's set. |
-| **Quality** | No layout shift when the menu opens, reduced motion respected, keyboard and focus throughout, AA contrast (axe: 0 issues), CSP on every page, no cookies, no tracking, ProUI design and security scans in CI. |
+![The home page: a chrome-black humanoid face on, the headline Robots that live quietly at home, and the BONE mark](docs/screens/01-home.jpg)
 
 ---
 
-## Home
+## The idea
 
-| | |
-|---|---|
-| ![Loader](docs/screens/00-loader.jpg) **Loader.** Once per visit, as long as the first screen really needs (1.1 to 3.2 s): hairlines cross, the mark rises, a red scan passes over the visor, then the screen parts in two and the hero opens behind it. | ![Zoom](docs/screens/02-zoom.jpg) **BONE.** The only place the name is set large, in Inter Tight. |
-| ![Zoom](docs/screens/03-zoom-photo.jpg) **Zoom through the O.** The word grows until you pass through its O into the photo behind it. | ![Robots](docs/screens/04-index.jpg) **The robots.** A ruled index; on desktop a photo follows the pointer. |
-| ![Turn](docs/screens/05-turn.jpg) **Turn.** BONE One rotates in depth while its specs arrive around it. | ![Day](docs/screens/06-day.jpg) **A day with BONE One.** Five moments of a Tuesday, scrolled sideways with parallax inside each photo. |
-| ![Bento](docs/screens/07-bento.jpg) **Built to be trusted.** Bento cards that grow into detail sheets. | ![Steps](docs/screens/08-steps.jpg) **The first week.** A sticky picture wipes as each step comes into focus. |
+BONE is a design concept for a small family of home robots, each made for one kind of job:
 
-![Newsletter](docs/screens/09-newsletter.jpg)
-**Follow the prototypes.** The red newsletter block.
+- **BONE One**, a full-size humanoid that tidies, carries and fetches.
+- **BONE Arm**, a counter-top arm for the kitchen and the workshop.
+- **BONE Mini**, a small companion that watches the house while you are out.
 
-![Footer](docs/screens/10-footer.jpg)
-**Footer.** Newsletter, four link columns, live status, a Prague clock, the sound switch, and the logo mark with the closing line.
+Nothing is sold. The site is about how the robots look, move and behave, and about one promise that runs
+through every page: **what the robots see never leaves your home.**
 
----
+<br>
 
-## Robots
-
-| | |
-|---|---|
-| ![Robots](docs/screens/11-robots.jpg) **Robots.** Filter by kind with a Flip animation; every card tilts in 3D under the pointer. | ![Product](docs/screens/13-product.jpg) **Product page.** Full-bleed hero with parallax, then a line drawing, a drag viewer, finishes and specifications. |
-| ![Drawing](docs/screens/14-drawing.jpg) **Line drawing.** Dimensions in the manner of a technical sheet. | ![Viewer](docs/screens/15-viewer.jpg) **Look around.** Drag, use the arrow keys or the tabs to turn between views. |
+![Three robots: one card for each model with its photo filling the card, three figures and a See more button, and a red card that leads to all robots](docs/screens/02-robots-home.jpg)
 
 ---
 
-## Technology, company and menu
+## What is on the site
 
-| | |
-|---|---|
-| ![Technology](docs/screens/18-technology.jpg) **Rebus headline.** Words, small photos, an icon and outlined words in one line. | ![Look closer](docs/screens/21-field.jpg) **Look closer.** An infinite field of parts you drag in any direction; tiles near the centre come into focus and open into a sheet. |
-| ![Contact](docs/screens/22-contact.jpg) **Ask a question.** The contact form with its own dropdown. | ![Roadmap](docs/screens/19-roadmap.jpg) **Roadmap.** A red line fills as you read the planned dates. |
+### Home
+- A hero that sinks back into the dark while the next section slides over it.
+- A pixel hover on the hero: wherever the pointer passes, the frame breaks into large blocks carrying a faint 0 or 1 and smears like liquid, then settles. Desktop only.
+- A zoom through the **O** of the wordmark into a photo, with three big figures rising in underneath.
+- A ruled index of the robots where a tilted, rounded photo follows the pointer.
+- A card that turns in 3D, with figures printed on both faces.
+- Bento cards that open into red detail sheets with faint circuit traces in their margins.
 
-![Menu](docs/screens/20-menu.jpg)
-**Menu.** The red system screen with the mark, large links, quick links and the bar with *Close* on top.
+### Robots
+- Every robot written out in full: a quote, the photo with a caption, specifications, components, technology and where the prototype stands.
+- A jump bar that starts in the middle, slides to the left and docks inside the corner of each photo, its radius matching the photo's.
 
-## Phones
+### Product pages
+- The whole robot in the opening photo, never cut, with three glance cards on the right.
+- Size and power as big figures: height, width, depth, weight, energy and charging.
+- Four views to switch between, and three finishes that differ for every robot.
 
-![Phones](docs/screens/24-mobile.jpg)
+### Technology
+- Circuit traces, straight or at 45°, that connect the headline and both photos to a rebus line below and draw themselves as you scroll.
+- A sideways run through perception, hands, privacy and planning.
+- **Look closer**, an endless field of cards you drag in any direction. Each card opens into a red panel.
+
+### Company
+- A mission statement over a blurred portrait, how the robots are built, invented partners in a cyber grid and a roadmap that ends at the full release.
+
+<br>
+
+![The Robots page: BONE One standing on black, with the jump bar docked in the top left corner of the photo](docs/screens/03-robots.jpg)
 
 ---
 
-## Built with ProUI
+## How it behaves
 
-The site follows the [ProUI](https://github.com/denysovski/ProUI) workflow: decisions in [`proui/DECISIONS.md`](proui/DECISIONS.md), product in [`PRODUCT.md`](PRODUCT.md), design system in [`DESIGN.md`](DESIGN.md), security notes in [`proui/SECURITY.md`](proui/SECURITY.md). Style: **MODERN SWISS** on a dark field.
+**Like an app.** Links are prefetched on hover. A column cover rises, the next page is swapped in under it and the cover falls away. Back and forward work, and the URLs stay clean (`/robots`, `/technology`).
+
+**Never stuck.** Scrolling pauses while a page is swapped in, so wheel momentum cannot carry the new page down. Anything still hidden afterwards is shown, and if a swap ever fails, the page loads the ordinary way.
+
+**Loads in parts.** Only the first screen loads at the start. The next section's images load one section ahead, the rest trickle in behind, and each one fades in once it has really arrived.
+
+**Calm motion.** Lines rise out of masks, words fill with ink, picture frames open and cards lift. Everything plays once, and nothing moves for people who ask for reduced motion.
+
+**Quiet by default.** Sound is off until you switch it on in the footer. There are no cookies and no tracking.
+
+<br>
+
+![The Technology page: the headline Machines that learn the home, two captioned photos and faint circuit traces leading down to the rebus Robots that tidy, fetch and keep watch while you rest](docs/screens/04-technology.jpg)
+
+---
+
+## Design
+
+- **Type:** Inter Tight, set large and tight, in uppercase for headings.
+- **Colour:** near-black and paper white, with one signal red (`#e00b0b`) for actions and states.
+- **Images:** greyscale concept renders, self-hosted as WebP at several widths, each cropped so the robot always fits.
+- **Shapes:** pill buttons that darken on hover, rounded photos, and chip-like cards with cut corners and contact pins.
+- **Logo:** a mark rather than a word, a head-on visor in a cut octagon with one red sensor.
+
+The decisions behind it are in [`proui/DECISIONS.md`](proui/DECISIONS.md), the design system is in [`DESIGN.md`](DESIGN.md) and the product brief is in [`PRODUCT.md`](PRODUCT.md).
+
+<br>
+
+![The BONE One product page: the full figure on black, the name set large and three glance cards with 34 joints, 90 minutes to 80 % and 0 uploads](docs/screens/05-bone-one.jpg)
+
+---
+
+## Quality
+
+- Keyboard and visible focus throughout, AA contrast (axe: 0 issues).
+- No layout shift when the menu opens, and every image has its size and alt text.
+- A content security policy on every page, with scripts, styles, fonts and images only from the site itself.
+- ProUI design and security scans and a build check run in CI on every push.
+
+---
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # builds the pages and serves them on http://localhost:8820
-npm run check      # fails if the built pages are not up to date with the source
+npm run dev     # builds the pages and serves them on http://localhost:8820
+npm run check   # fails if the built pages are out of date with the source
 ```
 
-| Folder | What it holds |
-| --- | --- |
-| [`src/assets`](src/assets) | CSS, JavaScript, icons and the social image |
-| [`src/data`](src/data) | Robots and photos as JSON |
-| [`scripts`](scripts) | The build, page bodies and the image renderer |
-| Root `*.html`, [`assets`](assets) | The built site, served by GitHub Pages from `main` |
-| [`docs/screens`](docs/screens) | The screenshots in this README |
+### Where things live
+
+- **`src/assets`:** CSS, JavaScript, images, icons and the social image.
+- **`src/data`:** the robots and the images, as JSON.
+- **`scripts`:** the build, the page templates and the shared layout.
+- **Root `*.html` and `assets`:** the built site, served by GitHub Pages from `main`.
+- **`docs/screens`:** the screenshots in this README.
+
+---
 
 ## Credits
 
-Robot images: BONE concept renders, self-hosted in greyscale WebP. Type: Inter Tight (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
+Robot images: BONE concept renders. Type: Inter Tight (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev). Built with [ProUI](https://github.com/denysovski/ProUI).
 
-BONE is a design concept. Specs are design targets; forms check what you type but send nothing.
+BONE is a design concept by [denysovski](https://github.com/denysovski). The specifications are design targets, and the forms check what you type but send nothing.
