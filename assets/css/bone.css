@@ -764,14 +764,14 @@ dialog.chip-sheet, [data-theme="light"] dialog.chip-sheet { --plate: var(--red-s
 .card .tag { z-index: 2; }
 
 /* Let them do it: a small pie in the gap under the opening line. */
-.letdo { grid-column: 8 / -1; display: flex; align-items: center; gap: 18px; margin-top: clamp(28px, 4vw, 56px); }
-.letdo-pie { width: 64px; height: 64px; flex: none; transform: rotate(-90deg); }
+.letdo { grid-column: 8 / -1; display: flex; align-items: center; gap: clamp(20px, 2vw, 30px); margin-top: calc(clamp(28px, 4vw, 56px) + 80px); }
+.letdo-pie { width: clamp(84px, 7vw, 112px); height: clamp(84px, 7vw, 112px); flex: none; transform: rotate(-90deg); }
 .letdo-pie circle { fill: none; stroke-width: 5; }
 .pie-bg { stroke: rgb(255 255 255 / .12); }
 .pie-arc { stroke: var(--red); stroke-dasharray: 58 100; stroke-linecap: butt; }
-.letdo-t { margin: 0 0 4px; font-size: var(--t-4); font-weight: 500; letter-spacing: -.02em; }
-.letdo-s { margin: 0; font-size: var(--t-small); color: var(--ink-dim); max-width: 40ch; }
-@media (max-width: 860px) { .letdo { grid-column: 1 / -1; } }
+.letdo-t { margin: 0 0 8px; font-size: clamp(1.6rem, 2.4vw, 2.4rem); line-height: 1.05; font-weight: 500; letter-spacing: -.02em; }
+.letdo-s { margin: 0; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.45; color: var(--ink-dim); max-width: 38ch; }
+@media (max-width: 860px) { .letdo { grid-column: 1 / -1; margin-top: clamp(48px, 10vw, 80px); } }
 
 /* Home: the three robots and a way to all of them, two by two. */
 .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
