@@ -105,7 +105,7 @@
       const words = $$('.rebus > span', box), W1 = r(words[0]), P1 = r($('.rebus .rb-img', box));
       svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
       // Short, direct routes: straight runs joined by 45° bends, each going the way a trace on a board would.
-      const c = 16, top = R.t - 18, gap = top - B.b, Bm = B.t + B.h / 2, d0 = 30;
+      const c = 16, top = R.t - 4, gap = top - B.b, Bm = B.t + B.h / 2, d0 = 30;
       const xT = T.l + T.w * .66, xA = A.l + A.w * .3, xB = B.l + B.w * .8, x4 = B.l + B.w * .45;
       const yJ = B.b + gap * .62, y1 = B.b + gap * .3, y4 = B.b + gap * .8;
       const xR1 = W1.l + W1.w * .5, xR2 = P1.l + P1.w * .5;
@@ -116,18 +116,18 @@
           d += ` L${q[0] - (q[0] - p[0]) / a * k} ${q[1] - (q[1] - p[1]) / a * k} L${q[0] + (n[0] - q[0]) / b * k} ${q[1] + (n[1] - q[1]) / b * k}`; }
         const z = pts[pts.length - 1]; return d + ` L${z[0]} ${z[1]}`; };
       const xJ = xR2, sgn = (v) => (v < 0 ? -1 : 1);
-      const dT = Math.max(0, Math.min(d0, Bm - (T.b + 14) - 8));
+      const dT = Math.max(0, Math.min(d0, Bm - (T.b + 2) - 8));
       const runs = [
         // title down, one bend, straight into the side of the left photo
-        [[xT, T.b + 14], [xT, Bm - dT], [xT - dT, Bm], [B.r + 12, Bm]],
+        [[xT, T.b + 2], [xT, Bm - dT], [xT - dT, Bm], [B.r, Bm]],
         // left photo, bottom right: bend out, run across, bend down into the junction
-        [[xB, B.b + 12], [xB + (y1 - B.b - 12) * sgn(xJ - xB), y1], [xJ - (yJ - y1) * sgn(xJ - xB), y1], [xJ, yJ]],
+        [[xB, B.b], [xB + (y1 - B.b - 12) * sgn(xJ - xB), y1], [xJ - (yJ - y1) * sgn(xJ - xB), y1], [xJ, yJ]],
         // right photo straight down, one bend, across to the junction
-        [[xA, A.b + 12], [xA, yJ - d0], [xA - d0 * sgn(xA - xJ), yJ], [xJ, yJ]],
+        [[xA, A.b], [xA, yJ - d0], [xA - d0 * sgn(xA - xJ), yJ], [xJ, yJ]],
         // junction down into the picture in the rebus
         [[xJ, yJ], [xJ, top]],
         // left photo, bottom left: down, one bend, across, down onto the first word
-        [[x4, B.b + 12], [x4, y4 - d0], [x4 + d0 * sgn(xR1 - x4), y4], [xR1, y4], [xR1, top]],
+        [[x4, B.b], [x4, y4 - d0], [x4 + d0 * sgn(xR1 - x4), y4], [xR1, y4], [xR1, top]],
       ];
       // A trace beside a trace: the same route shifted sideways (miter offset), so straight runs and 45° turns stay true.
     const off = (pts, d) => pts.map((q, i) => {
@@ -144,7 +144,7 @@
     const gx = A.l - 70, gy = A.b + 40, vias = [];
     for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) vias.push([gx + b * 16, gy + a * 16]);
         const dot = (x, y, cls) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', cls.includes('sm') ? 2.6 : cls.startsWith('via') ? 5 : 4.5); e.setAttribute('class', cls); svg.append(e); return e; };
-      const pads = [[B.r + 12, B.t + B.h / 2], [xT, T.b + 14], [xB, B.b + 12], [xA, A.b + 12], [x4, B.b + 12], [xR1, top], [xR2, top]].map(([x, y]) => dot(x, y, 'pad'));
+      const pads = runs.flatMap((pts, i) => (i === 3 ? [pts[pts.length - 1]] : [pts[0], ...(i === 1 || i === 2 ? [] : [pts[pts.length - 1]])])).map(([x, y]) => dot(x, y, 'pad'));
       pads.push(dot(xJ, yJ, 'via red'));
     ends.forEach(([x, y]) => pads.push(dot(x, y, 'pad sm')));
     vias.forEach(([x, y]) => pads.push(dot(x, y, 'via sm')));

@@ -600,7 +600,7 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 .rb-ico svg { width: .5em; height: .5em; }
 .rb-out { font-style: normal; color: var(--red-strong); }
 .hcase { overflow: clip; }
-.hcase-pin { min-height: 100svh; display: flex; align-items: center; }
+.hcase-pin { min-height: 100svh; display: flex; align-items: center; padding: 112px 0 40px; box-sizing: border-box; } /* clear of the nav bar */
 .hcase-track { display: flex; gap: clamp(48px, 6vw, 110px); padding: 0 var(--gut) 0 max(var(--gut), 7vw); width: max-content; align-items: center; }
 .hcase { overflow: clip; background: var(--paper); }
 .hcase-pin { background: var(--night); transform-origin: 50% 50%; will-change: transform; }
@@ -611,11 +611,11 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 .hcase-panel .txt p { margin: 0; max-width: 40ch; }
 /* Three layouts in turn: text above a wide picture; a tall picture with the text low beside it; text above, square picture below it. */
 .hcase-panel.v0 { width: min(80vw, 1060px); grid-template-rows: auto auto; }
-.hcase-panel.v0 .ph { order: 2; height: min(52svh, 520px); }
+.hcase-panel.v0 .ph { order: 2; height: min(100svh - 470px, 520px); min-height: 220px; }
 .hcase-panel.v1 { width: min(64vw, 920px); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; }
-.hcase-panel.v1 .ph { height: min(72svh, 720px); }
+.hcase-panel.v1 .ph { height: min(100svh - 180px, 720px); }
 .hcase-panel.v2 { width: min(52vw, 640px); }
-.hcase-panel.v2 .ph { order: 2; height: min(46svh, 460px); width: 78%; justify-self: end; }
+.hcase-panel.v2 .ph { order: 2; height: min(100svh - 470px, 460px); min-height: 200px; width: 78%; justify-self: end; }
 .hc-bubble { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-size: .8125rem; font-weight: 500; color: #111; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .hc-bubble i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
 .hcase-panel.v1 .hc-bubble { top: auto; bottom: 16px; }
@@ -945,13 +945,13 @@ section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute;
 /* Technology head: faint black strokes and marks scattered like parts on a workbench, and two small pictures. */
 .tech-top { position: relative; background: var(--paper); }
 .traces { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; fill: none; stroke: #111; stroke-width: 1.5; stroke-linejoin: miter; }
-.traces path { opacity: .5; }
-.traces path.bus { stroke-width: 2.5; opacity: .7; }
-.traces path.thin { stroke-width: 1; opacity: .38; }
-.traces .via.sm { fill: #111; opacity: .35; }
-.traces .pad { fill: var(--paper); stroke: #111; stroke-width: 1.5; }
-.traces .via { fill: #111; stroke: none; }
-.traces .via.red { fill: var(--red); }
+.traces path { opacity: .16; }
+.traces path.bus { stroke-width: 2; opacity: .22; }
+.traces path.thin { stroke-width: 1; opacity: .12; }
+.traces .via.sm { fill: #111; opacity: .14; }
+.traces .pad { fill: var(--paper); stroke: rgb(17 17 17 / .25); stroke-width: 1.5; }
+.traces .via { fill: rgb(17 17 17 / .25); stroke: none; }
+.traces .via.red { fill: var(--red); opacity: .55; }
 .tech-top > section { position: relative; background: transparent; }
 .tech-top .tech-grid, .tech-top .rebus { position: relative; z-index: 2; }
 .tech-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: clamp(24px, 3vw, 44px); align-items: center; }
