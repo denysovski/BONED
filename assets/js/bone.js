@@ -446,6 +446,8 @@
     const ready = $('[data-ready]', main);
     if (ready && !reduce) gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: 'blur(18px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: .08, ease: 'power2.out',
       scrollTrigger: { trigger: ready, start: 'top 80%', end: 'center 55%', scrub: .6, refreshPriority: -1 } });
+    // Technology head: the two layers of strokes drift at different speeds as you scroll.
+    if (!reduce) $$('[data-tl]', main).forEach((g, i) => gsap.to(g, { y: i ? -60 : -25, ease: 'none', scrollTrigger: { trigger: g.closest('section'), start: 'top top', end: 'bottom top', scrub: true } }));
     // Let them do it: the pie fills when it comes into view.
     const pie = $('[data-pie]', main);
     if (pie && !reduce) { const v = +pie.dataset.pie; gsap.set(pie, { strokeDasharray: '0 100' }); ScrollTrigger.create({ trigger: pie, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(pie, { strokeDasharray: `${v} 100`, duration: 1.6, delay: .3, ease: 'expo.out' })) }); }
@@ -555,7 +557,13 @@
         gsap.timeline({ onComplete: done }).to(pin.children, { opacity: 0, y: -10, duration: .2, stagger: .03 })
           .to(panel, { clipPath: `circle(0% at ${at(from)})`, duration: .7, ease: 'expo.inOut' }, .1);
       };
-      tiles.forEach((t) => t.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); return; } openPanel(t); }));
+      // With the pointer captured by the field, the click lands on the field, not the card: find the card under the pointer.
+      // Keyboard Enter or Space still clicks the card itself.
+      xg.addEventListener('click', (e) => {
+        if (moved > 6) return;
+        const t = e.target.closest?.('[data-xg-tile]') || document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-xg-tile]');
+        if (t && xg.contains(t)) openPanel(t);
+      });
       $('[data-xg-close]', panel).addEventListener('click', closePanel);
       panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
       cleanups.push(() => cancelAnimationFrame(raf));
@@ -625,7 +633,7 @@
   // once, never before the page is allowed to move, and hands the element back to its own CSS when it lands.
   // The selectors match the hidden states in bone.css (loading and motion).
   const RV = {
-    up: '.letdo, .models > *, .rb-intro > *, .rb-block, .rb-big, .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
+    up: '.tech-pic, .letdo, .models > *, .rb-intro > *, .rb-block, .rb-big, .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
     card: '.cards .card, .bento > .card',
     frame: '.bento .big, .ph-frame, .viewer, .tiles .tile, .rb-stage, .rb-spec-pic',
     line: '.index li',

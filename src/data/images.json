@@ -5,7 +5,7 @@
     "steel":        { "id": "photo-1625314868143-20e93ce3ff33", "page": "stainless-steel-robot-toy-in-close-up-photography-_3KdlCgHAn0", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Polished steel robot figure in close up" },
     "figure":       { "id": "photo-1625314876522-a908c4c01167", "page": "black-and-silver-robot-action-figure-I7AoyYHrb0o", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Black and silver robot figure" },
     "room":         { "id": "photo-1625314910375-aa0e56d4d022", "page": "silver-human-skeleton-in-room-LJuZ-FKd8Co", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Silver robot skeleton standing in a room" },
-    "skeleton":     { "id": "photo-1626022989543-57512e05b8c3", "page": "gold-human-skeleton-on-black-background-yvgpeKJ4BLU", "by": "wesleyshen", "name": "Wesley Shen", "alt": "Metal robot skeleton on a black background" },
+    "skeleton":     { "id": "photo-1626022989543-57512e05b8c3", "rect": "0,0,2200,5553", "page": "gold-human-skeleton-on-black-background-yvgpeKJ4BLU", "by": "wesleyshen", "name": "Wesley Shen", "alt": "Metal robot skeleton on a black background" },
     "detail":       { "id": "photo-1626022989581-a0d2c339b0ff", "page": "silver-and-gold-steel-decor-_gNHjce__CE", "by": "wesleyshen", "name": "Wesley Shen", "alt": "Steel robot parts in close up" },
     "mirror":       { "id": "photo-1637297440964-f9647ab4f59f", "page": "a-black-and-white-photo-of-a-robot-standing-in-front-of-a-mirror-vqRSLpv24UE", "by": "geraltyichen", "name": "geraltyichen", "alt": "Robot standing in front of a mirror" }
   },

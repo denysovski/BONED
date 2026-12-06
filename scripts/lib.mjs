@@ -14,7 +14,9 @@ export const eur = (n) => '€' + n.toLocaleString('en-GB');
 
 // Unsplash image CDN, greyscale on the server (sat=-100), cropped to the ratio we lay out.
 // fp: an optional focal point [x, y, zoom] for a tight crop (Unsplash's imgix focal-point crop), e.g. a head in close up.
-const src = (id, w, h, fp) => `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&${fp ? `crop=focalpoint&fp-x=${fp[0]}&fp-y=${fp[1]}&fp-z=${fp[2]}` : 'crop=entropy'}&auto=format&q=70&sat=-100`;
+const RECT = Object.fromEntries(Object.values(JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8')).photos).filter((p) => p.rect).map((p) => [p.id, p.rect]));
+// rect: some photos carry an empty black band; Unsplash cuts it off before any crop, so no card ever shows it.
+const src = (id, w, h, fp) => `https://images.unsplash.com/${id}?${RECT[id] ? `rect=${RECT[id]}&` : ''}w=${w}&h=${h}&fit=crop&${fp ? `crop=focalpoint&fp-x=${fp[0]}&fp-y=${fp[1]}&fp-z=${fp[2]}` : 'crop=entropy'}&auto=format&q=70&sat=-100`;
 export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, lazy = true, alt, attrs = '', fp } = {}) {
   const p = IMG[key]; if (!p) throw new Error('No image ' + key);
   const h = Math.round(w / ratio);
