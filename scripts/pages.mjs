@@ -318,8 +318,8 @@ export const technology = () => ({
 <section class="page-head tech-head" data-theme="light">
   <div class="wrap tech-grid">
     <h1 class="h-1" data-rise>${lines('Machines that', 'learn the home')}</h1>
-    <div class="tech-pic tp-a">${img('neck', { w: 700, ratio: 2.4, sizes: '(max-width: 760px) 60vw, 26vw' })}</div>
-    <div class="tech-pic tp-b">${img('arm', { w: 600, ratio: 2.3, sizes: '(max-width: 760px) 50vw, 22vw' })}</div>
+    <div class="tech-pic tp-a">${img('neck', { w: 700, ratio: 2.4, sizes: '(max-width: 760px) 60vw, 26vw' })}<div class="tp-over"><span>Perception</span><b>6 depth cameras</b></div></div>
+    <div class="tech-pic tp-b">${img('arm', { w: 600, ratio: 2.3, sizes: '(max-width: 760px) 50vw, 22vw' })}<div class="tp-over"><span>Touch</span><b>11 joints a hand</b></div></div>
   </div>
 </section>
 <section class="sec" data-theme="light" aria-label="What BONE does">

@@ -104,8 +104,10 @@
       const T = r($('.tech-grid .h-1', box)), A = r($('.tp-a', box)), B = r($('.tp-b', box)), R = r($('.rebus', box));
       const words = $$('.rebus > span', box), W1 = r(words[0]), P1 = r($('.rebus .rb-img', box));
       svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
-      const c = 16, top = R.t - 18, gap = top - B.b, yBus = B.b + gap * .62, y1 = B.b + gap * .2, y2 = B.b + gap * .82;
-      const xT = T.l + T.w * .66, xA = A.l + A.w * .3, xM = xT, xB = B.l + B.w * .8, x4 = B.l + B.w * .45, x5 = Math.max(B.l + 12, x4 - gap * .25);
+      // Short, direct routes: straight runs joined by 45° bends, each going the way a trace on a board would.
+      const c = 16, top = R.t - 18, gap = top - B.b, Bm = B.t + B.h / 2, d0 = 30;
+      const xT = T.l + T.w * .66, xA = A.l + A.w * .3, xB = B.l + B.w * .8, x4 = B.l + B.w * .45;
+      const yJ = B.b + gap * .62, y1 = B.b + gap * .3, y4 = B.b + gap * .8;
       const xR1 = W1.l + W1.w * .5, xR2 = P1.l + P1.w * .5;
       const path = (pts) => { let d = `M${pts[0][0]} ${pts[0][1]}`;
         for (let i = 1; i < pts.length - 1; i++) { const [p, q, n] = [pts[i - 1], pts[i], pts[i + 1]];
@@ -113,12 +115,19 @@
         const perp = Math.abs((q[0] - p[0]) * (n[0] - q[0]) + (q[1] - p[1]) * (n[1] - q[1])) < 1e-6, k = perp ? Math.min(c, a / 2, b / 2) : 0;
           d += ` L${q[0] - (q[0] - p[0]) / a * k} ${q[1] - (q[1] - p[1]) / a * k} L${q[0] + (n[0] - q[0]) / b * k} ${q[1] + (n[1] - q[1]) / b * k}`; }
         const z = pts[pts.length - 1]; return d + ` L${z[0]} ${z[1]}`; };
+      const xJ = xR2, sgn = (v) => (v < 0 ? -1 : 1);
+      const dT = Math.max(0, Math.min(d0, Bm - (T.b + 14) - 8));
       const runs = [
-        [[B.r + 12, B.t + B.h / 2], [xT, B.t + B.h / 2], [xT, T.b + 14]],
-        [[xB, B.b + 12], [xB, y1], [xM, y1], [xM, yBus], [xA, yBus]],
-        [[xA, A.b + 12], [xA, A.b + (yBus - A.b) * .45], [xA - 40, A.b + (yBus - A.b) * .45 + 40], [xA - 40, yBus - 30], [xA, yBus]],
-        [[xR2, yBus], [xR2, top]],
-        [[x4, B.b + 12], [x4, B.b + 34], [x5, B.b + 34 + (x4 - x5)], [x5, y2], [xR1, y2], [xR1, top]],
+        // title down, one bend, straight into the side of the left photo
+        [[xT, T.b + 14], [xT, Bm - dT], [xT - dT, Bm], [B.r + 12, Bm]],
+        // left photo, bottom right: bend out, run across, bend down into the junction
+        [[xB, B.b + 12], [xB + (y1 - B.b - 12) * sgn(xJ - xB), y1], [xJ - (yJ - y1) * sgn(xJ - xB), y1], [xJ, yJ]],
+        // right photo straight down, one bend, across to the junction
+        [[xA, A.b + 12], [xA, yJ - d0], [xA - d0 * sgn(xA - xJ), yJ], [xJ, yJ]],
+        // junction down into the picture in the rebus
+        [[xJ, yJ], [xJ, top]],
+        // left photo, bottom left: down, one bend, across, down onto the first word
+        [[x4, B.b + 12], [x4, y4 - d0], [x4 + d0 * sgn(xR1 - x4), y4], [xR1, y4], [xR1, top]],
       ];
       // A trace beside a trace: the same route shifted sideways (miter offset), so straight runs and 45° turns stay true.
     const off = (pts, d) => pts.map((q, i) => {
@@ -136,7 +145,7 @@
     for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) vias.push([gx + b * 16, gy + a * 16]);
         const dot = (x, y, cls) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', cls.includes('sm') ? 2.6 : cls.startsWith('via') ? 5 : 4.5); e.setAttribute('class', cls); svg.append(e); return e; };
       const pads = [[B.r + 12, B.t + B.h / 2], [xT, T.b + 14], [xB, B.b + 12], [xA, A.b + 12], [x4, B.b + 12], [xR1, top], [xR2, top]].map(([x, y]) => dot(x, y, 'pad'));
-      pads.push(dot(xA, yBus, 'via'), dot(xR2, yBus, 'via red'));
+      pads.push(dot(xJ, yJ, 'via red'));
     ends.forEach(([x, y]) => pads.push(dot(x, y, 'pad sm')));
     vias.forEach(([x, y]) => pads.push(dot(x, y, 'via sm')));
       els.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
@@ -145,11 +154,11 @@
     let tl;
     const build = () => { tl?.scrollTrigger?.kill(); tl?.kill(); const g = draw(); if (!g || !g.els.length) return;
       if (reduce) { g.els.forEach((p) => (p.style.strokeDashoffset = 0)); return; }
-      gsap.set(g.pads, { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+      gsap.set(g.pads, { opacity: 0 });
       tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top top', end: () => `+=${Math.max(300, box.offsetHeight * .45)}`, scrub: .8 } })
-        .to(g.pads.slice(0, 5), { scale: 1, duration: .15, stagger: .03 }, 0)
+        .to(g.pads.slice(0, 5), { opacity: 1, duration: .2, stagger: .03, ease: 'none' }, 0)
         .to(g.els, { strokeDashoffset: 0, duration: 1, ease: 'none', stagger: .06 }, .05)
-        .to(g.pads.slice(5), { scale: 1, duration: .15, stagger: .05 }, '>-0.15');
+        .to(g.pads.slice(5), { opacity: 1, duration: .2, stagger: .04, ease: 'none' }, '>-0.2');
     };
     build();
     let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 200); }).observe(box);
