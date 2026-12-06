@@ -912,8 +912,19 @@
   const loadedScripts = new Set($$('script[src]').map((s) => new URL(s.src, location.href).pathname));
   let busy = false;
 
+  // Last resort after a page change: anything in or above the window that is still hidden by an intro that never
+  // ran is shown as it is meant to end up, so a page is never left blank.
+  function rescue() {
+    const H = innerHeight, all = Object.values(RV).join(', ');
+    $$(all, $('#main')).forEach((el) => { if (el.classList.contains('rv-on') || el.getBoundingClientRect().top > H) return;
+      const cs = getComputedStyle(el); if (+cs.opacity > .05 && cs.visibility !== 'hidden' && cs.clipPath === 'none') return;
+      gsap.killTweensOf(el); gsap.set(el, { clearProps: 'opacity,visibility,transform,clipPath,filter' }); el.classList.add('rv-on'); });
+    $$('#main .split-line', document).forEach((l) => { if (l.getBoundingClientRect().top < H && +gsap.getProperty(l, 'yPercent') > 50) gsap.set(l, { yPercent: 0 }); });
+  }
+
   async function go(url, push = true) {
     if (busy) return; busy = true; closeMenu(false);
+    lenis?.stop(); // wheel momentum must not carry the next page down while it is swapped in
     const c = reduce ? null : makeCover();
     // last guard: if the cover is somehow still up long after, load the page the ordinary way
     if (c) setTimeout(() => { if (c.isConnected) location.href = url.href; }, 7000);
@@ -938,14 +949,17 @@
         const p = new URL(s.getAttribute('src'), url.href).pathname;
         if (!loadedScripts.has(p)) { loadedScripts.add(p); await new Promise((r) => { const n = document.createElement('script'); n.src = s.getAttribute('src'); n.onload = n.onerror = r; document.body.append(n); }); }
       }
-      jump(0, false); window.scrollTo(0, 0);
+      lenis?.start(); jump(0, false); window.scrollTo(0, 0); lenis?.stop();
       nav?.classList.remove('is-hidden', 'is-docked');
       // The new page sets itself up under the cover (at most 1.2 s), then its intro plays as the cover leaves.
       let open; const gate = new Promise((r) => (open = r));
       try { initPage(gate, true); } catch (err) { console.error(err); }
       if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
       $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
-      if (c) { gsap.to(c.children, { yPercent: -100, duration: .65, ease: 'expo.inOut', stagger: .035, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 60); }
+      // scrolling comes back once the new page is in place; a page that is still scrolled or hidden then gets rescued
+    setTimeout(() => { lenis?.start(); lenis?.scrollTo(0, { immediate: true, force: true }); ScrollTrigger.refresh(); }, c ? 500 : 0);
+    [1300, 2600, 4500].forEach((t) => setTimeout(rescue, t));
+    if (c) { gsap.to(c.children, { yPercent: -100, duration: .65, ease: 'expo.inOut', stagger: .035, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 60); }
       else open();
     } catch (err) { console.error(err); c?.remove(); busy = false; location.href = url.href; return; }
     busy = false;

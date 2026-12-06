@@ -1061,3 +1061,7 @@ img.op-turn-front, img.op-turn-back { object-position: 50% 50%; }
 img.op-trust { object-position: 72% 30%; }
 img.op-spec-one, img.op-spec-arm { object-position: 50% 50%; }
 img.op-spec-mini { object-position: 50% 50%; }
+
+/* Sections after a sinking section always cover it. */
+:is([data-sink], .pin-spacer:has(> [data-sink])) ~ section { position: relative; z-index: 4; }
+:is([data-sink], .pin-spacer:has(> [data-sink])) ~ section:not([data-theme="red"]):not([data-theme="light"]) { background: var(--night); }

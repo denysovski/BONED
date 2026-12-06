@@ -66,7 +66,7 @@ export function nav(current) {
       </div>
     </div>
     <ul class="menu-big">
-      ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when'], ['support.html', 'Support', 'Questions']]
+      ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when']]
         .map(([h, t, s]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ''}><small>${s}</small>${t}</a></li>`).join('\n      ')}
     </ul>
     <div class="menu-foot"><p class="meta" style-free>Home robots, designed in Prague.</p></div>
