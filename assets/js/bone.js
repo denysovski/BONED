@@ -476,20 +476,30 @@
       const word = $('[data-zoom-word]', zoom), under = $('[data-zoom-under]', zoom);
       // The zoom aims at the middle of the O's counter, measured from the glyph's ink (not its line box), and the word
       // slides so that point ends in the middle of the screen.
-      const pin = word.parentElement, aim = { x: 0, y: 0, dx: 0, dy: 0 };
+      const pin = word.parentElement, aim = { x: 0, y: 0, dx: 0, dy: 0, s: 60 };
       const origin = () => {
         const o = $('[data-zoom-o]', word), cs = getComputedStyle(o), m = document.createElement('canvas').getContext('2d');
         m.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const t = m.measureText('O');
         const lead = (o.offsetHeight - (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent)) / 2, base = o.offsetTop + lead + t.fontBoundingBoxAscent;
         aim.x = o.offsetLeft + (t.actualBoundingBoxRight - t.actualBoundingBoxLeft) / 2; aim.y = base - (t.actualBoundingBoxAscent - t.actualBoundingBoxDescent) / 2;
         aim.dx = pin.clientWidth / 2 - (word.offsetLeft + aim.x); aim.dy = pin.clientHeight / 2 - (word.offsetTop + aim.y);
+        // the counter's own size, read from the drawn glyph: the zoom must end with the hole wider than the screen
+        const F = 400, cv = document.createElement('canvas'), c2 = cv.getContext('2d', { willReadFrequently: true }); cv.width = F * 1.4; cv.height = F * 1.4;
+        c2.font = `${cs.fontStyle} ${cs.fontWeight} ${F}px ${cs.fontFamily}`; c2.textBaseline = 'middle'; c2.fillText('O', F * .2, F * .7);
+        const d = c2.getImageData(0, 0, cv.width, cv.height).data, ink = (x, y) => d[(y * cv.width + x) * 4 + 3] > 128;
+        let x0 = 0, x1 = 0, y0 = 0, y1 = 0, mx = 0, my = Math.round(F * .7);
+        for (let x = 0; x < cv.width; x++) if (ink(x, my)) { if (!x0) x0 = x; x1 = x; }
+        mx = Math.round((x0 + x1) / 2); let a = mx, b = mx; while (a > 0 && !ink(a, my)) a--; while (b < cv.width && !ink(b, my)) b++;
+        let c = my, e = my; while (c > 0 && !ink(mx, c)) c--; while (e < cv.height && !ink(mx, e)) e++;
+        const k = parseFloat(cs.fontSize) / F, hw = Math.max(1, (b - a) * k), hh = Math.max(1, (e - c) * k);
+        aim.s = Math.hypot(pin.clientWidth / hw, pin.clientHeight / hh) * 1.08; // the counter, an ellipse, covers the corners too
         gsap.set(word, { transformOrigin: `${aim.x}px ${aim.y}px` }); };
       origin(); document.fonts?.ready.then(() => { origin(); ScrollTrigger.refresh(); }); on(window, 'resize', origin);
       gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } })
-        .to(word, { scale: 60, x: () => aim.dx, y: () => aim.dy, ease: 'power3.in', duration: 1 })
-        .to(under, { opacity: 1, ease: 'none', duration: .3 }, .42)
-        .to(word, { opacity: 0, duration: .15 }, .62)
-        .from($('img', under), { scale: 1.3, ease: 'none', duration: .58 }, .42);
+        .to(word, { scale: () => aim.s, x: () => aim.dx, y: () => aim.dy, ease: 'power2.in', duration: .8 })
+        .to(under, { opacity: 1, ease: 'none', duration: .3 }, .5)
+        .to(word, { opacity: 0, ease: 'none', duration: .14 }, .66)
+        .from($('img', under), { scale: 1.3, ease: 'none', duration: .5 }, .5);
     }
     });
 
