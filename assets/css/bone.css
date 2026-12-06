@@ -198,7 +198,7 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 /* The robot fills the frame from behind, shifted right so the headline stands on black; one red ring sits round its head. */
 .hero-frame { background: #000; }
 .hero-robot { position: absolute; inset: 0; z-index: 0; translate: 17% 0; transform-style: preserve-3d; pointer-events: none; }
-.hero-robot::after { content: ""; position: absolute; z-index: 1; pointer-events: none; left: 50%; top: 25%; width: 17%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(251 21 21 / .6); -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 85%); mask-image: linear-gradient(to bottom, #000 45%, transparent 85%); }
+.hero-robot::after { content: ""; position: absolute; z-index: 1; pointer-events: none; left: 50%; top: 23%; width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(251 21 21 / .6); -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 85%); mask-image: linear-gradient(to bottom, #000 45%, transparent 85%); }
 .hero-robot picture, .hero-robot img { display: block; width: 100%; height: 100%; }
 .hero-robot img { object-fit: cover; object-position: 50% 20%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%); mask-image: linear-gradient(to right, transparent 0, #000 14%); }
 /* A fine film grain over the hero frame. */
