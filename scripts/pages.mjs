@@ -16,7 +16,7 @@ export const home = () => ({
     <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
     <div class="hero-mark" aria-hidden="true">${mark()}</div>
-    <div class="hero-robot" data-depth="1">${img('chest', { w: 1400, ratio: 4 / 5, eager: true, sizes: '(max-width: 860px) 100vw, 60vw' })}</div>
+    <div class="hero-robot" data-depth="1">${img('chest', { w: 1600, ratio: 1.3, eager: true, fp: [0.64, 0.24, 1.65], sizes: '(max-width: 860px) 100vw, 66vw' })}</div>
     <div class="hero-stat" data-hero-stat><b>6<span class="unit">h</span></b><span class="meta">Runtime, BONE One</span><br><br><b>23<span class="unit">dB</span></b><span class="meta">When idle</span></div>
     <div class="hero-foot">
       <p>BONE builds home robots that tidy, carry and keep watch. Every model thinks on the robot itself, so nothing it sees leaves your home.</p>
