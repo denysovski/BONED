@@ -438,9 +438,12 @@
       ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', refreshPriority: -1, onToggle: (st) => { if (st.isActive) { $$('[data-rnav-link]', rnav).forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); rnav.scrollTo?.({ left: a.offsetLeft - 16, behavior: 'smooth' }); } else a.removeAttribute('aria-current'); } }); });
     // The jump bar starts in the middle and slides to the left edge once you reach the first robot.
     if (rnav && !reduce && matchMedia('(min-width: 861px)').matches) {
-      const wrap = rnav.parentElement, first = $('.rb', main);
-      gsap.to(rnav, { x: () => parseFloat(getComputedStyle(wrap).paddingLeft) - rnav.offsetLeft, duration: .8, ease: 'expo.inOut',
-        scrollTrigger: { trigger: first, start: 'top 200px', toggleActions: 'play none none reverse', invalidateOnRefresh: true, refreshPriority: -1 } });
+      
+      // Docked, it sits inside the photo's corner: inset by a fixed gap, its radius the photo's radius minus that gap.
+      const stage = $('.rb-stage', main), GAP = 14;
+      const rad = () => Math.max(8, parseFloat(getComputedStyle(stage).borderTopLeftRadius) - GAP);
+      gsap.to(rnav, { x: () => stage.getBoundingClientRect().left + GAP - rnav.getBoundingClientRect().left + gsap.getProperty(rnav, 'x'), '--rr': () => rad() + 'px', duration: .8, ease: 'expo.inOut',
+        scrollTrigger: { trigger: stage, start: () => `top ${parseFloat(getComputedStyle(rnav.parentElement).top) + parseFloat(getComputedStyle(rnav.parentElement).paddingTop || 0) - GAP}px`, toggleActions: 'play none none reverse', invalidateOnRefresh: true, refreshPriority: -1 } });
     }
     // Ready to be taken care of: words rise out of a blur as the section scrolls in.
     const ready = $('[data-ready]', main);

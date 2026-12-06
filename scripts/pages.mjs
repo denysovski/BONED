@@ -205,7 +205,7 @@ ${ROBOTS.map((r) => `<section class="rb" id="${r.slug}" data-theme="dark" data-r
       <div class="rb-intro-r"><p class="lead">${esc(r.line)}</p><p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red')}<a class="btn line" href="#h-nl2">Follow the prototype</a></p></div>
     </div>
     <figure class="rb-stage" tabindex="0">${img(r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}
-      <figcaption class="rb-stage-cap"><b>${esc(r.name)}</b><span>${esc(r.lead)}</span><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}<small>${esc(u)}</small></dd></div>`).join('')}</dl></figcaption>
+      <figcaption class="rb-stage-cap"><b>${esc(r.name)}</b><span>${esc(r.lead)}</span><dl>${r.life.map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}${u ? `<small>${esc(u)}</small>` : ''}</dd></div>`).join('')}</dl></figcaption>
     </figure>
 
     <div class="rb-spec">

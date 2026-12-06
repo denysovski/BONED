@@ -1,6 +1,7 @@
 [
  {
   "slug": "one",
+  "life": [["1", "demo", "Shown once per chore"], ["60", "s", "To pair with the app"], ["0", "clips", "Shared by default"]],
   "name": "BONE One",
   "kind": "Humanoid",
   "price": 18900,
@@ -169,6 +170,7 @@
  },
  {
   "slug": "arm",
+  "life": [["5", "min", "To teach a new grip"], ["1", "night", "Practise until steady"], ["Opt-in", "", "Grips shared for updates"]],
   "name": "BONE Arm",
   "kind": "Arm",
   "price": 4900,
@@ -337,6 +339,7 @@
  },
  {
   "slug": "mini",
+  "life": [["3", "s", "Alert to your phone"], ["24", "h", "Home summary in the app"], ["Opt-in", "", "Shape monthly updates"]],
   "name": "BONE Mini",
   "kind": "Companion",
   "price": 1290,
