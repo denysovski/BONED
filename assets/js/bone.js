@@ -653,16 +653,12 @@
     });
 
     task(() => {
-    // Product viewer: drag or arrow keys to turn between views.
+    // Product viewer: the tabs below (or arrow keys) switch views; no dragging.
     $$('[data-viewer]', main).forEach((v) => {
       const ims = $$('img', v), tabs = $$('[data-viewer-tabs] button', v.parentNode); let i = 0;
       $('[data-viewer-tabs]', v.parentNode)?.style.setProperty('--n', ims.length);
       const show = (n) => { i = (n + ims.length) % ims.length; ims.forEach((x, j) => x.classList.toggle('is-on', j === i)); tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i))); };
       tabs.forEach((t, j) => t.addEventListener('click', () => show(j)));
-      let x0 = null, i0 = 0;
-      v.addEventListener('pointerdown', (e) => { x0 = e.clientX; i0 = i; v.setPointerCapture(e.pointerId); v.classList.add('is-drag'); });
-      v.addEventListener('pointermove', (e) => { if (x0 === null) return; const step = Math.round((x0 - e.clientX) / Math.max(60, v.clientWidth / 10)); if ((i0 + step + ims.length * 10) % ims.length !== i) show(i0 + step); });
-      const up = () => { x0 = null; v.classList.remove('is-drag'); }; v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
       v.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); } });
     });
     });

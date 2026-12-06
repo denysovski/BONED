@@ -246,6 +246,23 @@ ${newsletter('nl2')}
 `});
 
 /* ------------------------------------------------------------------ product */
+// Three cards on each robot's opening photo: one big figure, the feature it stands for, one line on what it does.
+const HERO_CARDS = {
+  one: [['34', 'joints', 'Moves like you', 'Tidies, carries and fetches around the whole home.'], ['90', 'min', 'Quick charging', 'Docks by itself and is back to 80 % in an hour and a half.'], ['0', 'uploads', 'Private vision', 'Maps, faces and voices never leave the robot.']],
+  arm: [['7', 'axes', 'Precise reach', 'Stirs, pours and hands you tools at the worktop.'], ['0.1', 'mm', 'Steady grip', 'Repeats a learned grip to a tenth of a millimetre.'], ['25', 'N', 'Stops on touch', 'Feels an unexpected push and backs away.']],
+  mini: [['4K', '', 'Vision security', 'Watches the house while you are out, shutter closed when you are home.'], ['14', 'h', 'Long runtime', 'A full day on one charge, then back to its dock.'], ['3', 's', 'Instant alerts', 'From something unusual to a note on your phone.']],
+};
+// Size and power at a glance: one big figure per line, a thin rule under each, no drawing.
+const DIMS_EXTRA = {
+  one: [['Battery', '2.1', 'kWh', 'Swappable pack'], ['Charge to 80 %', '90', 'min', 'Docks by itself']],
+  arm: [['Power', '120', 'W', 'Peak, from the mains'], ['Charging', '0', 'min', 'Always plugged in']],
+  mini: [['Runtime', '14', 'h', 'On one charge'], ['Charge to full', '2', 'h', 'Docks by itself']],
+};
+const dimsBlock = (r) => {
+  const S = Object.fromEntries(r.specs), u = (v) => String(v).match(/^([\d.,]+)\s*(\S+)/) || [, v, ''];
+  const rows = [['Height', ...u(r.dims.h).slice(1)], ['Width', ...u(r.dims.w).slice(1)], ['Depth', ...u(r.dims.d).slice(1)], ['Weight', ...u(S.Weight).slice(1)], ...DIMS_EXTRA[r.slug]];
+  return `<dl class="dims">${rows.map(([k, n, unit, note]) => `<div><dt>${k}</dt><dd><b>${esc(n)}<small>${esc(unit)}</small></b>${note ? `<span>${esc(note)}</span>` : ''}</dd></div>`).join('')}</dl>`;
+};
 const drawings = {
   Humanoid: `<path class="ln" d="M150 20h40l6 8v26l-6 8h-40l-6-8V28z M158 62h24v10h-24z M120 74h100l10 12v74l-12 10H122l-12-10V86z M110 86l-24 70-6 70 M230 86l24 70 6 70 M80 226l-4 18h16l-2-18 M260 226l2 18h-16l2-18 M136 170l-6 112 4 96 M204 170l6 112-4 96 M120 378h28 M192 378h28 M150 112h40 M140 132h60"/>`,
   Arm: `<path class="ln" d="M120 380h100 M140 380v-24h60v24 M170 356V250 M152 250a18 18 0 1 0 36 0a18 18 0 1 0-36 0 M182 238l60-120 M228 104a16 16 0 1 0 32 0a16 16 0 1 0-32 0 M232 92l-40-52 M180 44l-18-10 M196 30l-6-18 M188 40l18-16"/>`,
@@ -267,6 +284,7 @@ export const product = (r) => ({
     <h1 class="h-1" id="h-p" data-rise>${lines(esc(r.name))}</h1>
     <p class="lead">${esc(r.line)}</p>
   </div>
+  <ul class="ph-cards" aria-label="${esc(r.name)} at a glance">${HERO_CARDS[r.slug].map(([n, unit, h, p]) => `<li><b>${esc(n)}<small>${esc(unit)}</small></b><span class="phc-h">${esc(h)}</span><span class="phc-p">${esc(p)}</span></li>`).join('')}</ul>
 </section>
 <nav class="p-sub" aria-label="${esc(r.name)}" data-theme="light"><a href="#look">Look around</a><a href="#specs">Specifications</a><a href="robots.html#compare">Compare</a></nav>
 <section class="sec" data-theme="light" aria-labelledby="h-intro">
@@ -274,14 +292,14 @@ export const product = (r) => ({
     <ol class="crumbs meta"><li><a href="index.html">Home</a></li><li><a href="robots.html">Robots</a></li><li aria-current="page">${esc(r.name)}</li></ol>
     <div class="grid"><h2 class="h-2 h-plain" id="h-intro" data-rise>${lines(r.kind === 'Humanoid' ? 'Strong, calm, careful' : r.kind === 'Arm' ? 'A second pair of hands' : 'Small, watchful, kind')}</h2></div>
     <p class="lead" style-x>${esc(r.lead)}</p>
-    <div class="sec-tight">${drawing(r)}</div>
+    <div class="sec-tight">${dimsBlock(r)}</div>
     <dl class="spec-rows" style-x>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dt>${n} ${u}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>
   </div>
 </section>
 <section class="sec" data-theme="dark" id="look" aria-labelledby="h-look">
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">Four views. Pick one below.</p></div>
-    <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use left and right arrow keys to turn.">
+    <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use the tabs below or the left and right arrow keys.">
       ${r.images.map((k, i) => img(k, { w: 1800, ratio: 16 / 9, sizes: '(max-width: 1680px) 100vw, 1680px', cls: i ? '' : 'is-on' })).join('')}
     </div>
     <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${({ 'v-front': 'Front', 'v-profile': 'Side', 'v-body': 'Full', 'v-hands': 'Hands' })[k] || 'View'}</button>`).join('')}</div>
