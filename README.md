@@ -105,6 +105,6 @@ npm run check      # fails if the built pages are not up to date with the source
 
 ## Credits
 
-Seven photos from [Unsplash](https://unsplash.com) by [Xu Haiwei](https://unsplash.com/@mrsunburnt), [Wesley Shen](https://unsplash.com/@wesleyshen) and [geraltyichen](https://unsplash.com/@geraltyichen), shown in greyscale. Type: Inter Tight (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
+Robot images: BONE concept renders, self-hosted in greyscale WebP. Type: Inter Tight (OFL). Motion: [GSAP](https://gsap.com) and [Lenis](https://lenis.darkroom.engineering). Interface sound names follow [Bencho](https://bencho.dev).
 
 BONE is a design concept. Specs are design targets; forms check what you type but send nothing.

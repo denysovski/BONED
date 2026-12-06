@@ -945,3 +945,11 @@ section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute;
 .timeline li.tl-final.is-on::before { background: var(--red); }
 .timeline li.tl-final h3 { font-size: var(--t-3); letter-spacing: -.03em; }
 .tl-cta { margin-top: 18px !important; }
+
+/* Photo crops: each photo keeps its subject in view in every card ratio (from images.json). */
+img.op-side { object-position: 42% 30%; }
+img.op-front { object-position: 50% 30%; }
+img.op-stage { object-position: 52% 50%; }
+img.op-stand { object-position: 52% 40%; }
+img.op-arm { object-position: 60% 88%; }
+img.op-head { object-position: 50% 35%; }

@@ -1,17 +1,16 @@
 {
-  "_note": "The only seven photos on the site, all from Unsplash (free licence), loaded from Unsplash's image CDN in greyscale (sat=-100). `use` maps every place on the site to one of them. Credits in README and on /credits.",
+  "_note": "The six robot photos on the site, cut from the owner's own concept sheet and self-hosted in greyscale at 560, 1100 and 1650 px (assets/img/p-<file>-<w>.webp). `pos` is the object-position each crop keeps in view. `use` maps every place on the site to one of them.",
   "photos": {
-    "illustration": { "id": "photo-1625314887424-9f190599bd56", "page": "black-and-white-robot-illustration-fv1EFjgIb94", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Chrome robot in black and white" },
-    "steel":        { "id": "photo-1625314868143-20e93ce3ff33", "page": "stainless-steel-robot-toy-in-close-up-photography-_3KdlCgHAn0", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Polished steel robot figure in close up" },
-    "figure":       { "id": "photo-1625314876522-a908c4c01167", "page": "black-and-silver-robot-action-figure-I7AoyYHrb0o", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Black and silver robot figure" },
-    "room":         { "id": "photo-1625314910375-aa0e56d4d022", "page": "silver-human-skeleton-in-room-LJuZ-FKd8Co", "by": "mrsunburnt", "name": "Xu Haiwei", "alt": "Silver robot skeleton standing in a room" },
-    "skeleton":     { "id": "photo-1626022989543-57512e05b8c3", "rect": "0,0,2200,5553", "page": "gold-human-skeleton-on-black-background-yvgpeKJ4BLU", "by": "wesleyshen", "name": "Wesley Shen", "alt": "Metal robot skeleton on a black background" },
-    "detail":       { "id": "photo-1626022989581-a0d2c339b0ff", "page": "silver-and-gold-steel-decor-_gNHjce__CE", "by": "wesleyshen", "name": "Wesley Shen", "alt": "Steel robot parts in close up" },
-    "mirror":       { "id": "photo-1637297440964-f9647ab4f59f", "page": "a-black-and-white-photo-of-a-robot-standing-in-front-of-a-mirror-vqRSLpv24UE", "by": "geraltyichen", "name": "geraltyichen", "alt": "Robot standing in front of a mirror" }
+    "side":  { "file": "side",  "pos": "42% 30%", "alt": "A BONE humanoid in profile, its dark visor catching the light" },
+    "front": { "file": "front", "pos": "50% 30%", "alt": "A BONE humanoid face on, head and shoulders on black" },
+    "stage": { "file": "stage", "pos": "52% 50%", "alt": "A BONE humanoid standing in front of a white wall" },
+    "stand": { "file": "stand", "pos": "52% 40%", "alt": "A BONE humanoid standing at an angle in a bright hall" },
+    "arm":   { "file": "arm",   "pos": "60% 88%", "alt": "Close up of a BONE arm and hand" },
+    "head":  { "file": "head",  "pos": "50% 35%", "alt": "A BONE humanoid head with a black visor on grey" }
   },
   "use": {
-    "chest": "steel", "profile": "illustration", "full": "room", "stand": "figure", "shadow": "skeleton", "neck": "detail",
-    "group": "mirror", "joint": "illustration", "face": "detail", "mech": "detail", "mech2": "room", "hand": "skeleton",
-    "arm": "figure", "outside": "mirror"
+    "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
+    "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
+    "arm": "arm", "outside": "stage"
   }
 }

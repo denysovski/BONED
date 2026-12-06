@@ -12,18 +12,19 @@ export const SITE = { name: 'BONE', url: 'https://denysovski.github.io/BONED', l
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const eur = (n) => '€' + n.toLocaleString('en-GB');
 
-// Unsplash image CDN, greyscale on the server (sat=-100), cropped to the ratio we lay out.
-// fp: an optional focal point [x, y, zoom] for a tight crop (Unsplash's imgix focal-point crop), e.g. a head in close up.
-const RECT = Object.fromEntries(Object.values(JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8')).photos).filter((p) => p.rect).map((p) => [p.id, p.rect]));
-// rect: some photos carry an empty black band; Unsplash cuts it off before any crop, so no card ever shows it.
-const src = (id, w, h, fp) => `https://images.unsplash.com/${id}?${RECT[id] ? `rect=${RECT[id]}&` : ''}w=${w}&h=${h}&fit=crop&${fp ? `crop=focalpoint&fp-x=${fp[0]}&fp-y=${fp[1]}&fp-z=${fp[2]}` : 'crop=entropy'}&auto=format&q=70&sat=-100`;
-export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, lazy = true, alt, attrs = '', fp } = {}) {
+// Self-hosted photos (greyscale WebP at three widths). Every card crops with object-fit: cover; the op-<file>
+// class keeps each photo's subject in view (object-position from images.json), so no card ever shows an empty band.
+const WS = [560, 1100, 1650];
+const src = (p, w) => `assets/img/p-${p.file}-${w}.webp`;
+export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, lazy = true, alt, attrs = '' } = {}) {
   const p = IMG[key]; if (!p) throw new Error('No image ' + key);
   const h = Math.round(w / ratio);
-  const set = [0.4, 0.6, 1].map((f) => { const ww = Math.round(w * f); return `${src(p.id, ww, Math.round(ww / ratio), fp)} ${ww}w`; }).join(', ');
-  return `<img src="${src(p.id, w, h, fp)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt ?? p.alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : lazy ? 'loading="lazy"' : ''} decoding="async"${attrs ? ' ' + attrs : ''}>`;
+  const set = WS.map((ww) => `${src(p, ww)} ${ww}w`).join(', ');
+  const c = `op-${p.file}${cls ? ' ' + cls : ''}`;
+  return `<img src="${src(p, 1100)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt ?? p.alt)}" class="${c}" ${eager ? 'fetchpriority="high"' : lazy ? 'loading="lazy"' : ''} decoding="async"${attrs ? ' ' + attrs : ''}>`;
 }
-export const imgUrl = (key, w = 1200, ratio = 4 / 5) => src(IMG[key].id, w, Math.round(w / ratio));
+export const imgUrl = (key, w = 1100) => src(IMG[key], WS.includes(w) ? w : 1100);
+export const photoCss = () => Object.values(PHOTOS).map((p) => `img.op-${p.file} { object-position: ${p.pos}; }`).join('\n');
 
 // Logo mark: a head-on robot visor. An asymmetric cut octagon with a slanted visor slot and one red sensor.
 export const MARK_BODY = 'M18 3H40L45 8V36L36 45H8L3 40V18Z M11 21H38L35 27H8Z';
@@ -115,7 +116,7 @@ export function page({ file, title, description, body, theme = 'dark', scripts =
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(description)}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="canonical" href="${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}">
@@ -124,7 +125,6 @@ export function page({ file, title, description, body, theme = 'dark', scripts =
 <meta property="og:image" content="${SITE.url}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <script src="assets/js/boot.js?v=${ver('js/boot.js')}"></script>
 <link rel="stylesheet" href="assets/css/bone.css?v=${ver('css/bone.css')}">
 ${schema ? `<script type="application/ld+json">${schema}</script>` : ''}

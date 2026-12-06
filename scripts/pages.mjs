@@ -1,5 +1,5 @@
 // Page bodies. Copy follows ProUI: short headings, real facts only, nothing invented about people or customers.
-import { IMG, PHOTOS, ROBOTS, SITE, esc, eur, img, arrow, plus, cross, chip, mark } from './lib.mjs';
+import { IMG, PHOTOS, ROBOTS, SITE, esc, eur, img, imgUrl, arrow, plus, cross, chip, mark } from './lib.mjs';
 
 const R = Object.fromEntries(ROBOTS.map((r) => [r.slug, r]));
 const lines = (...l) => l.map((x) => `<span class="rise-line"><span>${x}</span></span>`).join('');
@@ -16,7 +16,7 @@ export const home = () => ({
     <div class="hero-top"><p class="meta">Home robots<br>Three models, one system</p><p class="meta">Designed in Prague<br>Concept 2026</p></div>
     <h1 class="h-1" id="h-hero" data-rise>${lines('Robots that', 'live quietly', 'at home')}</h1>
     <div class="hero-mark" aria-hidden="true">${mark()}</div>
-    <div class="hero-robot" data-depth="1"><picture><source type="image/webp" srcset="assets/img/hero-bg-900.webp 900w, assets/img/hero-bg-1600.webp 1600w, assets/img/hero-bg-2400.webp 2400w" sizes="100vw"><img src="assets/img/hero-bg-1600.jpg" srcset="assets/img/hero-bg-900.jpg 900w, assets/img/hero-bg-1600.jpg 1600w, assets/img/hero-bg-2400.jpg 2400w" sizes="100vw" width="2400" height="1340" alt="A chrome BONE robot with a red light across its visor, standing in the dark" fetchpriority="high" decoding="async"></picture></div>
+    <div class="hero-robot" data-depth="1"><picture><source type="image/webp" srcset="assets/img/hero-bg-900.webp 900w, assets/img/hero-bg-1600.webp 1600w, assets/img/hero-bg-2400.webp 2400w" sizes="100vw"><img src="assets/img/hero-bg-1600.jpg" srcset="assets/img/hero-bg-900.jpg 900w, assets/img/hero-bg-1600.jpg 1600w, assets/img/hero-bg-2400.jpg 2400w" sizes="100vw" width="2400" height="1349" alt="A chrome BONE robot with a red light across its visor, standing in the dark" fetchpriority="high" decoding="async"></picture></div>
     <div class="hero-stat" data-hero-stat><b>6<span class="unit">h</span></b><span class="meta">Runtime, BONE One</span><br><br><b>23<span class="unit">dB</span></b><span class="meta">When idle</span></div>
     <div class="hero-foot">
       <p>BONE builds home robots that tidy, carry and keep watch. Every model thinks on the robot itself, so nothing it sees leaves your home.</p>
@@ -130,7 +130,7 @@ export const home = () => ({
 ${newsletter()}
 `});
 
-const imgUrlFor = (k) => `https://images.unsplash.com/${IMG[k].id}?w=600&h=750&fit=crop&auto=format&q=70&sat=-100`;
+const imgUrlFor = (k) => imgUrl(k, 560);
 
 function icon(k) {
   const d = {
@@ -250,7 +250,7 @@ const drawing = (r) => `<svg class="drawing" viewBox="0 0 390 430" role="img" ar
 
 export const product = (r) => ({
   file: `robot-${r.slug}.html`, title: r.name, description: `${r.name}: ${r.line} A BONE home robot concept.`,
-  schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: r.name, description: r.lead, brand: { '@type': 'Brand', name: 'BONE' }, image: `https://images.unsplash.com/${IMG[r.hero].id}?w=1200`}),
+  schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: r.name, description: r.lead, brand: { '@type': 'Brand', name: 'BONE' }, image: `${SITE.url}/${imgUrl(r.hero)}`}),
   body: `
 <section class="p-hero" data-theme="dark" aria-labelledby="h-p">
   <div class="bgimg parallax" data-parallax>${img(r.hero, { w: 2200, ratio: 16 / 9, eager: true, sizes: '100vw' })}</div>
@@ -502,13 +502,12 @@ export const privacy = () => simple('privacy.html', 'Privacy', 'What this site s
 <p>None. That is why there is no cookie banner.</p>
 <h2>Forms</h2>
 <p>BONE is a design concept. The newsletter and contact forms check what you type but send nothing to a server.</p>
-<h2>Photos</h2>
-<p>Photos load from Unsplash's image service, which receives your IP address like any web server. See <a href="https://unsplash.com/privacy" rel="noopener">Unsplash's privacy policy</a>.</p>`);
+<h2>Images</h2>
+<p>Every image is served from this site. No outside image service sees your visit.</p>`);
 
-export const credits = () => simple('credits.html', 'Photo credits', 'The photographers whose Unsplash photos are used on this site.', 'Photo credits', `
-<p class="lead">Every photo on this site is one of these seven from Unsplash, shown in black and white.</p>
-<dl class="spec-rows">${Object.values(PHOTOS).map((p) => `<div><dt><a href="https://unsplash.com/photos/${p.page}?utm_source=bone&utm_medium=referral" rel="noopener">${esc(p.alt)}</a></dt><dd>by <a href="https://unsplash.com/@${p.by}?utm_source=bone&utm_medium=referral" rel="noopener">${esc(p.name)}</a></dd></div>`).join('')}</dl>
-<p class="meta">Licence: <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>.</p>`);
+export const credits = () => simple('credits.html', 'Image credits', 'Where the robot images on this site come from.', 'Image credits', `
+<p class="lead">The robot images are concept renders made for BONE. They show a design idea, not a built product.</p>
+<dl class="spec-rows">${Object.values(PHOTOS).map((p) => `<div><dt>${esc(p.alt)}</dt><dd>BONE concept render</dd></div>`).join('')}</dl>`);
 
 export const notFound = () => ({ file: '404.html', title: 'Page not found', description: 'This page does not exist.', body: `
 <section class="nf" data-theme="dark"><div><h1 class="h-mega" aria-label="Page not found">404</h1><p class="lead">This page walked off. The rest of the site is still here.</p><p><a class="btn chip" href="index.html">Back home<i>${arrow}</i></a> <a class="btn line" href="robots.html">See the robots</a></p></div></section>` });
