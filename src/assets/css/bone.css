@@ -1004,3 +1004,8 @@ img.op-profile { object-position: 48% 40%; }
 .models-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .models-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(10 10 10 / .2) 20%, rgb(10 10 10 / .3) 70%, var(--night)); }
 img.op-turn-front, img.op-turn-back { object-position: 50% 50%; }
+/* Under the O: three big figures along the bottom, plain and wide apart. */
+.zoom-stats { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: clamp(28px, 6vh, 64px); margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut); border-top: 1px solid rgb(255 255 255 / .22); padding-top: clamp(16px, 2vh, 24px); }
+.zoom-stats dd { margin: 0; font-size: clamp(3.2rem, 7vw, 7rem); font-weight: 500; letter-spacing: -.05em; line-height: .9; font-variant-numeric: tabular-nums; }
+.zoom-stats dt { margin-top: 10px; font-size: clamp(.9rem, 1.1vw, 1.05rem); color: rgb(255 255 255 / .78); max-width: 32ch; }
+@media (max-width: 760px) { .zoom-stats dt { font-size: .8rem; } }

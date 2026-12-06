@@ -38,7 +38,7 @@ export const home = () => ({
 
 <section class="zoom" data-zoom data-theme="dark" aria-label="Three robots, one system">
   <div class="zoom-pin">
-    <div class="zoom-under" data-zoom-under>${img('hero-mini', { w: 2000, ratio: 16 / 9, alt: '', sizes: '100vw' })}<p class="h-2">Three robots. One quiet system.</p></div>
+    <div class="zoom-under" data-zoom-under>${img('hero-mini', { w: 2000, ratio: 16 / 9, alt: '', sizes: '100vw' })}<p class="h-2">Three robots. One quiet system.</p><dl class="zoom-stats" data-zoom-stats><div><dd>3</dd><dt>Robots, one for each job</dt></div><div><dd>1</dd><dt>Map of your home, shared by all three</dt></div><div><dd>0</dd><dt>Pictures that ever leave the house</dt></div></dl></div>
     <p class="zoom-word" data-zoom-word aria-hidden="true"><span>B</span><span data-zoom-o>O</span><span>N</span><span>E</span></p>
   </div>
 </section>

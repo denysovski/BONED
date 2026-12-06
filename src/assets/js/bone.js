@@ -504,7 +504,8 @@
         .to(word, { scale: () => aim.s, ease: 'power2.in', duration: .8 }, 0)
         .to(under, { opacity: 1, ease: 'none', duration: .3 }, .5)
         .to(word, { opacity: 0, ease: 'none', duration: .14 }, .66)
-        .from($('img', under), { scale: 1.3, ease: 'none', duration: .5 }, .5);
+        .from($('img', under), { scale: 1.3, ease: 'none', duration: .5 }, .5)
+        .from($$('[data-zoom-stats] > div', under), { yPercent: 60, opacity: 0, stagger: .04, ease: 'power2.out', duration: .16 }, .76);
     }
     });
 
