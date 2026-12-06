@@ -740,9 +740,10 @@
       const closePanel = () => {
         if (panel.hidden) return;
         const done = () => { panel.hidden = true; gsap.set([panel, ...pin.children], { clearProps: 'all' }); from?.focus({ preventScroll: true }); };
-        if (reduce || !from) return done();
-        gsap.timeline({ onComplete: done }).to(pin.children, { opacity: 0, y: -10, duration: .2, stagger: .03 })
-          .to(panel, { clipPath: `circle(0% at ${at(from)})`, duration: .7, ease: 'expo.inOut' }, .1);
+        if (reduce) return done();
+        // closing: the panel shrinks towards the close button in the top right corner and fades as it goes
+        gsap.timeline({ onComplete: done }).to(pin.children, { opacity: 0, y: -8, duration: .18, stagger: .02, ease: 'power2.in' })
+          .to(panel, { scale: .35, opacity: 0, borderRadius: 40, transformOrigin: '96% 4%', duration: .45, ease: 'power3.inOut' }, .05);
       };
       // With the pointer captured by the field, the click lands on the field, not the card: find the card under the pointer.
       // Keyboard Enter or Space still clicks the card itself.
