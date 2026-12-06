@@ -10,29 +10,8 @@
   "line": "A full-size home humanoid that tidies, carries and fetches.",
   "lead": "One walks your home at a calm 1.2 m/s, learns where things live, and does the quiet work: dishes to the rack, laundry to the shelf, groceries to the fridge.",
   "hero": "hero-one",
-  "images": [
-   "chest",
-   "profile",
-   "full",
-   "stand"
-  ],
-  "colours": [
-   {
-    "id": "steel",
-    "name": "Brushed steel",
-    "img": "chest"
-   },
-   {
-    "id": "graphite",
-    "name": "Graphite",
-    "img": "shadow"
-   },
-   {
-    "id": "bone",
-    "name": "Bone white",
-    "img": "face"
-   }
-  ],
+  "images": ["v-front", "v-profile", "v-body", "v-hands"],
+  "colours": [{"id": "steel", "name": "Brushed steel", "note": "Bare metal shell, satin finish"}, {"id": "graphite", "name": "Graphite", "note": "Deep grey, hides scuffs"}, {"id": "bone", "name": "Bone white", "note": "Warm white, soft matte"}],
   "stats": [
    [
     "6",
@@ -179,29 +158,8 @@
   "line": "A counter-top arm for the kitchen and the workshop.",
   "lead": "Arm clamps to a worktop and gives you a second pair of hands: it stirs, holds, sorts and passes, and parks itself flat against the wall.",
   "hero": "hero-arm",
-  "images": [
-   "hand",
-   "arm",
-   "joint",
-   "neck"
-  ],
-  "colours": [
-   {
-    "id": "steel",
-    "name": "Brushed steel",
-    "img": "joint"
-   },
-   {
-    "id": "graphite",
-    "name": "Graphite",
-    "img": "arm"
-   },
-   {
-    "id": "bone",
-    "name": "Bone white",
-    "img": "hand"
-   }
-  ],
+  "images": ["v-hands", "v-front", "v-body", "v-profile"],
+  "colours": [{"id": "black", "name": "Anodised black", "note": "Matte black aluminium"}, {"id": "titanium", "name": "Titanium", "note": "Cool grey, bead-blasted"}, {"id": "signal", "name": "Signal red", "note": "The BONE red, gloss"}],
   "stats": [
    [
     "7",
@@ -348,29 +306,8 @@
   "line": "A small companion that watches the house while you are out.",
   "lead": "Mini rolls from room to room, checks windows and doors, reminds, reads aloud and calls you if something is off. It sees only what you allow.",
   "hero": "hero-mini",
-  "images": [
-   "face",
-   "mech",
-   "mech2",
-   "outside"
-  ],
-  "colours": [
-   {
-    "id": "bone",
-    "name": "Bone white",
-    "img": "face"
-   },
-   {
-    "id": "graphite",
-    "name": "Graphite",
-    "img": "mech2"
-   },
-   {
-    "id": "steel",
-    "name": "Brushed steel",
-    "img": "mech"
-   }
-  ],
+  "images": ["v-profile", "v-hands", "v-front", "v-body"],
+  "colours": [{"id": "bone", "name": "Bone white", "note": "Warm white, soft matte"}, {"id": "sand", "name": "Sand", "note": "Light beige, fabric-like"}, {"id": "midnight", "name": "Midnight", "note": "Navy so dark it reads black"}],
   "stats": [
    [
     "14",

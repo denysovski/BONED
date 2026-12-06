@@ -458,7 +458,9 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 /* ---------- product ---------- */
 .p-hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 120px 0 var(--gut); overflow: clip; background: var(--night); color: #fff; }
 .p-hero .bgimg { position: absolute; inset: 0; }
-.p-hero .bgimg img { width: 100%; height: 100%; object-fit: cover; }
+.p-hero { background: #000; }
+.p-hero .bgimg img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 40%; } /* the whole robot, never cut */
+@media (max-aspect-ratio: 4 / 3) { .p-hero .bgimg img { object-fit: cover; object-position: 50% 30%; } }
 .p-hero .bgimg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 10 10 / .1) 40%, rgb(10 10 10 / .7)); }
 .p-hero .wrap { position: relative; z-index: 1; color: #fff; }
 .p-hero h1 { font-size: clamp(3.4rem, 11vw, 11rem); }
@@ -492,6 +494,23 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 .sw-steel { background: linear-gradient(135deg, #f2f2f0, #8a8a88 55%, #d8d8d6); }
 .sw-graphite { background: #2a2a2a; }
 .sw-bone { background: #ecebe6; }
+.sw-black { background: #161616; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+.sw-titanium { background: linear-gradient(135deg, #b9bcbf, #6d7175 60%, #a3a6a9); }
+.sw-signal { background: var(--red-strong); }
+.sw-sand { background: #d9cdb6; }
+.sw-midnight { background: #141b2e; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+/* Finishes: no photo, just the name big and three large chips. */
+.fin { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.fin-t { margin: 0; }
+.fin-s { margin: 0; max-width: 46ch; color: var(--ink-dim); }
+.fin-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: clamp(8px, 2vw, 24px); }
+.swatch.fin-sw { min-height: 0; padding: 14px 18px 14px 14px; border-radius: 20px; gap: 16px; text-align: left; transition: background-color .3s, box-shadow .3s; }
+.fin-sw:hover { background: rgb(127 127 127 / .2); }
+.fin-sw[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fff; }
+.fin-sw i { width: clamp(52px, 5vw, 72px); height: clamp(52px, 5vw, 72px); border-radius: 50%; flex: none; }
+.fin-sw b { display: block; font-size: clamp(1.15rem, 1.6vw, 1.5rem); font-weight: 500; letter-spacing: -.02em; }
+.fin-sw small { display: block; margin-top: 4px; font-size: .875rem; color: var(--ink-dim); }
+@media (max-width: 760px) { .fin-list { grid-template-columns: 1fr; } }
 
 /* ---------- misc ---------- */
 .rise-line { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.2em; }

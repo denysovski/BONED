@@ -18,12 +18,19 @@
     "spec-one": { "file": "spec-one", "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
     "spec-arm": { "file": "spec-arm", "pos": "50% 50%", "alt": "A BONE robot face on, head and shoulders, on black" },
     "spec-mini": { "file": "spec-mini", "pos": "50% 100%", "alt": "Two BONE hands placing black cubes on a table" },
+    "v-front": { "file": "v-front", "pos": "50% 50%", "alt": "A BONE robot face on, head and shoulders, on black" },
+    "v-body": { "file": "v-body", "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
+    "v-profile": { "file": "v-profile", "pos": "50% 50%", "alt": "A BONE robot in profile, close up" },
+    "v-hands": { "file": "v-hands", "pos": "50% 50%", "alt": "Two BONE hands placing black cubes on a table" },
+    "ph-one": { "file": "ph-one", "pos": "50% 50%", "alt": "BONE One standing, full figure, on black" },
+    "ph-arm": { "file": "ph-arm", "pos": "50% 50%", "alt": "Two BONE hands placing black cubes on a table" },
+    "ph-mini": { "file": "ph-mini", "pos": "50% 50%", "alt": "BONE Mini in profile, close up" },
     "profile": { "file": "profile", "pos": "48% 40%", "alt": "BONE Mini in close up from the side, glossy black visor" }
   },
   "use": {
     "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
     "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
     "arm": "arm", "outside": "stage",
-    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini", "turn-front": "turn-front", "turn-back": "turn-back", "trust": "trust", "spec-one": "spec-one", "spec-arm": "spec-arm", "spec-mini": "spec-mini"
+    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini", "turn-front": "turn-front", "turn-back": "turn-back", "trust": "trust", "spec-one": "spec-one", "spec-arm": "spec-arm", "spec-mini": "spec-mini", "v-front": "v-front", "v-body": "v-body", "v-profile": "v-profile", "v-hands": "v-hands", "ph-one": "ph-one", "ph-arm": "ph-arm", "ph-mini": "ph-mini"
   }
 }

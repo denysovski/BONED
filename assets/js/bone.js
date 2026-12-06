@@ -666,9 +666,9 @@
       sw.addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
         $$('button', sw).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        const next = $(`[data-colour-img="${b.dataset.colour}"]`, pic), cur = $('img.is-on', pic);
-        cur?.classList.remove('is-on'); next.classList.add('is-on');
-        if (!reduce) gsap.fromTo(next, { clipPath: 'inset(0 0 0 100%)', scale: 1.08 }, { clipPath: 'inset(0 0 0 0%)', scale: 1, duration: 1, ease: 'expo.inOut' });
+        const next = pic && $(`[data-colour-img="${b.dataset.colour}"]`, pic), cur = pic && $('img.is-on', pic);
+        cur?.classList.remove('is-on'); next?.classList.add('is-on');
+        if (next && !reduce) gsap.fromTo(next, { clipPath: 'inset(0 0 0 100%)', scale: 1.08 }, { clipPath: 'inset(0 0 0 0%)', scale: 1, duration: 1, ease: 'expo.inOut' });
         if (buy) { const u = new URL(buy.href, location.href); u.searchParams.set('c', b.dataset.colour); buy.href = u.pathname.split('/').pop() + u.search; }
       });
     }

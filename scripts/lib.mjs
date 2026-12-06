@@ -14,12 +14,14 @@ export const eur = (n) => '€' + n.toLocaleString('en-GB');
 
 // Self-hosted photos (greyscale WebP at three widths). Every card crops with object-fit: cover; the op-<file>
 // class keeps each photo's subject in view (object-position from images.json), so no card ever shows an empty band.
+import { existsSync } from 'node:fs';
+const has2400 = (p) => existsSync(new URL(`../src/assets/img/p-${p.file}-2400.webp`, import.meta.url));
 const WS = [560, 1100, 1650];
 const src = (p, w) => `assets/img/p-${p.file}-${w}.webp`;
 export function img(key, { w = 1200, ratio = 4 / 5, cls = '', sizes = '100vw', eager = false, lazy = true, alt, attrs = '' } = {}) {
   const p = IMG[key]; if (!p) throw new Error('No image ' + key);
   const h = Math.round(w / ratio);
-  const set = WS.map((ww) => `${src(p, ww)} ${ww}w`).join(', ');
+  const set = (has2400(p) ? [...WS, 2400] : WS).map((ww) => `${src(p, ww)} ${ww}w`).join(', ');
   const c = `op-${p.file}${cls ? ' ' + cls : ''}`;
   return `<img src="${src(p, 1100)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt ?? p.alt)}" class="${c}" ${eager ? 'fetchpriority="high"' : lazy ? 'loading="lazy"' : ''} decoding="async"${attrs ? ' ' + attrs : ''}>`;
 }

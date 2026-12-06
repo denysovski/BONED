@@ -262,7 +262,7 @@ export const product = (r) => ({
   schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: r.name, description: r.lead, brand: { '@type': 'Brand', name: 'BONE' }, image: `${SITE.url}/${imgUrl(r.hero)}`}),
   body: `
 <section class="p-hero" data-theme="dark" aria-labelledby="h-p">
-  <div class="bgimg parallax" data-parallax>${img(r.hero, { w: 2200, ratio: 16 / 9, eager: true, sizes: '100vw' })}</div>
+  <div class="bgimg">${img('ph-' + r.slug, { w: 2200, ratio: 16 / 9, eager: true, sizes: '100vw' })}</div>
   <div class="wrap grid">
     <h1 class="h-1" id="h-p" data-rise>${lines(esc(r.name))}</h1>
     <p class="lead">${esc(r.line)}</p>
@@ -280,20 +280,18 @@ export const product = (r) => ({
 </section>
 <section class="sec" data-theme="dark" id="look" aria-labelledby="h-look">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">Drag to turn between views, or pick one below.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">Four views. Pick one below.</p></div>
     <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use left and right arrow keys to turn.">
       ${r.images.map((k, i) => img(k, { w: 1800, ratio: 16 / 9, sizes: '(max-width: 1680px) 100vw, 1680px', cls: i ? '' : 'is-on' })).join('')}
-      <span class="meta hint">Drag to turn</span>
     </div>
-    <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${['Front', 'Side', 'Full', 'Detail'][i]}</button>`).join('')}</div>
+    <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${({ 'v-front': 'Front', 'v-profile': 'Side', 'v-body': 'Full', 'v-hands': 'Hands' })[k] || 'View'}</button>`).join('')}</div>
   </div>
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-col">
-  <div class="wrap grid">
-    <div class="col-text"><h2 class="h-2" id="h-col">Three finishes</h2><p class="dim">Every finish is wipe-clean and scratch-resistant. Pick one now and change your mind until you confirm.</p>
-      <div class="swatches" role="group" aria-label="Finish" data-swatches>${r.colours.map((c, i) => `<button class="swatch" type="button" aria-pressed="${i ? 'false' : 'true'}" data-colour="${c.id}"><i class="sw-${c.id}" aria-hidden="true"></i>${c.name}</button>`).join('')}</div>
-    </div>
-    <div class="ph-frame col-pic" data-colour-pic>${r.colours.map((c, i) => img(c.img, { w: 1200, ratio: 4 / 5, sizes: '(max-width: 860px) 100vw, 50vw', cls: i ? '' : 'is-on', attrs: `data-colour-img="${c.id}"` })).join('')}</div>
+  <div class="wrap fin">
+    <h2 class="h-1 fin-t" id="h-col" data-rise>${lines('Three finishes')}</h2>
+    <p class="lead fin-s">Every finish is wipe-clean and scratch-resistant. Pick one now and change your mind until you confirm.</p>
+    <div class="swatches fin-list" role="group" aria-label="Finish" data-swatches>${r.colours.map((c, i) => `<button class="swatch fin-sw" type="button" aria-pressed="${i ? 'false' : 'true'}" data-colour="${c.id}"><i class="sw-${c.id}" aria-hidden="true"></i><span><b>${esc(c.name)}</b><small>${esc(c.note)}</small></span></button>`).join('')}</div>
   </div>
 </section>
 <section class="sec-tight" data-theme="dark" aria-label="${esc(r.name)} in numbers">
@@ -302,13 +300,12 @@ export const product = (r) => ({
 <section class="sec" data-theme="light" id="specs" aria-labelledby="h-specs">
   <div class="wrap">
     <div class="label-col"><h2 class="h-3" id="h-specs">Specifications</h2><dl class="spec-rows">${r.specs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
-    <p class="meta" style-x>Specs are design targets and may change before ordering opens.</p>
   </div>
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-other">
   <div class="wrap">
     <h2 class="h-3" id="h-other">The other robots</h2>
-    <div class="cards cards-2">${ROBOTS.filter((x) => x.slug !== r.slug).map((x) => `<article class="card" data-tilt><div class="ph">${img(x.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, 33vw' })}</div><div class="body"><div class="row"><h3><a class="stretched" href="robot-${x.slug}.html">${esc(x.name)}</a></h3><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(x.line)}</p></div></article>`).join('')}</div>
+    <div class="cards cards-2">${ROBOTS.filter((x) => x.slug !== r.slug).map((x) => `<article class="card"><div class="ph">${img(x.hero, { w: 900, ratio: 4 / 5, sizes: '(max-width: 620px) 100vw, 33vw' })}</div><div class="body"><div class="row"><h3><a class="stretched" href="robot-${x.slug}.html">${esc(x.name)}</a></h3><span class="go-mini" aria-hidden="true">${arrow}</span></div><p class="dim">${esc(x.line)}</p></div></article>`).join('')}</div>
   </div>
 </section>
 `});
