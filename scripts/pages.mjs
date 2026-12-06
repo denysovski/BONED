@@ -102,7 +102,8 @@ export const home = () => ({
   ${sheets()}
 </section>
 
-<section class="sec" data-theme="dark" aria-labelledby="h-models">
+<section class="sec models-sec" data-theme="dark" aria-labelledby="h-models">
+  <div class="models-bg" aria-hidden="true"><img src="assets/img/models-bg-1672.webp" srcset="assets/img/models-bg-900.webp 900w, assets/img/models-bg-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-models">Three robots</h2><p class="lead">One system for the whole home. Each works alone, and together they share one map.</p></div>
     <div class="models">
