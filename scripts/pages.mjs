@@ -111,7 +111,7 @@ export const home = () => ({
         <div class="model-pic">${img(r.hero, { w: 900, ratio: 16 / 10, sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
         <div class="model-foot"><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dd>${esc(n)}<small>${esc(u)}</small></dd><dt>${esc(l)}</dt></div>`).join('')}</dl><span class="model-go" aria-hidden="true"><i>${arrow}</i></span></div>
       </article>`).join('\n      ')}
-      <a class="model model-all" href="robots.html"><span class="model-all-t">See all robots</span><span class="model-all-s">Specifications, parts, technology and where each prototype stands.</span><span class="model-go" aria-hidden="true"><i>${arrow}</i></span></a>
+      <a class="model model-all" href="robots.html"><span class="model-all-t">See all robots</span><span class="model-all-foot"><span class="model-all-s">Specifications, parts, technology and where each prototype stands.</span><span class="model-go" aria-hidden="true"><i>${arrow}</i></span></span></a>
     </div>
   </div>
 </section>
