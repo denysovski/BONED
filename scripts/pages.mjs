@@ -385,23 +385,41 @@ ${newsletter('nl3')}
 
 /* ------------------------------------------------------------------ company */
 export const company = () => ({
-  file: 'company.html', title: 'Company', description: 'BONE is a design concept for home robots made in Prague: why it exists, how it is built and when each robot is planned to ship.',
+  file: 'company.html', title: 'Company', description: 'BONE is a design concept for home robots made in Prague: why it exists, who is behind it, how it is built, who it works with and when each robot is planned to ship.',
   body: `
 <section class="page-head" data-theme="dark">
   <div class="wrap grid"><h1 class="h-1" data-rise>${lines('Company')}</h1><p class="two-tone">Homes are full of small, endless work. <span>BONE exists to take it over, without watching you while it does.</span></p></div>
 </section>
-<section class="sec-tight" data-theme="dark" aria-label="Photo">
-  <div class="wrap"><div class="ph-frame parallax wide" data-parallax>${img('group', { w: 2000, ratio: 21 / 9, sizes: '100vw' })}</div></div>
+<section class="sec-tight" data-theme="dark" aria-labelledby="h-mission">
+  <div class="wrap"><figure class="mission ph-frame parallax wide" data-parallax>${img('group', { w: 2000, ratio: 21 / 9, sizes: '100vw', alt: '' })}
+    <figcaption class="mission-in"><h2 class="mission-t" id="h-mission">Give every home its evenings back.</h2>
+      <p class="mission-p">BONE is designed in Prague by <b>denysovski</b>, with <b>Ada Kroll</b> on hands and motion, <b>Tomas Vane</b> on the planner and <b>Mira Holt</b> on privacy.</p>
+      <p class="mission-n">Ada, Tomas and Mira are characters in this concept.</p></figcaption>
+  </figure></div>
+</section>
+<section class="sec-tight" data-theme="dark" aria-label="BONE in figures">
+  <div class="wrap"><dl class="co-stats">
+    <div><dt>Robots in one system</dt><dd>3</dd></div><div><dt>Video sent to a cloud</dt><dd>0</dd></div><div><dt>Parts you can swap at home</dt><dd>4</dd></div><div><dt>Designed in</dt><dd>Prague</dd></div>
+  </dl></div>
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-prin">
   <div class="wrap">
-    <div class="label-col"><h2 class="h-3" id="h-prin">What we hold to</h2>
+    <div class="label-col no-rule"><h2 class="h-3" id="h-prin">What we hold to</h2>
       <dl class="spec-rows principles">
         <div><dt>Nothing leaves the home</dt><dd>Thinking happens on the robot. No account, no cloud video.</dd></div>
         <div><dt>Quiet over fast</dt><dd>A robot that is calm to live with beats one that is quick.</dd></div>
         <div><dt>Repairable</dt><dd>Batteries, hands and covers can be swapped at home.</dd></div>
         <div><dt>Asks first</dt><dd>Nothing new is tried without your yes.</dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+<section class="sec" data-theme="dark" aria-labelledby="h-build">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-2" id="h-build">How we build</h2><p class="lead">Slowly, by hand, and in real homes before anywhere else.</p></div>
+    <div class="build">
+      ${[['Designed in Prague', 'Every part starts as a drawing and a printed model on one bench in Prague.', 'neck'], ['Tested in real homes', 'Prototypes live with test families for months before anything is final.', 'full'], ['Repaired at home', 'Batteries, hands and covers come off with one tool, so a robot lasts.', 'hand']]
+        .map(([h, p, k]) => `<article class="build-c"><div class="build-pic">${img(k, { w: 800, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 33vw' })}</div><h3 class="h-3">${h}</h3><p class="dim">${p}</p></article>`).join('')}
     </div>
   </div>
 </section>
@@ -417,12 +435,26 @@ export const company = () => ({
            ['Autumn 2027', 'BONE One prototype', 'The full-size humanoid lives with its first test families.'],
            ['2028', 'One system', 'All three robots share one map and work as a team.']]
           .map(([t, h, p]) => `<li><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
+        <li class="tl-final"><span class="meta">The finish line</span><h3>Full release</h3><p>Want to be notified when BONE leaves the prototype stage?</p><p class="tl-cta">${chip('Join the newsletter', '#newsletter', 'red')}</p></li>
       </ol>
     </div>
   </div>
 </section>
+<section class="sec cyber-sec" data-theme="dark" aria-labelledby="h-partners">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-2" id="h-partners">Collaborations</h2><p class="lead">The workshops and labs BONE is imagined with, and the league it sponsors. All of them are invented for this concept.</p></div>
+    <div class="cyber">
+      <article class="cy-cell"><span class="cy-k">Actuators</span><p class="cy-logo">KORVA</p><h3 class="cy-name">KORVA Actuators</h3><p class="cy-d">Belt-driven joints that keep BONE One at 23 dB when it rests.</p><a class="tlink" href="technology.html#h-sys"><span>How the joints work</span> ${arrow}</a></article>
+      <article class="cy-cell"><span class="cy-k">Vision</span><p class="cy-logo">LUMEN/GRID</p><h3 class="cy-name">Lumengrid</h3><p class="cy-d">Depth cameras with a shutter you can see, built into every visor.</p><a class="tlink" href="privacy.html"><span>Read the privacy notes</span> ${arrow}</a></article>
+      <article class="cy-cell"><span class="cy-k">Energy</span><p class="cy-logo">cellform</p><h3 class="cy-name">Cellform Energy</h3><p class="cy-d">The swappable 2.1 kWh pack and the dock the robot finds by itself.</p><a class="tlink" href="robots.html#one"><span>See the battery specs</span> ${arrow}</a></article>
+      <article class="cy-cell"><span class="cy-k">Materials</span><p class="cy-logo">STRATA</p><h3 class="cy-name">Strata Materials</h3><p class="cy-d">The wipe-clean, food-safe shell of BONE Arm and its gripper.</p><a class="tlink" href="robots.html#arm"><span>Meet BONE Arm</span> ${arrow}</a></article>
+      <article class="cy-cell"><span class="cy-k">Testing</span><p class="cy-logo">ORBIT/LAB</p><h3 class="cy-name">Orbit Kitchen Lab</h3><p class="cy-d">Test kitchens where Arm learns to stir, hold and pass.</p><a class="tlink" href="#roadmap"><span>See the roadmap</span> ${arrow}</a></article>
+      <article class="cy-cell"><span class="cy-k">Sponsorship</span><p class="cy-logo">LE CUP</p><h3 class="cy-name">Little Engineers Cup</h3><p class="cy-d">A school robotics league we sponsor: parts, mentors and a summer final.</p><a class="tlink" href="#h-contact"><span>Ask about the league</span> ${arrow}</a></article>
+    </div>
+  </div>
+</section>
 <section class="sec" data-theme="light" aria-labelledby="h-contact">
-  <div class="wrap label-col"><h2 class="h-3" id="h-contact">Contact</h2><div><p class="lead">BONE is a concept by the designer behind this site. Questions and ideas are welcome on GitHub.</p><p><a class="btn chip dark" href="https://github.com/denysovski" rel="noopener">github.com/denysovski<i>${arrow}</i></a></p></div></div>
+  <div class="wrap label-col co-contact"><h2 class="h-3" id="h-contact">Contact</h2><div><p class="lead">BONE is a concept by the designer behind this site. Questions, ideas and collaborations are welcome on GitHub.</p><p class="co-actions"><a class="btn chip dark" href="https://github.com/denysovski" rel="noopener">github.com/denysovski<i>${arrow}</i></a></p></div></div>
 </section>
 `});
 

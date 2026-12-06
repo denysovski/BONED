@@ -8,7 +8,7 @@
 - [BONE Arm](https://denysovski.github.io/BONED/robot-arm): BONE Arm: A counter-top arm for the kitchen and the workshop. A BONE home robot concept.
 - [BONE Mini](https://denysovski.github.io/BONED/robot-mini): BONE Mini: A small companion that watches the house while you are out. A BONE home robot concept.
 - [Technology](https://denysovski.github.io/BONED/technology): How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.
-- [Company](https://denysovski.github.io/BONED/company): BONE is a design concept for home robots made in Prague: why it exists, how it is built and when each robot is planned to ship.
+- [Company](https://denysovski.github.io/BONED/company): BONE is a design concept for home robots made in Prague: why it exists, who is behind it, how it is built, who it works with and when each robot is planned to ship.
 - [Support](https://denysovski.github.io/BONED/support): Answers about BONE robots, privacy and safety, and a form to ask anything else.
 - [Privacy](https://denysovski.github.io/BONED/privacy): What this site stores and what it does not: no cookies, no tracking, preferences kept in your browser.
 - [Photo credits](https://denysovski.github.io/BONED/credits): The photographers whose Unsplash photos are used on this site.

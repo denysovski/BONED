@@ -503,6 +503,8 @@
     const tl = $('[data-timeline]', main);
     if (tl) {
       const head = $('.head', tl);
+      const last = () => { const l = $$('li', tl).at(-1); if (l) tl.style.setProperty('--tl-e', l.offsetTop + 11.5 + 'px'); }; // the centre of the last ring
+      last(); const ro = new ResizeObserver(last); ro.observe(tl); cleanups.push(() => ro.disconnect());
       ScrollTrigger.create({ trigger: tl, start: 'top 60%', end: 'bottom 60%', onUpdate: (s) => head.style.setProperty('--p', s.progress.toFixed(3)) });
       $$('li', tl).forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 60%', onEnter: () => li.classList.add('is-on'), onLeaveBack: () => li.classList.remove('is-on') }));
       if (!reduce) $$('li', tl).forEach((li, i) => gsap.from(li, { x: i % 2 ? 40 : -40, opacity: 0, duration: 1, scrollTrigger: { trigger: li, start: 'top 88%', once: true } }));
@@ -633,7 +635,7 @@
   // once, never before the page is allowed to move, and hands the element back to its own CSS when it lands.
   // The selectors match the hidden states in bone.css (loading and motion).
   const RV = {
-    up: '.tech-pic, .letdo, .models > *, .rb-intro > *, .rb-block, .rb-big, .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
+    up: '.tech-pic, .co-stats > div, .build-c, .cy-cell, .letdo, .models > *, .rb-intro > *, .rb-block, .rb-big, .sec-head > .lead, .page-head .lead, .page-head .two-tone, .page-head .shop-bar, .stat, .acc details, .acc > p, .spec-rows > div, .contact-points li, .contact .panel, .crumbs, .seg, .viewer-tabs, .table-scroll, .col-text > p, .swatches, .learn-text > *, .prose > *, .news-form, .foot-top > div, .foot-tiles > div, .foot-bottom, .day-intro > p, .foot-line, .foot-sign .btn',
     card: '.cards .card, .bento > .card',
     frame: '.bento .big, .ph-frame, .viewer, .tiles .tile, .rb-stage, .rb-spec-pic',
     line: '.index li',

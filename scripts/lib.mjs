@@ -75,7 +75,7 @@ export function footer() {
   return `<footer class="foot" data-theme="carbon">
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-news">
+      <div class="foot-news" id="newsletter">
         <h2>Newsletter</h2>
         <p>One short letter when a prototype moves on. Nothing else.</p>
         <form class="news-form" data-news novalidate>
