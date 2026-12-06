@@ -145,6 +145,14 @@ function icon(k) {
 
 // Robot-hardware details shared by the bento cards and their sheets: contact pins like a memory card. Purely decorative, hidden from assistive tech.
 const CHIP = '<span class="c-pins" aria-hidden="true">' + '<i></i>'.repeat(7) + '</span>';
+// Faint copper traces in the sheet's margins only (top band, bottom band, both side gutters), never under the photo or text.
+const TRACE = '<span class="sh-trace" aria-hidden="true">'
+  + '<svg class="st-top"><line x1="34%" y1="34" x2="84%" y2="34"/><line x1="44%" y1="46" x2="70%" y2="46"/><line x1="58%" y1="46" x2="58%" y2="66"/><circle class="pad" cx="34%" cy="34" r="3.5"/><circle class="pad" cx="84%" cy="34" r="3.5"/><circle class="via" cx="58%" cy="66" r="2.6"/><circle class="via" cx="70%" cy="46" r="2.6"/></svg>'
+  + '<svg class="st-side"><line x1="14" y1="18%" x2="14" y2="72%"/><line x1="24" y1="30%" x2="24" y2="58%"/><circle class="pad" cx="14" cy="72%" r="3.5"/><circle class="via" cx="24" cy="30%" r="2.6"/><circle class="via" cx="24" cy="58%" r="2.6"/></svg>'
+  + '<svg class="st-side r"><line x1="20" y1="24%" x2="20" y2="64%"/><circle class="pad" cx="20" cy="24%" r="3.5"/><circle class="via" cx="20" cy="64%" r="2.6"/></svg>'
+  + '<svg class="st-bot"><line x1="6%" y1="50%" x2="38%" y2="50%"/><line x1="56%" y1="50%" x2="94%" y2="50%"/><line x1="66%" y1="30%" x2="88%" y2="30%"/><circle class="pad" cx="38%" cy="50%" r="3.5"/><circle class="pad" cx="56%" cy="50%" r="3.5"/><circle class="via" cx="66%" cy="30%" r="2.6"/></svg>'
+  + '</span>';
+
 const SPEC = { hands: ['11', 'joints per hand'], privacy: ['0', 'uploads'], quiet: ['23', 'dB idle'], safe: ['25', 'N stop limit'] };
 
 function sheets() {
@@ -156,7 +164,7 @@ function sheets() {
   };
   return Object.entries(S).map(([k, [h, im, p]]) => `<dialog class="sheet chip-sheet" data-sheet-for="${k}" aria-labelledby="sh-${k}">
     <button class="sheet-close" type="button" data-close aria-label="Close">${cross}</button>
-    ${CHIP}<div class="sheet-in">${img(im, { w: 1200, ratio: 16 / 9, alt: '', sizes: '760px' })}<div class="sheet-head"><h3 class="h-3" id="sh-${k}">${h}</h3><span class="c-spec" aria-hidden="true"><b>${SPEC[k][0]}</b>${SPEC[k][1]}</span></div><p class="dim">${p}</p></div>
+    ${CHIP}${TRACE}<div class="sheet-in">${img(im, { w: 1200, ratio: 16 / 9, alt: '', sizes: '760px' })}<div class="sheet-head"><h3 class="h-3" id="sh-${k}">${h}</h3><span class="c-spec" aria-hidden="true"><b>${SPEC[k][0]}</b>${SPEC[k][1]}</span></div><p class="dim">${p}</p></div>
   </dialog>`).join('\n');
 }
 

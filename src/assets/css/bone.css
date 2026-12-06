@@ -741,7 +741,7 @@ html.motion:not(.no-intro) .hero-bg:not(.rv-on), html.motion:not(.no-intro) .p-h
 dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radius: 0; clip-path: var(--shape); background: var(--edge); isolation: isolate; overflow: hidden auto; }
 .chip-sheet::before { content: ""; position: absolute; inset: 1px; z-index: -1; clip-path: var(--shape); background: var(--plate); }
 /* Opened cards are red, like the hover that opens them; text white, the close button black. */
-dialog.chip-sheet, [data-theme="light"] dialog.chip-sheet { --plate: var(--red-strong); --edge: rgb(255 255 255 / .35); --rail: rgb(255 255 255 / .45); --num: #fff; color: #fff; }
+dialog.chip-sheet, [data-theme="light"] dialog.chip-sheet { --plate: var(--red-strong); --edge: #000; --rail: rgb(255 255 255 / .45); --num: #fff; color: #fff; }
 .chip-sheet .dim, .chip-sheet .c-spec, .chip-sheet .c-spec b, .chip-sheet h3 { color: #fff; }
 .chip-sheet .dim { color: rgb(255 255 255 / .88); }
 .chip-sheet .c-pins i { background: rgb(255 255 255 / .55); }
@@ -749,7 +749,16 @@ dialog.chip-sheet, [data-theme="light"] dialog.chip-sheet { --plate: var(--red-s
 .chip-sheet .sheet-close:hover { background: #000; }
 .chip-sheet .c-pins { left: calc(var(--tl) + 30px); }
 .chip-sheet .c-pins i { height: 16px; }
-.chip-sheet .sheet-in img { border-radius: 16px; outline: 1px solid rgb(255 255 255 / .1); outline-offset: -1px; }
+.chip-sheet .sheet-in img { border-radius: 16px; }
+.chip-sheet::before { inset: 3px; } /* a thicker black edge */
+.sh-trace { position: absolute; inset: 3px; z-index: -1; pointer-events: none; clip-path: var(--shape); }
+.sh-trace svg { position: absolute; overflow: visible; stroke: rgb(255 255 255 / .22); stroke-width: 1.5; fill: none; }
+.sh-trace .pad { fill: var(--red-strong); stroke: rgb(255 255 255 / .3); }
+.sh-trace .via { fill: rgb(255 255 255 / .3); stroke: none; }
+.st-top { left: 0; right: 0; top: 0; width: 100%; height: 76px; }
+.st-side { left: 0; top: 0; width: 40px; height: 100%; }
+.st-side.r { left: auto; right: 0; }
+.st-bot { left: 0; right: 0; bottom: 0; width: 100%; height: clamp(22px, 4vw, 44px); }
 .sheet-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-top: clamp(14px, 2vw, 26px); }
 .chip-sheet .c-spec { position: static; }
 /* Everything after the hero slides over it while it is pinned (also when GSAP has wrapped it in a pin spacer), so
@@ -790,7 +799,7 @@ dialog.chip-sheet, [data-theme="light"] dialog.chip-sheet { --plate: var(--red-s
 .model-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
 .model-name { margin: 0; font-size: var(--t-3); font-weight: 500; letter-spacing: -.03em; line-height: .95; text-transform: uppercase; }
 .model-name { display: flex; align-items: baseline; gap: .5em; }
-.model-k { font-size: .32em; font-weight: 500; letter-spacing: .02em; color: var(--ink-dim); }
+.model-k { font-size: .32em; font-weight: 500; letter-spacing: .02em; color: #fff; }
 .model-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .model { isolation: isolate; overflow: hidden; }
 /* The photo fills the whole card; a dark wash at top and bottom keeps the name and figures readable. */
@@ -807,8 +816,8 @@ img.op-card-one { object-position: 50% 20%; } img.op-card-arm { object-position:
 .model-foot dt { font-size: .75rem; color: rgb(255 255 255 / .8); }
 .model-go { flex: none; }
 .model-all { background: var(--red-strong); color: #fff; box-shadow: none; grid-template-rows: 1fr auto; }
-.model-all-t { align-self: center; justify-self: center; font-size: var(--t-2); font-weight: 500; letter-spacing: -.035em; line-height: .95; text-transform: uppercase; text-align: center; }
-.model-all-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.model-all-t { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--gut); pointer-events: none; font-size: var(--t-2); font-weight: 500; letter-spacing: -.035em; line-height: .95; text-transform: uppercase; text-align: center; }
+.model-all-foot { grid-row: 3; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .model-all-s { font-size: var(--t-small); max-width: 34ch; }
 .model-all:hover { background: var(--red); }
 .model-all:is(:hover, :focus-visible) .btn.red.model-go { background: #000; }
