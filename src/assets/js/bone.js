@@ -109,7 +109,8 @@
       const xR1 = W1.l + W1.w * .5, xR2 = P1.l + P1.w * .5;
       const path = (pts) => { let d = `M${pts[0][0]} ${pts[0][1]}`;
         for (let i = 1; i < pts.length - 1; i++) { const [p, q, n] = [pts[i - 1], pts[i], pts[i + 1]];
-          const a = Math.hypot(q[0] - p[0], q[1] - p[1]), b = Math.hypot(n[0] - q[0], n[1] - q[1]), k = Math.min(c, a / 2, b / 2);
+          const a = Math.hypot(q[0] - p[0], q[1] - p[1]), b = Math.hypot(n[0] - q[0], n[1] - q[1]);
+        const perp = Math.abs((q[0] - p[0]) * (n[0] - q[0]) + (q[1] - p[1]) * (n[1] - q[1])) < 1e-6, k = perp ? Math.min(c, a / 2, b / 2) : 0;
           d += ` L${q[0] - (q[0] - p[0]) / a * k} ${q[1] - (q[1] - p[1]) / a * k} L${q[0] + (n[0] - q[0]) / b * k} ${q[1] + (n[1] - q[1]) / b * k}`; }
         const z = pts[pts.length - 1]; return d + ` L${z[0]} ${z[1]}`; };
       const runs = [
@@ -119,10 +120,25 @@
         [[xR2, yBus], [xR2, top]],
         [[x4, B.b + 12], [x4, B.b + 34], [x5, B.b + 34 + (x4 - x5)], [x5, y2], [xR1, y2], [xR1, top]],
       ];
-      const els = runs.map((pts, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path(pts)); if (i === 1 || i === 2) p.setAttribute('class', 'bus'); svg.append(p); return p; });
-        const dot = (x, y, cls) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', cls === 'via' ? 5 : 4.5); e.setAttribute('class', cls); svg.append(e); return e; };
+      // A trace beside a trace: the same route shifted sideways (miter offset), so straight runs and 45° turns stay true.
+    const off = (pts, d) => pts.map((q, i) => {
+      const nrm = (u, v) => { const L = Math.hypot(v[0] - u[0], v[1] - u[1]); return [-(v[1] - u[1]) / L, (v[0] - u[0]) / L]; };
+      const n1 = i > 0 ? nrm(pts[i - 1], q) : null, n2 = i < pts.length - 1 ? nrm(q, pts[i + 1]) : null;
+      if (!n1 || !n2) { const n = n1 || n2; return [q[0] + n[0] * d, q[1] + n[1] * d]; }
+      const m = [n1[0] + n2[0], n1[1] + n2[1]], L = Math.hypot(...m), k = d / ((m[0] / L) * n1[0] + (m[1] / L) * n1[1]);
+      return [q[0] + m[0] / L * k, q[1] + m[1] / L * k]; });
+    const bundle = { 0: [-9, 9], 3: [-10, 10], 4: [-9, 9] }, ends = [];
+    const els = runs.flatMap((pts, i) => [pts, ...(bundle[i] || []).map((d) => off(pts, d))].map((q, k) => {
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path(q)); p.setAttribute('class', i === 1 || i === 2 ? 'bus' : k ? 'thin' : '');
+      if (k) ends.push(q[0], q[q.length - 1]); svg.append(p); return p; }));
+    // a small field of vias between the title and the right photo, like the pin grid under a chip
+    const gx = A.l - 70, gy = A.b + 40, vias = [];
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) vias.push([gx + b * 16, gy + a * 16]);
+        const dot = (x, y, cls) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', cls.includes('sm') ? 2.6 : cls.startsWith('via') ? 5 : 4.5); e.setAttribute('class', cls); svg.append(e); return e; };
       const pads = [[B.r + 12, B.t + B.h / 2], [xT, T.b + 14], [xB, B.b + 12], [xA, A.b + 12], [x4, B.b + 12], [xR1, top], [xR2, top]].map(([x, y]) => dot(x, y, 'pad'));
       pads.push(dot(xA, yBus, 'via'), dot(xR2, yBus, 'via red'));
+    ends.forEach(([x, y]) => pads.push(dot(x, y, 'pad sm')));
+    vias.forEach(([x, y]) => pads.push(dot(x, y, 'via sm')));
       els.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
       return { els, pads };
     };
@@ -356,7 +372,7 @@
     });
     });
 
-    // Hero depth: drift on scroll, turn towards the pointer.
+    // Hero depth: drift on scroll.
     task(() => {
       const stage = $('[data-tilt-stage]', main);
       if (!stage || reduce) return;
@@ -368,11 +384,6 @@
       gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, pin: true, pinSpacing: false } })
         .to(stage, { scale: .86, yPercent: 4, ease: 'none' }, 0)
         .to(shade, { opacity: .75, ease: 'none' }, 0);
-      if (fine) {
-        const rx = gsap.quickTo(robot, 'rotationY', { duration: 1.2, ease: 'power3' }), ry = gsap.quickTo(robot, 'rotationX', { duration: 1.2, ease: 'power3' }), mx = gsap.quickTo(robot, 'x', { duration: 1.2, ease: 'power3' });
-        stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; rx(x * 10); ry(-y * 6); mx(x * -24); });
-        stage.addEventListener('pointerleave', () => { rx(0); ry(0); mx(0); });
-      }
     });
 
     task(() => {
@@ -744,6 +755,12 @@
     });
     else fresh(RV.split).forEach((h) => h.classList.add('rv-on'));
 
+    // Net for the first screen: whatever sits in view once the page has settled is shown, even if a trigger
+    // was measured before fonts or images moved it, so a page never waits for a scroll to appear.
+    const g0 = gen, firstScreen = () => gate.then(() => { if (g0 !== gen) return; ScrollTrigger.update(); const H = innerHeight;
+      nets.forEach(([els, fn]) => { const left = els.filter((e) => e.isConnected && !e.classList.contains('rv-on') && e.getBoundingClientRect().top < H); if (left.length) fn(left); });
+      $$('main h1, main h2').forEach((h) => { if (h._rv && !h._played && h.getBoundingClientRect().top < H) { h._played = true; h._rv.play(); } }); });
+    setTimeout(firstScreen, 900); setTimeout(firstScreen, 2200);
     // At the very end of the page some rows can never climb to their start line: show whatever is left.
     ScrollTrigger.create({ start: () => ScrollTrigger.maxScroll(window) - 4, end: 'max', once: true, refreshPriority: -2, onEnter: () => gate.then(() => {
       nets.forEach(([els, fn]) => { const left = els.filter((e) => e.isConnected && !e.classList.contains('rv-on')); if (left.length) fn(left); });

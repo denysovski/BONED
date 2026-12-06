@@ -774,15 +774,19 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .model-name { display: flex; align-items: baseline; gap: .5em; }
 .model-k { font-size: .32em; font-weight: 500; letter-spacing: .02em; color: var(--ink-dim); }
 .model-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.model-pic { position: relative; border-radius: 12px; overflow: hidden; background: #000; min-height: 200px; }
-.model-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.85); transition: filter .6s var(--ease); }
-.model:hover .model-pic img { filter: brightness(1); }
-.model-foot { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.model { isolation: isolate; overflow: hidden; }
+/* The photo fills the whole card; a dark wash at top and bottom keeps the name and figures readable. */
+.model-pic { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; background: #000; }
+.model-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .55), transparent 26%, transparent 52%, rgb(0 0 0 / .85)); pointer-events: none; }
+.model-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.9); transition: filter .6s var(--ease), transform 1.2s var(--ease); }
+.model:hover .model-pic img { filter: brightness(1); transform: scale(1.03); }
+img.op-card-one { object-position: 50% 20%; } img.op-card-arm { object-position: 50% 62%; } img.op-card-mini { object-position: 50% 35%; }
+.model-foot { grid-row: 3; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
 .model-foot dl { margin: 0; display: grid; gap: 10px; }
 .model-foot dl div { display: flex; align-items: baseline; gap: 10px; }
 .model-foot dd { margin: 0; font-size: clamp(1.6rem, 2.2vw, 2.1rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; min-width: 3.6em; }
-.model-foot dd small { font-size: .75rem; margin-left: .2em; color: var(--ink-dim); }
-.model-foot dt { font-size: .75rem; color: var(--ink-dim); }
+.model-foot dd small { font-size: .75rem; margin-left: .2em; color: rgb(255 255 255 / .8); }
+.model-foot dt { font-size: .75rem; color: rgb(255 255 255 / .8); }
 .model-go { flex: none; }
 .model-all { background: var(--red-strong); color: #fff; box-shadow: none; grid-template-rows: 1fr auto; }
 .model-all-t { align-self: center; justify-self: center; font-size: var(--t-2); font-weight: 500; letter-spacing: -.035em; line-height: .95; text-transform: uppercase; text-align: center; }
@@ -791,7 +795,7 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .model-all:hover { background: var(--red); }
 .model-all:is(:hover, :focus-visible) .btn.red.model-go { background: #000; }
 .model-all .btn.red.model-go { background: #111; }
-@media (max-width: 760px) { .models { grid-template-columns: 1fr; } .model { min-height: 0; } .model-pic { aspect-ratio: 16 / 10; } }
+@media (max-width: 760px) { .models { grid-template-columns: 1fr; } .model { min-height: 520px; } .model-foot { flex-direction: column; align-items: flex-start; } .model-foot dt { white-space: nowrap; } }
 
 /* Robots page: a sticky jump bar, then every robot written out. */
 .rnav-wrap { position: sticky; top: 84px; z-index: 6; display: flex; justify-content: center; padding: 0 var(--gut); pointer-events: none; }
@@ -897,6 +901,8 @@ section[data-theme="red"]:has(> .news)::after { content: ""; position: absolute;
 .traces { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; fill: none; stroke: #111; stroke-width: 1.5; stroke-linejoin: miter; }
 .traces path { opacity: .5; }
 .traces path.bus { stroke-width: 2.5; opacity: .7; }
+.traces path.thin { stroke-width: 1; opacity: .38; }
+.traces .via.sm { fill: #111; opacity: .35; }
 .traces .pad { fill: var(--paper); stroke: #111; stroke-width: 1.5; }
 .traces .via { fill: #111; stroke: none; }
 .traces .via.red { fill: var(--red); }

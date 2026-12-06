@@ -9,12 +9,15 @@
     "head":  { "file": "head",  "pos": "50% 35%", "alt": "A BONE humanoid head with a black visor on grey" },
     "body":  { "file": "body",  "pos": "50% 45%", "alt": "BONE One standing, full figure, on black" },
     "hands": { "file": "hands", "pos": "50% 55%", "alt": "BONE Arm hands placing two black cubes on a table" },
+    "card-one":  { "file": "card-one",  "pos": "50% 20%", "alt": "BONE One, head and body, on black" },
+    "card-arm":  { "file": "card-arm",  "pos": "50% 62%", "alt": "BONE Arm hands placing black cubes on a table" },
+    "card-mini": { "file": "card-mini", "pos": "50% 35%", "alt": "BONE Mini head in close up from the side" },
     "profile": { "file": "profile", "pos": "48% 40%", "alt": "BONE Mini in close up from the side, glossy black visor" }
   },
   "use": {
     "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
     "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
     "arm": "arm", "outside": "stage",
-    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile"
+    "hero-one": "body", "hero-arm": "hands", "hero-mini": "profile", "card-one": "card-one", "card-arm": "card-arm", "card-mini": "card-mini"
   }
 }
