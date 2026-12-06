@@ -38,7 +38,7 @@ export const home = () => ({
 
 <section class="zoom" data-zoom data-theme="dark" aria-label="Three robots, one system">
   <div class="zoom-pin">
-    <div class="zoom-under" data-zoom-under>${img('group', { w: 2000, ratio: 16 / 9, alt: '', sizes: '100vw' })}<p class="h-2">Three robots. One quiet system.</p></div>
+    <div class="zoom-under" data-zoom-under>${img('hero-mini', { w: 2000, ratio: 16 / 9, alt: '', sizes: '100vw' })}<p class="h-2">Three robots. One quiet system.</p></div>
     <p class="zoom-word" data-zoom-word aria-hidden="true"><span>B</span><span data-zoom-o>O</span><span>N</span><span>E</span></p>
   </div>
 </section>
@@ -103,7 +103,7 @@ export const home = () => ({
 </section>
 
 <section class="sec models-sec" data-theme="dark" aria-labelledby="h-models">
-  <div class="models-bg" aria-hidden="true"><img src="assets/img/models-bg-1672.webp" srcset="assets/img/models-bg-900.webp 900w, assets/img/models-bg-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="" loading="lazy" decoding="async"></div>
+  <div class="models-bg" aria-hidden="true"><img src="assets/img/models-bg-1821.webp" srcset="assets/img/models-bg-900.webp 900w, assets/img/models-bg-1821.webp 1821w" sizes="100vw" width="1821" height="864" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-models">Three robots</h2><p class="lead">One system for the whole home. Each works alone, and together they share one map.</p></div>
     <div class="models">

@@ -988,8 +988,8 @@ img.op-body { object-position: 50% 45%; }
 img.op-hands { object-position: 50% 55%; }
 img.op-profile { object-position: 48% 40%; }
 
-/* Three robots: a dark, softly blurred portrait behind the cards, fading into the page at top and bottom. */
+/* Three robots: a dark, blurred portrait behind the cards, fading into the page at top and bottom. */
 .models-sec { position: relative; isolation: isolate; overflow: clip; }
 .models-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.models-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
-.models-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(10 10 10 / .25) 18%, rgb(10 10 10 / .35) 70%, var(--night)); }
+.models-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.models-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(10 10 10 / .2) 20%, rgb(10 10 10 / .3) 70%, var(--night)); }
