@@ -218,7 +218,7 @@ ${ROBOTS.map((r) => `<section class="rb" id="${r.slug}" data-theme="dark" data-r
     </figure>
 
     <div class="rb-spec">
-      <div class="rb-spec-pic">${img(r.images[3], { w: 1100, ratio: 4 / 5, sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
+      <div class="rb-spec-pic">${img(({ one: 'spec-one', arm: 'spec-arm', mini: 'spec-mini' })[r.slug] || r.images[3], { w: 1100, ratio: 4 / 5, sizes: '(max-width: 860px) 100vw, 45vw' })}</div>
       <div class="rb-spec-text">
         <h3 class="h-2">Inside ${esc(r.name)}</h3>
         <div class="rb-big">${r.stats.slice(0, 2).map(([n, u, l]) => `<div><span class="meta">${esc(l)}</span><b>${esc(n)}<small>${esc(u)}</small></b></div>`).join('')}</div>

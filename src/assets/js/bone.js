@@ -23,7 +23,7 @@
     gsap.ticker.lagSmoothing(0);
   }
   const jump = (target, smooth = true) => {
-    if (lenis) lenis.scrollTo(target, smooth ? { offset: typeof target === 'number' ? 0 : ($('[data-rnav]') ? -170 : -80), duration: 1.2 } : { immediate: true, force: true });
+    if (lenis) lenis.scrollTo(target, smooth ? { offset: typeof target === 'number' ? 0 : ($('[data-rnav]') ? -170 : -80), duration: 2, easing: (t) => (t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2) } : { immediate: true, force: true });
     else if (typeof target === 'number') scrollTo({ top: target, behavior: smooth && !reduce ? 'smooth' : 'auto' });
     else target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto' });
   };
@@ -882,7 +882,7 @@
 
   function teardown() {
     gen++;
-    cleanups.forEach((f) => f()); cleanups = [];
+    cleanups.forEach((f) => { try { f(); } catch (err) { console.error(err); } }); cleanups = [];
     mm?.revert();
     ScrollTrigger.getAll().forEach((t) => t.kill());
     gsap.globalTimeline.getChildren(true, true, false).forEach((t) => t.kill());
@@ -910,33 +910,39 @@
   async function go(url, push = true) {
     if (busy) return; busy = true; closeMenu(false);
     const c = reduce ? null : makeCover();
+    // last guard: if the cover is somehow still up long after, load the page the ordinary way
+    if (c) setTimeout(() => { if (c.isConnected) location.href = url.href; }, 7000);
     // The cover never holds the page hostage: if animation frames are throttled, a timer finishes the step.
     if (c) gsap.to('#main', { y: -60, opacity: .4, duration: .55, ease: 'power3.in' }); // the old page eases away under the cover
     const coverIn = c ? Promise.race([new Promise((r) => gsap.fromTo(c.children, { yPercent: 100, y: 0 }, { yPercent: 0, y: 0, duration: .5, ease: 'expo.inOut', stagger: .035, onComplete: r })), wait(900).then(() => gsap.set(c.children, { yPercent: 0, y: 0 }))]) : Promise.resolve();
     let text;
     try { [text] = await Promise.all([fetchPage(url.href), coverIn]); } catch { busy = false; location.href = url.href; return; }
-    const doc = new DOMParser().parseFromString(text, 'text/html'), next = doc.getElementById('main');
-    if (!next) { busy = false; location.href = url.href; return; }
-    teardown();
-    document.title = doc.title;
-    for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]']) { const a = $(sel), b = doc.querySelector(sel); if (a && b) a.replaceWith(b.cloneNode(true)); }
-    $('#main').replaceWith(document.adoptNode(next));
-    $$('.nav a[href], #menu a[href]').forEach((a) => { key(new URL(a.href).pathname) === key(url.pathname) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-    if (push) history.pushState({ bone: 1 }, '', clean(url).href);
-    // Page scripts (checkout) load once, then init themselves.
-    for (const s of doc.querySelectorAll('script[src]')) {
-      const p = new URL(s.getAttribute('src'), url.href).pathname;
-      if (!loadedScripts.has(p)) { loadedScripts.add(p); await new Promise((r) => { const n = document.createElement('script'); n.src = s.getAttribute('src'); n.onload = n.onerror = r; document.body.append(n); }); }
-    }
-    jump(0, false); window.scrollTo(0, 0);
-    nav?.classList.remove('is-hidden', 'is-docked');
-    // The new page sets itself up under the cover (at most 1.2 s), then its intro plays as the cover leaves.
-    let open; const gate = new Promise((r) => (open = r));
-    try { initPage(gate, true); } catch (err) { console.error(err); }
-    if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
-    $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
-    if (c) { gsap.to(c.children, { yPercent: -100, duration: .65, ease: 'expo.inOut', stagger: .035, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 60); }
-    else open();
+    // Whatever goes wrong while the new page is put in place (a browser quirk, a script error), the visitor never
+    // stays behind the cover: the page is loaded the ordinary way instead.
+    try {
+      const doc = new DOMParser().parseFromString(text, 'text/html'), next = doc.getElementById('main');
+      if (!next) { busy = false; location.href = url.href; return; }
+      teardown();
+      document.title = doc.title;
+      for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:title"]', 'meta[property="og:description"]']) { const a = $(sel), b = doc.querySelector(sel); if (a && b) a.replaceWith(b.cloneNode(true)); }
+      $('#main').replaceWith(document.adoptNode(next));
+      $$('.nav a[href], #menu a[href]').forEach((a) => { key(new URL(a.href).pathname) === key(url.pathname) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+      if (push) history.pushState({ bone: 1 }, '', clean(url).href);
+      // Page scripts (checkout) load once, then init themselves.
+      for (const s of doc.querySelectorAll('script[src]')) {
+        const p = new URL(s.getAttribute('src'), url.href).pathname;
+        if (!loadedScripts.has(p)) { loadedScripts.add(p); await new Promise((r) => { const n = document.createElement('script'); n.src = s.getAttribute('src'); n.onload = n.onerror = r; document.body.append(n); }); }
+      }
+      jump(0, false); window.scrollTo(0, 0);
+      nav?.classList.remove('is-hidden', 'is-docked');
+      // The new page sets itself up under the cover (at most 1.2 s), then its intro plays as the cover leaves.
+      let open; const gate = new Promise((r) => (open = r));
+      try { initPage(gate, true); } catch (err) { console.error(err); }
+      if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
+      $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
+      if (c) { gsap.to(c.children, { yPercent: -100, duration: .65, ease: 'expo.inOut', stagger: .035, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 60); }
+      else open();
+    } catch (err) { console.error(err); c?.remove(); busy = false; location.href = url.href; return; }
     busy = false;
   }
 

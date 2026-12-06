@@ -113,7 +113,7 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .nav-side { display: flex; gap: 2px; }
 .nav-side.end { justify-content: flex-end; }
 .nav-link { white-space: nowrap; position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 999px; font-size: .875rem; font-weight: 500; overflow: hidden; }
-.nav-link .roll { position: relative; display: grid; overflow: hidden; height: 1.2em; line-height: 1.2em; }
+.nav-link .roll { position: relative; display: grid; overflow: hidden; height: 1.45em; line-height: 1.45em; } /* room for descenders (g, y) in every browser */
 .nav-link .roll span { transition: transform .45s var(--ease); }
 .nav-link .roll span + span { position: absolute; left: 0; top: 0; transform: translateY(110%); }
 .nav-link:hover .roll span:first-child { transform: translateY(-110%); }
@@ -1019,3 +1019,5 @@ img.op-turn-front, img.op-turn-back { object-position: 50% 50%; }
 .zoom-stats dt { margin-top: 10px; font-size: clamp(.9rem, 1.1vw, 1.05rem); color: rgb(255 255 255 / .78); max-width: 32ch; }
 @media (max-width: 760px) { .zoom-stats dt { font-size: .8rem; } }
 img.op-trust { object-position: 72% 30%; }
+img.op-spec-one, img.op-spec-arm { object-position: 50% 50%; }
+img.op-spec-mini { object-position: 50% 100%; }
