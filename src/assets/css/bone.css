@@ -724,7 +724,7 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .chip-sheet .c-pins { left: calc(var(--tl) + 30px); }
 .chip-sheet .c-pins i { height: 16px; }
 .chip-sheet .sheet-in img { border-radius: 16px; outline: 1px solid rgb(255 255 255 / .1); outline-offset: -1px; }
-.sheet-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-top: clamp(14px, 2vw, 26px); }
 .chip-sheet .c-spec { position: static; }
 /* Everything after the hero slides over it while it is pinned (also when GSAP has wrapped it in a pin spacer), so
    every following section is opaque and above it: no gap where the sunk hero could show through. */
