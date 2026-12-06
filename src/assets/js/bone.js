@@ -485,18 +485,23 @@
         aim.dx = pin.clientWidth / 2 - (word.offsetLeft + aim.x); aim.dy = pin.clientHeight / 2 - (word.offsetTop + aim.y);
         // the counter's own size, read from the drawn glyph: the zoom must end with the hole wider than the screen
         const F = 400, cv = document.createElement('canvas'), c2 = cv.getContext('2d', { willReadFrequently: true }); cv.width = F * 1.4; cv.height = F * 1.4;
-        c2.font = `${cs.fontStyle} ${cs.fontWeight} ${F}px ${cs.fontFamily}`; c2.textBaseline = 'middle'; c2.fillText('O', F * .2, F * .7);
+        c2.font = `${cs.fontStyle} ${cs.fontWeight} ${F}px ${cs.fontFamily}`; c2.textBaseline = 'alphabetic'; c2.fillText('O', F * .2, F * 1.1); const mm = c2.measureText('O');
         const d = c2.getImageData(0, 0, cv.width, cv.height).data, ink = (x, y) => d[(y * cv.width + x) * 4 + 3] > 128;
-        let x0 = 0, x1 = 0, y0 = 0, y1 = 0, mx = 0, my = Math.round(F * .7);
+        let x0 = 0, x1 = 0, mx = 0, my = Math.round(F * 1.1 - (mm.actualBoundingBoxAscent - mm.actualBoundingBoxDescent) / 2);
         for (let x = 0; x < cv.width; x++) if (ink(x, my)) { if (!x0) x0 = x; x1 = x; }
         mx = Math.round((x0 + x1) / 2); let a = mx, b = mx; while (a > 0 && !ink(a, my)) a--; while (b < cv.width && !ink(b, my)) b++;
         let c = my, e = my; while (c > 0 && !ink(mx, c)) c--; while (e < cv.height && !ink(mx, e)) e++;
         const k = parseFloat(cs.fontSize) / F, hw = Math.max(1, (b - a) * k), hh = Math.max(1, (e - c) * k);
+        // the counter's centre from the same scan, relative to where the glyph starts (x) and to its baseline (y)
+        aim.x = o.offsetLeft + ((a + b) / 2 - F * .2) * k; aim.y = base - (F * 1.1 - (c + e) / 2) * k;
+        aim.dx = pin.clientWidth / 2 - (word.offsetLeft + aim.x); aim.dy = pin.clientHeight / 2 - (word.offsetTop + aim.y);
         aim.s = Math.hypot(pin.clientWidth / hw, pin.clientHeight / hh) * 1.08; // the counter, an ellipse, covers the corners too
         gsap.set(word, { transformOrigin: `${aim.x}px ${aim.y}px` }); };
       origin(); document.fonts?.ready.then(() => { origin(); ScrollTrigger.refresh(); }); on(window, 'resize', origin);
       gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } })
-        .to(word, { scale: () => aim.s, x: () => aim.dx, y: () => aim.dy, ease: 'power2.in', duration: .8 })
+        // first the O slides to the middle, then it grows around its own centre, so the ring stays even
+        .to(word, { x: () => aim.dx, y: () => aim.dy, ease: 'power2.inOut', duration: .22 }, 0)
+        .to(word, { scale: () => aim.s, ease: 'power2.in', duration: .8 }, 0)
         .to(under, { opacity: 1, ease: 'none', duration: .3 }, .5)
         .to(word, { opacity: 0, ease: 'none', duration: .14 }, .66)
         .from($('img', under), { scale: 1.3, ease: 'none', duration: .5 }, .5);
@@ -507,6 +512,8 @@
     // Robot index: a photo follows the pointer.
     const card = $('[data-follow-card]', main);
     if (card && fine && !reduce) {
+      // the card lives on the body while this page is open, so no section edge can clip it
+      document.body.append(card); cleanups.push(() => card.remove());
       const im = $('img', card), xTo = gsap.quickTo(card, 'x', { duration: .6, ease: 'power3' }), yTo = gsap.quickTo(card, 'y', { duration: .6, ease: 'power3' });
       // Scrolling moves the rows under a still pointer without a pointerleave, so after every scroll we look again
       // at what is really under the pointer, and hide the photo unless it is a row.

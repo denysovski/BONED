@@ -59,8 +59,8 @@ export const home = () => ({
     <h2 class="vh" id="h-turn">BONE One, front and back</h2>
     <div class="turn-stage" data-turn-stage>
       <div class="turn-layer" aria-hidden="true"></div><div class="turn-layer l2" aria-hidden="true"></div>
-      <div class="turn-card">${img('chest', { w: 900, ratio: 3 / 4, sizes: '(max-width: 760px) 70vw, 460px' })}</div>
-      <div class="turn-card back">${img('stand', { w: 900, ratio: 3 / 4, sizes: '(max-width: 760px) 70vw, 460px' })}</div>
+      <div class="turn-card">${img('turn-front', { w: 900, ratio: 3 / 4, sizes: '(max-width: 760px) 70vw, 460px' })}<div class="tc-over"><p class="tc-k">BONE One, front</p><p class="tc-h">Built like a person</p><dl class="tc-stats"><div><dd>34<small></small></dd><dt>Joints</dt></div><div><dd>11<small></small></dd><dt>Per hand</dt></div><div><dd>1.2<small>m/s</small></dd><dt>Walking</dt></div></dl></div></div>
+      <div class="turn-card back">${img('turn-back', { w: 900, ratio: 3 / 4, sizes: '(max-width: 760px) 70vw, 460px' })}<div class="tc-over"><p class="tc-k">BONE One, at work</p><p class="tc-h">Learns your home</p><dl class="tc-stats"><div><dd>1<small>day</small></dd><dt>To map it</dt></div><div><dd>6<small></small></dd><dt>Depth cameras</dt></div><div><dd>0<small></small></dd><dt>Cloud uploads</dt></div></dl></div></div>
     </div>
     <p class="callout" data-callout data-x="-78" data-y="-30"><b>34</b><span>degrees of freedom</span></p>
     <p class="callout" data-callout data-x="40" data-y="-18"><b>6</b><span>depth cameras</span></p>

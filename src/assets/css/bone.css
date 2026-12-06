@@ -288,6 +288,16 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .turn-stage { position: relative; width: min(40vw, 460px); aspect-ratio: 3 / 4; transform-style: preserve-3d; }
 .turn-card { position: absolute; inset: 0; border-radius: var(--r-lg); overflow: hidden; backface-visibility: hidden; background: var(--carbon); box-shadow: 0 40px 80px rgb(0 0 0 / .5); }
 .turn-card img { width: 100%; height: 100%; object-fit: cover; }
+/* Figures printed on each face of the turning card, over a dark wash so they read on any photo. */
+.tc-over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 2vw, 26px); color: #fff;
+  background: linear-gradient(rgb(0 0 0 / .55), transparent 30%, transparent 48%, rgb(0 0 0 / .85)); }
+.tc-k { margin: 0; font-size: .75rem; letter-spacing: .02em; color: rgb(255 255 255 / .8); }
+.tc-h { margin: 6px 0 0; font-size: clamp(1.3rem, 1.8vw, 1.75rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.05; order: -1; }
+.tc-over > .tc-k { order: -2; }
+.tc-stats { margin: auto 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid rgb(255 255 255 / .25); padding-top: 14px; }
+.tc-stats dd { margin: 0; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.tc-stats dd small { font-size: .75rem; margin-left: .2em; color: rgb(255 255 255 / .8); letter-spacing: 0; }
+.tc-stats dt { margin-top: 6px; font-size: .75rem; color: rgb(255 255 255 / .8); }
 .turn-card.back { transform: rotateY(180deg); }
 .turn-layer { position: absolute; inset: -6%; border: 1px solid var(--line); border-radius: var(--r-lg); transform: translateZ(-120px); pointer-events: none; }
 .turn-layer.l2 { inset: -14%; transform: translateZ(-240px); border-color: rgb(255 255 255 / .06); }
@@ -993,3 +1003,4 @@ img.op-profile { object-position: 48% 40%; }
 .models-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .models-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .models-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(10 10 10 / .2) 20%, rgb(10 10 10 / .3) 70%, var(--night)); }
+img.op-turn-front, img.op-turn-back { object-position: 50% 50%; }
