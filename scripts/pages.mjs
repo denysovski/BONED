@@ -368,13 +368,14 @@ export const technology = () => ({
     </div>
   </div>
 </section>
-<section class="ready" data-theme="dark" aria-labelledby="h-ready" data-ready>
-  <div class="wrap">
+<section class="ready" data-theme="dark" aria-labelledby="h-ready" data-ready data-sink>
+  <div class="wrap" data-sink-in>
     <h2 class="ready-t" id="h-ready">${'Ready to be taken <em>care</em> of?'.split(' ').map((w) => `<span class="rw"><span>${w}</span></span>`).join(' ')}</h2>
     <p class="ready-a">${chip('See the robots', 'robots.html', 'red')}</p>
   </div>
+  <div class="sink-shade" aria-hidden="true"></div>
 </section>
-<section class="sec" data-theme="dark" aria-labelledby="h-learn">
+<section class="sec over" data-theme="dark" aria-labelledby="h-learn">
   <div class="wrap grid">
     <div class="learn-head"><h2 class="h-2" id="h-learn" data-rise>${lines('It learns by', 'watching you')}</h2>
       <figure class="learn-pic">${img('joint', { w: 640, ratio: 4 / 3, sizes: '320px' })}<figcaption>Shown once, practised overnight.</figcaption></figure></div>

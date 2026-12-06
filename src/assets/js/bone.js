@@ -136,7 +136,7 @@
       if (!n1 || !n2) { const n = n1 || n2; return [q[0] + n[0] * d, q[1] + n[1] * d]; }
       const m = [n1[0] + n2[0], n1[1] + n2[1]], L = Math.hypot(...m), k = d / ((m[0] / L) * n1[0] + (m[1] / L) * n1[1]);
       return [q[0] + m[0] / L * k, q[1] + m[1] / L * k]; });
-    const bundle = { 0: [-9, 9], 3: [-10, 10], 4: [-9, 9] }, ends = [];
+    const bundle = { 0: [-9, 9], 4: [-9, 9] }, ends = []; // the drop from the junction stays single, so it leaves the line above cleanly
     const els = runs.flatMap((pts, i) => [pts, ...(bundle[i] || []).map((d) => off(pts, d))].map((q, k) => {
       const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path(q)); p.setAttribute('class', i === 1 || i === 2 ? 'bus' : k ? 'thin' : '');
       if (k) ends.push(q[0], q[q.length - 1]); svg.append(p); return p; }));
@@ -144,21 +144,15 @@
     const gx = A.l - 70, gy = A.b + 40, vias = [];
     for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) vias.push([gx + b * 16, gy + a * 16]);
         const dot = (x, y, cls) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', x); e.setAttribute('cy', y); e.setAttribute('r', cls.includes('sm') ? 2.6 : cls.startsWith('via') ? 5 : 4.5); e.setAttribute('class', cls); svg.append(e); return e; };
-      const pads = runs.flatMap((pts, i) => (i === 3 ? [pts[pts.length - 1]] : [pts[0], ...(i === 1 || i === 2 ? [] : [pts[pts.length - 1]])])).map(([x, y]) => dot(x, y, 'pad'));
-      pads.push(dot(xJ, yJ, 'via red'));
-    ends.forEach(([x, y]) => pads.push(dot(x, y, 'pad sm')));
-    vias.forEach(([x, y]) => pads.push(dot(x, y, 'via sm')));
+      const pads = []; // no dots: the traces alone
       els.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
       return { els, pads };
     };
     let tl;
     const build = () => { tl?.scrollTrigger?.kill(); tl?.kill(); const g = draw(); if (!g || !g.els.length) return;
       if (reduce) { g.els.forEach((p) => (p.style.strokeDashoffset = 0)); return; }
-      gsap.set(g.pads, { opacity: 0 });
       tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top top', end: () => `+=${Math.max(300, box.offsetHeight * .45)}`, scrub: .8 } })
-        .to(g.pads.slice(0, 5), { opacity: 1, duration: .2, stagger: .03, ease: 'none' }, 0)
-        .to(g.els, { strokeDashoffset: 0, duration: 1, ease: 'none', stagger: .06 }, .05)
-        .to(g.pads.slice(5), { opacity: 1, duration: .2, stagger: .04, ease: 'none' }, '>-0.2');
+        .to(g.els, { strokeDashoffset: 0, duration: 1, ease: 'none', stagger: .06 }, .05);
     };
     build();
     let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 200); }).observe(box);
@@ -627,6 +621,11 @@
       gsap.to(rnav, { x: () => stage.getBoundingClientRect().left + GAP - rnav.getBoundingClientRect().left + gsap.getProperty(rnav, 'x'), '--rr': () => rad() + 'px', duration: .8, ease: 'expo.inOut',
         scrollTrigger: { trigger: stage, start: () => `top ${parseFloat(getComputedStyle(rnav.parentElement).top) + parseFloat(getComputedStyle(rnav.parentElement).paddingTop || 0) - GAP}px`, toggleActions: 'play none none reverse', invalidateOnRefresh: true, refreshPriority: -1 } });
     }
+    // Ready to be taken care of stays put and sinks back while the next section slides up over it, like the home hero.
+    $$('[data-sink]', main).forEach((sec) => { if (reduce) return;
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'bottom bottom', end: 'bottom top', scrub: true, pin: true, pinSpacing: false } })
+        .to($('[data-sink-in]', sec), { scale: .86, yPercent: 4, ease: 'none' }, 0)
+        .to($('.sink-shade', sec), { opacity: .75, ease: 'none' }, 0); });
     // Ready to be taken care of: words rise out of a blur as the section scrolls in.
     const ready = $('[data-ready]', main);
     if (ready && !reduce) gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: 'blur(18px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: .08, ease: 'power2.out',

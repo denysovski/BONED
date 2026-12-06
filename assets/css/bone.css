@@ -910,7 +910,9 @@ img.op-card-one { object-position: 50% 20%; } img.op-card-arm { object-position:
 
 
 /* Ready to be taken care of: words rise out of a blur. */
-.ready { padding-block: clamp(120px, 18vw, 260px); text-align: center; }
+.ready { position: relative; padding-block: clamp(120px, 18vw, 260px); text-align: center; }
+.ready [data-sink-in] { transform-origin: 50% 30%; will-change: transform; }
+.sink-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .ready-t { margin: 0 auto; max-width: 14ch; font-size: clamp(3rem, 9vw, 9.5rem); font-weight: 500; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
 .ready-t .rw { display: inline-block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
 .ready-t .rw > span { display: inline-block; }
