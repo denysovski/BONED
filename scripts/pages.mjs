@@ -107,7 +107,7 @@ export const home = () => ({
     <div class="sec-head"><h2 class="h-2" id="h-models">Three robots</h2><p class="lead">One system for the whole home. Each works alone, and together they share one map.</p></div>
     <div class="models">
       ${ROBOTS.map((r) => `<article class="model">
-        <div class="model-top"><h3 class="model-name"><a class="stretched" href="robots.html#${r.slug}">${esc(r.name)}</a></h3><p class="model-tags"><span>${esc(r.kind)}</span><span>${esc(r.build[0][1])}</span></p></div>
+        <div class="model-top"><h3 class="model-name"><a class="stretched" href="robots.html#${r.slug}">${esc(r.name)}</a> <span class="model-k">${({ one: 'Humanoid', arm: 'Prototype', mini: 'Companion' })[r.slug]}</span></h3></div>
         <div class="model-pic">${img(r.hero, { w: 900, ratio: 16 / 10, sizes: '(max-width: 760px) 100vw, 50vw' })}</div>
         <div class="model-foot"><dl>${r.stats.slice(0, 3).map(([n, u, l]) => `<div><dd>${esc(n)}<small>${esc(u)}</small></dd><dt>${esc(l)}</dt></div>`).join('')}</dl><span class="model-go" aria-hidden="true">${arrow}</span></div>
       </article>`).join('\n      ')}

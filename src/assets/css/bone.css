@@ -763,9 +763,9 @@ dialog.chip-sheet { --tl: 36px; --br: 36px; --tr: 14px; --bl: 14px; border-radiu
 .model:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
 .model-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
 .model-name { margin: 0; font-size: var(--t-3); font-weight: 500; letter-spacing: -.03em; line-height: .95; text-transform: uppercase; }
+.model-name { display: flex; align-items: baseline; gap: .5em; }
+.model-k { font-size: .32em; font-weight: 500; letter-spacing: .02em; color: var(--ink-dim); }
 .model-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.model-tags { margin: 0; display: grid; gap: 4px; justify-items: end; }
-.model-tags span { font: 500 .75rem/1 var(--font); padding: 6px 9px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-dim); }
 .model-pic { position: relative; border-radius: 12px; overflow: hidden; background: #000; min-height: 200px; }
 .model-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.85); transition: filter .6s var(--ease); }
 .model:hover .model-pic img { filter: brightness(1); }
