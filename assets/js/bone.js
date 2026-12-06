@@ -512,7 +512,9 @@
       // at what is really under the pointer, and hide the photo unless it is a row.
       let px = -1, py = -1, cur = null;
       const hide = () => { cur = null; gsap.to(card, { opacity: 0, scale: .85, rotation: 0, duration: .4, overwrite: 'auto' }); };
-      const show = (a) => { if (cur === a) return; cur = a; im.src = a.dataset.follow; gsap.to(card, { opacity: 1, scale: 1, rotation: -3, duration: .5, overwrite: 'auto' }); };
+      // every row tilts its photo its own way, so moving between rows swings the card
+      const TILT = [-14, 5, -19], rows = $$('[data-follow]', main);
+      const show = (a) => { if (cur === a) return; cur = a; im.src = a.dataset.follow; gsap.to(card, { opacity: 1, scale: 1, rotation: TILT[rows.indexOf(a) % TILT.length], duration: .7, ease: 'back.out(1.6)', overwrite: 'auto' }); };
       $$('[data-follow]', main).forEach((a) => {
         a.addEventListener('pointerenter', (e) => { px = e.clientX; py = e.clientY; xTo(px + 40); yTo(py); show(a); });
         a.addEventListener('pointerleave', hide);
