@@ -39,7 +39,7 @@ export const plus = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><
 export const cross = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const chip = (label, href, cls = '') => `<a class="btn chip ${cls}" href="${href}">${label}<i>${arrow}</i></a>`;
 
-const NAV_L = [['robots.html', 'Robots'], ['technology.html', 'Technology']];
+const NAV_L = [['technology.html', 'Technology']];
 const NAV_R = [['company.html', 'Company']];
 const roll = (t) => `<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
 
@@ -48,10 +48,10 @@ export function nav(current) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <nav class="nav-bar" aria-label="Main">
-    <div class="nav-side">${NAV_L.map(link).join('')}</div>
+    <div class="nav-side"><a class="nav-cta" href="robots.html"${current === 'robots.html' ? ' aria-current="page"' : ''}>See the robots</a>${NAV_L.map(link).join('')}</div>
     <a class="nav-logo" href="index.html" aria-label="BONE, home">${mark('', '')}</a>
     <div class="nav-side end">${NAV_R.map(link).join('')}
-      <a class="nav-cta" href="robots.html"${current === 'robots.html' ? ' aria-current="page"' : ''}>See the robots</a>
+      <a class="nav-cta only-narrow" href="robots.html" tabindex="-1" aria-hidden="true">See the robots</a>
       <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
     </div>
   </nav>

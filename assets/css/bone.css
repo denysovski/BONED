@@ -124,6 +124,8 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .nav-cta { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border-radius: 999px; background: var(--red-strong); color: #fff; font-size: .875rem; font-weight: 500; transition: transform .18s var(--ease), background-color .2s; }
 .nav-cta:hover { background: #b80606; }
 .nav-cta:active { transform: scale(.97); }
+.nav-cta.only-narrow { display: none; }
+.nav-side:first-child { align-items: center; gap: 6px; }
 .nav-cta .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: #fff; color: var(--red-strong); font: 600 .7rem/20px var(--font); text-align: center; }
 .nav-cta .count:empty { display: none; }
 .nav-menu-btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font-size: .875rem; font-weight: 500; }
@@ -133,7 +135,7 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .nav-menu-btn[aria-expanded="true"] i::after { transform: translateY(-2.75px) rotate(-45deg); }
 .nav-menu-btn:hover, .nav-link:hover { background: rgb(127 127 127 / .14); }
 .only-wide { display: inline-flex; }
-@media (max-width: 860px) { .only-wide { display: none; } .nav-bar { grid-template-columns: auto 1fr auto; } .nav-logo { justify-content: start; } .nav-side:first-child { display: none; } }
+@media (max-width: 860px) { .nav-cta.only-narrow { display: inline-flex; } .only-wide { display: none; } .nav-bar { grid-template-columns: auto 1fr auto; } .nav-logo { justify-content: start; } .nav-side:first-child { display: none; } }
 
 /* Full-screen menu, red like the VOLT system screen */
 .menu { position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--red-strong); color: #fff; display: grid; visibility: hidden;
@@ -893,7 +895,7 @@ img.op-card-one { object-position: 50% 20%; } img.op-card-arm { object-position:
 @media (hover: none) { .rb-stage::after, .rb-stage-cap > * { opacity: 1; transform: none; } .rb-stage { aspect-ratio: 4 / 5; } }
 .rb-stage img, .rb-spec-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rb-spec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); margin-top: clamp(48px, 7vw, 110px); align-items: start; }
-.rb-spec-pic { position: sticky; top: 160px; border-radius: clamp(20px, 2.4vw, 32px); overflow: hidden; aspect-ratio: 4 / 5; background: #000; }
+.rb-spec-pic { position: sticky; top: 70px; /* the jump bar (sticky at 84px) sits 14px inside its top left corner */ border-radius: clamp(20px, 2.4vw, 32px); overflow: hidden; aspect-ratio: 4 / 5; background: #000; }
 .rb-spec-text { display: grid; gap: clamp(28px, 3.5vw, 48px); }
 .rb-spec-text > .h-2 { text-transform: none; letter-spacing: -.035em; }
 .rb-big { display: flex; gap: clamp(28px, 5vw, 72px); }
