@@ -869,10 +869,14 @@
       if (ims.length) gsap.fromTo(ims, { scale: 1.25, transition: 'none' }, { scale: 1, duration: 1.8, stagger: .1, ease: 'expo.out', clearProps: 'transform,transition' });
     });
     batch(RV.frame, (b) => b.forEach((el, i) => {
-      const r = radius(el);
-      play([el], { opacity: 1, clipPath: `inset(12% 9% 12% 9% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.4, delay: i * .1, ease: 'expo.inOut' });
-      const im = el.matches('.bento .big') && $('img', el);
-      if (im) gsap.fromTo(im, { scale: 1.3, transition: 'none' }, { scale: 1, duration: 2, delay: i * .1, ease: 'expo.out', clearProps: 'transform,transition' });
+      const r = radius(el), im = el.matches('.bento .big') && $('img', el);
+      // The frame opens and the photo settles as one move: same length, same curve, and only once the photo is
+      // decoded, so a lazy picture never pops in halfway or races ahead of its frame.
+      const run = () => {
+        play([el], { opacity: 1, clipPath: `inset(10% 7% 10% 7% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.5, delay: i * .1, ease: 'power3.inOut' });
+        if (im) gsap.fromTo(im, { scale: 1.14, opacity: 0, transition: 'none' }, { scale: 1, opacity: 1, duration: 1.5, delay: i * .1, ease: 'power3.inOut', clearProps: 'transform,transition,opacity' });
+      };
+      if (im && !im.complete) { gsap.set(el, { clipPath: `inset(10% 7% 10% 7% round ${r})` }); im.loading = 'eager'; Promise.race([im.decode?.().catch(() => 0), wait(900)]).then(run); } else run();
     }), 'top 92%');
     batch(RV.line, (b) => {
       play(b, { opacity: 1, clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, stagger: .12, ease: 'expo.inOut' });
