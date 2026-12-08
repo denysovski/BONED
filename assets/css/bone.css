@@ -124,8 +124,10 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 /* The logo grows to 1.1 on hover and eases back on leave. It is drawn at the large size and shown at 1/1.1,
    so scaling up never stretches a smaller picture: crisp at rest and at full size. Mouse and trackpad only. */
 @media (hover: hover) and (pointer: fine) {
-  .nav-logo .mark { width: 30.8px; height: 30.8px; margin: -1.4px; transform: scale(.90909); transform-origin: 50% 50%; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-  .nav-logo:hover .mark, .nav-logo:focus-visible .mark { transform: scale(1); }
+  /* whole-pixel box (32 px shown at 28 px), on its own GPU layer: the browser scales a finished picture
+     instead of redrawing the vector on every frame, so the growth is smooth and never snaps to the pixel grid */
+  .nav-logo .mark { width: 32px; height: 32px; max-width: none; margin: -2px; transform: translateZ(0) scale(.875); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .nav-logo:hover .mark, .nav-logo:focus-visible .mark { transform: translateZ(0) scale(.9625); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-logo .mark { transition: none; } }
 .nav-cta { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border-radius: 999px; background: var(--red-strong); color: #fff; font-size: .875rem; font-weight: 500; transition: transform .18s var(--ease), background-color .2s; }
