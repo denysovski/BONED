@@ -164,8 +164,11 @@
   // the frame is redrawn once into a block-sized copy (photo as shown, text with its own font, buttons and mark),
   // a coarse grid holds heat and flow per cell, and hot cells are painted as one flat block taken against the flow.
   // The loop runs only while something moves. Off on touch, small screens and reduced motion.
-  function pixelHover(stage) {
-    const img = $('.hero-robot img', stage);
+  // The same effect runs on each robot card of the home page ("Three robots"): there the photo fills the card
+  // (cover, centred), a dark wash sits at the top and the bottom, and the "See more" button stays out of it.
+  function pixelHover(stage, o = {}) {
+    const { pic = '.hero-robot img', posY = .2, wash = 'left', keepSel = '.hero-actions .btn' } = o;
+    const img = $(pic, stage);
     if (!img || reduce || !fine || !matchMedia('(min-width: 861px)').matches) return;
     const cv = document.createElement('canvas'); cv.className = 'px-hover'; cv.setAttribute('aria-hidden', 'true'); stage.append(cv);
     const ctx = cv.getContext('2d'), full = document.createElement('canvas'), fctx = full.getContext('2d'), low = document.createElement('canvas'), lctx = low.getContext('2d');
@@ -181,10 +184,12 @@
       full.width = W; full.height = H; const f = fctx; f.fillStyle = '#000'; f.fillRect(0, 0, W, H);
       // the photo, as the browser shows it (object-fit: cover at 50% 20%), with its fade on the left
       const p = rel(img), iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(p.w / iw, p.h / ih), dw = iw * k, dh = ih * k;
-      f.save(); f.beginPath(); f.rect(p.x, p.y, p.w, p.h); f.clip(); f.drawImage(img, p.x + (p.w - dw) * .5, p.y + (p.h - dh) * .2, dw, dh);
-      const g = f.createLinearGradient(p.x, 0, p.x + p.w * .14, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); f.fillStyle = g; f.fillRect(p.x, p.y, p.w * .14, p.h); f.restore();
+      f.save(); f.beginPath(); f.rect(p.x, p.y, p.w, p.h); f.clip(); f.filter = getComputedStyle(img).filter !== 'none' ? getComputedStyle(img).filter : 'none'; const opos = getComputedStyle(img).objectPosition.split(' ').map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : null)); f.drawImage(img, p.x + (p.w - dw) * (opos[0] ?? .5), p.y + (p.h - dh) * (wash === 'left' ? posY : opos[1] ?? posY), dw, dh); f.filter = 'none';
+      if (wash === 'left') { const g = f.createLinearGradient(p.x, 0, p.x + p.w * .14, 0); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); f.fillStyle = g; f.fillRect(p.x, p.y, p.w * .14, p.h); }
+      else { const g = f.createLinearGradient(0, p.y, 0, p.y + p.h); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.26, 'rgba(0,0,0,0)'); g.addColorStop(.52, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); f.fillStyle = g; f.fillRect(p.x, p.y, p.w, p.h); }
+      f.restore();
       // buttons stay out of the effect: their cells are never heated
-      keep = $$('.hero-actions .btn', stage).map((el) => { const r = rel(el); return [Math.floor(r.x / B), Math.floor(r.y / B), Math.ceil((r.x + r.w) / B), Math.ceil((r.y + r.h) / B)]; });
+      keep = $$(keepSel, stage).map((el) => { const r = rel(el); return [Math.floor(r.x / B), Math.floor(r.y / B), Math.ceil((r.x + r.w) / B), Math.ceil((r.y + r.h) / B)]; });
       $$('.btn', stage).forEach((el) => { const r = rel(el), cs = getComputedStyle(el); f.fillStyle = cs.backgroundColor; if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') pill(f, r.x, r.y, r.w, r.h, r.h / 2);
         else { f.strokeStyle = 'rgba(255,255,255,.35)'; f.beginPath(); f.roundRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1, r.h / 2); f.stroke(); }
         const i = $('i', el); if (i) { const q = rel(i); f.fillStyle = getComputedStyle(i).backgroundColor; pill(f, q.x, q.y, q.w, q.h, q.h / 2); } });
@@ -470,6 +475,7 @@
         .to(stage, { scale: .86, yPercent: 4, ease: 'none' }, 0)
         .to(shade, { opacity: .75, ease: 'none' }, 0);
       pixelHover(stage);
+      $$('.model', main).forEach((card) => pixelHover(card, { pic: '.model-pic img', posY: .5, wash: 'card', keepSel: '.model-go' }));
     });
 
     task(() => {
