@@ -1,7 +1,6 @@
 // Shared pieces for the BONE build: images, logo mark, icons, head, navigation, menu, footer.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { net } from './circuit.mjs';
 const ver = (f) => createHash('sha1').update(readFileSync(new URL('../src/assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 
 const IMAGES = JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8'));
@@ -111,6 +110,34 @@ export function footer() {
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 }
 
+// First-visit loader: a tuning dial of years, like a radio. The wheel turns from 2020 to 2048 and the display counts
+// along with it. One SVG wheel turned with a CSS transform, so it stays smooth on phones.
+const DIAL = { r: 560, from: 1996, to: 2072, step: 4 }; // step: degrees per year
+function loaderMarkup() {
+  const { r, from, to, step } = DIAL, ticks = [], labels = [], dots = [];
+  for (let y = from; y <= to; y++) for (let k = 0; k < 5; k++) {
+    if (y === to && k) break;
+    const a = -((y - 2020) * step + k * step / 5) * Math.PI / 180, major = !k, len = major ? 34 : 16, r0 = r - len;
+    ticks.push(`<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * r).toFixed(1)}" y2="${(Math.sin(a) * r).toFixed(1)}"${major ? ' class="mj"' : ''}/>`);
+    if (major && y % 2 === 0) { const rl = r - 74, deg = -(y - 2020) * step; labels.push(`<text x="${rl}" y="0" transform="rotate(${deg})" dy=".35em">${y}</text>`); }
+  }
+  for (let d = -150; d <= 150; d += 1.2) { const a = d * Math.PI / 180, rr = r + 46; dots.push(`<circle cx="${(Math.cos(a) * rr).toFixed(1)}" cy="${(Math.sin(a) * rr).toFixed(1)}" r="${d % 6 ? 1.1 : 1.8}"/>`); }
+  const box = 2 * (r + 60);
+  return `<div class="loader" data-loader aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-dial ld-dots" data-ld-dots><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}">${dots.join('')}</svg></div>
+    <div class="ld-dial" data-ld-wheel><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}"><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></svg></div>
+    <div class="ld-pointer"><span class="ld-win"><i></i></span><span class="ld-tag">Year</span></div>
+    <div class="ld-display">
+      <p class="ld-title">Future is Now<sup>(Robots)</sup></p>
+      <p class="ld-pill"><span class="ld-dim" data-ld-dim>20</span><span data-ld-year>20</span></p>
+      <p class="ld-unit">Year</p>
+    </div>
+    <div class="ld-top"><svg class="ld-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="ld-ring-on" cx="10" cy="10" r="8" pathLength="1"/></svg><span data-ld-time>00:00</span></div>
+  </div>
+</div>`;
+}
+
 export function page({ file, title, description, body, theme = 'dark', scripts = [], loader = false, schema = '', image = 'chest' }) {
   const t = title ? `${title} | BONE` : 'BONE: robots that live quietly at home';
   return `<!doctype html>
@@ -142,21 +169,7 @@ ${schema ? `<script type="application/ld+json">${schema}</script>` : ''}
 ${scripts.map((s) => `<script src="assets/js/${s}?v=${ver('js/' + s)}" defer></script>`).join('\n')}
 </head>
 <body id="top">
-${loader ? `<div class="loader" data-loader aria-hidden="true">
-  <div class="l-bg"></div>
-  <svg class="l-net" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-    <g class="l-wires">${net().map((n) => `<path d="${n.d}"/>`).join('')}</g>
-    <g class="l-pulse">${net().map((n, i) => `<path d="${n.d}" pathLength="1" style="--i:${i}"/>`).join('')}</g>
-    <g class="l-pads">${net().map((n) => `<circle cx="${n.end[0]}" cy="${n.end[1]}" r="3.5"/>`).join('')}</g>
-  </svg>
-  <div class="l-core">
-    <span class="l-halo"></span>
-    <span class="l-spin"></span>
-    <svg class="l-ring" viewBox="0 0 120 120"><circle class="l-track" cx="60" cy="60" r="58"/><circle class="l-prog" cx="60" cy="60" r="58" pathLength="1"/></svg>
-    <div class="l-orb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="l-shine"></span></div>
-  </div>
-  <p class="l-text">Connecting to network</p>
-</div>` : ''}
+${loader ? loaderMarkup() : ''}
 ${nav(file)}
 <main id="main" tabindex="-1">
 ${body}

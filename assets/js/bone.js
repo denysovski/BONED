@@ -34,44 +34,55 @@
   const updateCount = () => { let n = 0; try { n = JSON.parse(localStorage.getItem('bone-reservations') || '[]').length; } catch {} $$('[data-count]').forEach((c) => (c.textContent = n ? String(n) : '')); };
   updateCount(); window.BoneCount = updateCount;
 
-  // Preloader: once per visit, only on a full load of the home page. A glowing orb wired into a circuit board,
-  // "Connecting to network". It waits for what the first screen really needs (the hero photos and the font), never
-  // less than a beat so the orb reads, never more than 3.2 s. The hero starts to rise as the orb opens into the page.
+  // Preloader: only on the very first visit (remembered in localStorage), only on a full load of the home page.
+  // A tuning dial of years: the wheel turns from 2020 to 2048 in about two seconds while the read-out counts along,
+  // with a quiet click on every new year. Then the read-out blurs away and the page, already built underneath, plays
+  // its intro. About three seconds in all; it waits a little longer only if the hero photos are still loading.
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const imgReady = (im, max) => new Promise((r) => {
     if (!im || (im.complete && im.naturalWidth)) return r();
     const t = setTimeout(r, max), f = () => { clearTimeout(t); r(); };
     im.addEventListener('load', f, { once: true }); im.addEventListener('error', f, { once: true });
   });
+  // A short, low click made on the fly: a few milliseconds of filtered noise. Browsers only allow sound after the
+  // visitor has interacted with the site, so on a cold first visit it may stay silent; that is expected.
+  const clicker = () => {
+    let ac = null; try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); } catch { return () => {}; }
+    const len = Math.floor(ac.sampleRate * .018), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const out = ac.createGain(); out.gain.value = .22; out.connect(ac.destination);
+    return (strong) => { if (ac.state !== 'running') return;
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = buf; f.type = 'bandpass'; f.frequency.value = strong ? 1400 : 2400; f.Q.value = 1.4; g.gain.value = strong ? 1 : .55;
+      s.connect(f).connect(g).connect(out); s.start(); };
+  };
   const loader = $('[data-loader]');
   let firstRun = Promise.resolve();
   if (loader) {
-    let seen = false; try { seen = sessionStorage.getItem('bone-seen') === '1'; sessionStorage.setItem('bone-seen', '1'); } catch {}
+    let seen = false; try { seen = localStorage.getItem('bone-visited') === '1'; localStorage.setItem('bone-visited', '1'); } catch {}
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), prog = q('.l-prog'), core = q('.l-core');
-      const crit = $$('.hero img'); let got = 0;
-      // the ring around the orb fills as the hero photos and the font arrive
-      const tick = () => { gsap.to(prog, { strokeDashoffset: 1 - (.12 + .88 * (++got / (crit.length + 1))), duration: .6, ease: 'power3.out', overwrite: true }); };
-      const assets = Promise.all([...crit.map((im) => imgReady(im, 3000).then(tick)), (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick)]);
-      gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .from(core, { scale: .55, opacity: 0, duration: 1.4 })
-        .from(q('.l-net'), { opacity: 0, duration: 1.2, ease: 'power2.out' }, .1)
-        .from(q('.l-text'), { opacity: 0, y: 10, duration: .9 }, .35);
+      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), dots = q('[data-ld-dots]'), yr = q('[data-ld-year]'), ring = q('.ld-ring-on');
+      const now = new Date(); q('[data-ld-time]').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const crit = $$('.hero img');
+      const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
+      const click = clicker(), S = { y: 2020 }; let shown = 2020;
+      const show = () => { const y = Math.round(S.y); gsap.set(wheel, { rotation: (S.y - 2020) * 4 }); gsap.set(dots, { rotation: (S.y - 2020) * 2.4 });
+        if (y !== shown) { shown = y; yr.textContent = String(y).slice(2); click(y % 4 === 0); } };
+      gsap.timeline()
+        .from(q('.ld-in'), { opacity: 0, scale: .985, duration: .45, ease: 'power2.out' })
+        .from([q('.ld-title'), q('.ld-pill'), q('.ld-unit')], { y: 14, opacity: 0, duration: .6, stagger: .06, ease: 'expo.out' }, .1)
+        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show }, .3)
+        .to(ring, { strokeDashoffset: 0, duration: 2.4, ease: 'none' }, .1);
       firstRun = new Promise((done) => {
-        Promise.race([Promise.all([assets, wait(1100)]), wait(3200)]).then(() => {
+        Promise.race([Promise.all([assets, wait(2500)]), wait(4500)]).then(() => {
           const finish = () => { lenis?.start(); done(); };
-          // connected: the ring closes, the orb flares and opens into the page
           gsap.timeline({ onComplete: () => loader.remove() })
-            .to(prog, { strokeDashoffset: 0, duration: .35, ease: 'power2.out', overwrite: true }, 0)
-            .to([q('.l-text'), q('.l-ring'), q('.l-spin')], { opacity: 0, duration: .35, ease: 'power1.out' }, .3)
-            .to(q('.l-net'), { opacity: 0, duration: .5, ease: 'power1.out' }, .3)
-            .to(core, { scale: 1.35, duration: .9, ease: 'expo.in' }, .35)
-            .fromTo(q('.l-orb'), { filter: 'brightness(1)' }, { filter: 'brightness(1.8)', duration: .6, ease: 'power2.in' }, .4)
-            .to(loader, { opacity: 0, duration: .55, ease: 'power2.inOut' }, .85)
-            .add(finish, .95);
-          setTimeout(finish, 1800); setTimeout(() => loader.remove(), 2800); // throttled frames never hold the page
+            .to(q('.ld-in'), { filter: 'blur(16px)', opacity: 0, scale: 1.03, duration: .55, ease: 'power2.in' }, 0)
+            .to(loader, { opacity: 0, duration: .5, ease: 'power2.inOut' }, .3)
+            .add(finish, .4);
+          setTimeout(finish, 1200); setTimeout(() => loader.remove(), 1800); // throttled frames never hold the page
         });
       });
     }
