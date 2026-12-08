@@ -213,7 +213,12 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 /* A fine film grain over the hero frame. */
 .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.hero-foot { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gut); align-items: end; position: relative; z-index: 2; }
+.hero-foot { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gut); align-items: end; position: relative; }
+/* the foot text sits above the robot; the buttons sit above the pixel effect, which runs on behind them blurred */
+.hero-foot > * { position: relative; z-index: 2; }
+.hero-foot > .hero-actions { z-index: 6; }
+.hero-actions .btn, .model-go { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.model-go { position: relative; z-index: 6; }
 .hero-foot p { max-width: 36ch; margin: 0; font-size: var(--t-small); color: var(--ink-dim); }
 .hero-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .hero-stat { position: absolute; z-index: 2; text-align: right; right: clamp(18px, 2.4vw, 36px); top: 34%; }

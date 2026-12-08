@@ -167,14 +167,13 @@
   // The same effect runs on each robot card of the home page ("Three robots"): there the photo fills the card
   // (cover, centred), a dark wash sits at the top and the bottom, and the "See more" button stays out of it.
   function pixelHover(stage, o = {}) {
-    const { pic = '.hero-robot img', posY = .2, wash = 'left', keepSel = '.hero-actions .btn' } = o;
+    const { pic = '.hero-robot img', posY = .2, wash = 'left' } = o;
     const img = $(pic, stage);
     if (!img || reduce || !fine || !matchMedia('(min-width: 861px)').matches) return;
     const cv = document.createElement('canvas'); cv.className = 'px-hover'; cv.setAttribute('aria-hidden', 'true'); stage.append(cv);
     const ctx = cv.getContext('2d'), full = document.createElement('canvas'), fctx = full.getContext('2d'), low = document.createElement('canvas'), lctx = low.getContext('2d');
     const B = 26; let keep = [], W = 0, H = 0, cols = 0, rows = 0, heat, vx, vy, tmp, bit, op, raf = 0, px = null, py = null, ready = false, dirty = true, building = null;
     const rel = (el) => { const s = stage.getBoundingClientRect(), k = stage.offsetWidth / s.width, r = el.getBoundingClientRect(); return { x: (r.left - s.left) * k, y: (r.top - s.top) * k, w: r.width * k, h: r.height * k, k }; };
-    const pill = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
     const build = async () => {
       W = stage.offsetWidth; H = stage.offsetHeight; if (!W || !H || !img.naturalWidth) return;
       const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
@@ -189,17 +188,15 @@
       else { const g = f.createLinearGradient(0, p.y, 0, p.y + p.h); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.26, 'rgba(0,0,0,0)'); g.addColorStop(.52, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); f.fillStyle = g; f.fillRect(p.x, p.y, p.w, p.h); }
       f.restore();
       // buttons stay out of the effect: their cells are never heated
-      keep = $$(keepSel, stage).map((el) => { const r = rel(el); return [Math.floor(r.x / B), Math.floor(r.y / B), Math.ceil((r.x + r.w) / B), Math.ceil((r.y + r.h) / B)]; });
-      $$('.btn', stage).forEach((el) => { const r = rel(el), cs = getComputedStyle(el); f.fillStyle = cs.backgroundColor; if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') pill(f, r.x, r.y, r.w, r.h, r.h / 2);
-        else { f.strokeStyle = 'rgba(255,255,255,.35)'; f.beginPath(); f.roundRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1, r.h / 2); f.stroke(); }
-        const i = $('i', el); if (i) { const q = rel(i); f.fillStyle = getComputedStyle(i).backgroundColor; pill(f, q.x, q.y, q.w, q.h, q.h / 2); } });
+      // buttons are not copied: they sit above the canvas, and the effect runs on behind them, blurred by the button itself
+      keep = [];
       // the logo mark
       const m = $('.hero-mark svg', stage);
       if (m) { const c = m.cloneNode(true), r = rel(m); c.setAttribute('width', r.w); c.setAttribute('height', r.h); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
         $$('path', m).forEach((q, i) => c.querySelectorAll('path')[i].setAttribute('fill', getComputedStyle(q).fill));
         await new Promise((ok) => { const im = new Image(); im.onload = () => { f.drawImage(im, r.x, r.y, r.w, r.h); ok(); }; im.onerror = ok; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.outerHTML); }); }
       // every word of text, in its own font and colour, where it sits
-      const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT, { acceptNode: (t) => t.nodeValue.trim() && !t.parentElement.closest('.btn i, svg, [hidden]') ? 1 : 2 });
+      const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT, { acceptNode: (t) => t.nodeValue.trim() && !t.parentElement.closest('.btn, svg, [hidden]') ? 1 : 2 });
       for (let t; (t = walk.nextNode());) {
         const el = t.parentElement, cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
         f.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; f.fillStyle = cs.color; f.textBaseline = 'alphabetic';
@@ -475,7 +472,7 @@
         .to(stage, { scale: .86, yPercent: 4, ease: 'none' }, 0)
         .to(shade, { opacity: .75, ease: 'none' }, 0);
       pixelHover(stage);
-      $$('.model', main).forEach((card) => pixelHover(card, { pic: '.model-pic img', posY: .5, wash: 'card', keepSel: '.model-go' }));
+      $$('.model:not(.model-all)', main).forEach((card) => pixelHover(card, { pic: '.model-pic img', posY: .5, wash: 'card' }));
     });
 
     task(() => {
