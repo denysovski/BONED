@@ -1,6 +1,10 @@
 {
   "_note": "The robot photos on the site, cut from the owner's own concept sheet and self-hosted in greyscale at 560, 1100 and 1650 px (assets/img/p-<file>-<w>.webp). `pos` is the object-position each crop keeps in view. `use` maps every place on the site to one of them.",
   "photos": {
+    "day-brief": { "file": "day-brief", "pos": "24% 40%", "alt": "BONE One in profile against a black background, glossy visor catching the light" },
+    "day-phone": { "file": "day-phone", "pos": "60% 40%", "alt": "BONE One holding a smartphone in one hand and tapping the screen with the other" },
+    "day-money": { "file": "day-money", "pos": "57% 30%", "alt": "BONE One seen from below under a single spotlight, one hand open" },
+    "day-guard": { "file": "day-guard", "pos": "70% 50%", "alt": "BONE One from behind, watching a camera view of the house as a figure walks up to the front door" },
     "side":  { "file": "side",  "pos": "42% 30%", "alt": "A BONE humanoid in profile, its dark visor catching the light" },
     "front": { "file": "front", "pos": "50% 30%", "alt": "A BONE humanoid face on, head and shoulders on black" },
     "stage": { "file": "stage", "pos": "52% 50%", "alt": "A BONE humanoid standing in front of a white wall" },
@@ -37,7 +41,7 @@
     "xg-hand": { "file": "xg-hand", "pos": "50% 50%", "alt": "BONE hand reaching for a cube" },
     "profile": { "file": "profile", "pos": "48% 40%", "alt": "BONE Mini in close up from the side, glossy black visor" }
   },
-  "use": {
+  "use": { "day-brief": "day-brief", "day-phone": "day-phone", "day-money": "day-money", "day-guard": "day-guard",
     "chest": "front", "profile": "side", "full": "stage", "stand": "stand", "shadow": "side", "neck": "head",
     "group": "stage", "joint": "arm", "face": "head", "mech": "arm", "mech2": "stand", "hand": "arm",
     "arm": "arm", "outside": "stage",

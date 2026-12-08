@@ -10,7 +10,8 @@
   "line": "A full-size home humanoid that tidies, carries and fetches.",
   "lead": "One walks your home at a calm 1.2 m/s, learns where things live, and does the quiet work: dishes to the rack, laundry to the shelf, groceries to the fridge.",
   "hero": "hero-one",
-  "images": ["v-front", "v-profile", "v-body", "v-hands"],
+  "images": ["v-front", "day-phone", "v-profile", "day-money", "v-body", "v-hands"],
+  "stage": "day-money",
   "colours": [{"id": "steel", "name": "Brushed steel", "note": "Bare metal shell, satin finish"}, {"id": "graphite", "name": "Graphite", "note": "Deep grey, hides scuffs"}, {"id": "bone", "name": "Bone white", "note": "Warm white, soft matte"}],
   "stats": [
    [
@@ -158,7 +159,8 @@
   "line": "A counter-top arm for the kitchen and the workshop.",
   "lead": "Arm clamps to a worktop and gives you a second pair of hands: it stirs, holds, sorts and passes, and parks itself flat against the wall.",
   "hero": "hero-arm",
-  "images": ["v-hands", "v-front", "v-body", "v-profile"],
+  "images": ["v-hands", "day-phone", "v-front", "v-body", "v-profile"],
+  "stage": "day-phone",
   "colours": [{"id": "black", "name": "Anodised black", "note": "Matte black aluminium"}, {"id": "titanium", "name": "Titanium", "note": "Cool grey, bead-blasted"}, {"id": "signal", "name": "Signal red", "note": "The BONE red, gloss"}],
   "stats": [
    [
@@ -306,7 +308,8 @@
   "line": "A small companion that watches the house while you are out.",
   "lead": "Mini rolls from room to room, checks windows and doors, reminds, reads aloud and calls you if something is off. It sees only what you allow.",
   "hero": "hero-mini",
-  "images": ["v-profile", "v-hands", "v-front", "v-body"],
+  "images": ["v-profile", "day-guard", "v-front", "day-brief", "v-body", "v-hands"],
+  "stage": "day-guard",
   "colours": [{"id": "bone", "name": "Bone white", "note": "Warm white, soft matte"}, {"id": "sand", "name": "Sand", "note": "Light beige, fabric-like"}, {"id": "midnight", "name": "Midnight", "note": "Navy so dark it reads black"}],
   "stats": [
    [

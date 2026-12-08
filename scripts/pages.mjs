@@ -77,13 +77,12 @@ export const home = () => ({
 
 <section class="day" data-day data-theme="dark" aria-labelledby="h-day">
   <div class="day-track" data-day-track>
-    <div class="day-intro"><h2 class="h-2" id="h-day">A day with BONE One</h2><p class="dim">It works around you, not in your way. Scroll sideways through an ordinary Tuesday.</p></div>
-    ${[['07:10', 'Breakfast cleared', 'Plates to the rack, crumbs off the table, coffee machine refilled.', 'profile'],
-       ['10:30', 'Laundry folded', 'Out of the dryer, folded by type and carried to the right shelves.', 'mech'],
-       ['14:00', 'Delivery taken in', 'Groceries to the fridge and the pantry, cold things first.', 'hand'],
-       ['19:00', 'Table set', 'Set for the people at home tonight, cleared when you stand up.', 'outside'],
-       ['23:30', 'House checked', 'Doors locked, windows closed, then back to the dock to charge.', 'stand']]
-      .map(([t, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, sizes: '(max-width: 760px) 100vw, 640px' })}</div><time class="meta">${t}</time><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
+    <div class="day-intro"><h2 class="h-2" id="h-day">A day with BONE One</h2><p class="dim">Assistant, adviser and guard in one. Scroll sideways through an ordinary Tuesday.</p></div>
+    ${[['07:10', 'Personal assistant', 'Your morning, briefed', 'Calendar, weather and the news you follow, read out while you get ready. The 9:00 call you could not make is already moved.', 'day-brief'],
+       ['11:30', 'Tech help', 'Tech, handled', 'Sets up the new phone, updates the router, finds the setting you lost. Then explains it once, in plain words.', 'day-phone'],
+       ['16:00', 'Finances and paperwork', 'Money in order', 'Bills paid on time, a forgotten subscription flagged, the small print read before you sign. It tells you when it is time to call a lawyer.', 'day-money'],
+       ['23:30', 'Family security', 'Night watch', 'Knows who belongs at the door. Watches the house through the night and wakes you only when it matters.', 'day-guard']]
+      .map(([t, role, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, sizes: '(max-width: 760px) 100vw, 640px' })}</div><p class="meta day-meta"><time>${t}</time><span>${role}</span></p><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
   </div>
 </section>
 
@@ -213,7 +212,7 @@ ${ROBOTS.map((r) => `<section class="rb" id="${r.slug}" data-theme="dark" data-r
       <div><p class="rb-quote">${esc(r.quote)}</p><h2 class="h-1" id="rb-${r.slug}" data-rise>${lines(r.name)}</h2></div>
       <div class="rb-intro-r"><p class="lead">${esc(r.line)}</p><p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red')}<a class="btn line" href="#h-nl2">Follow the prototype</a></p></div>
     </div>
-    <figure class="rb-stage" tabindex="0">${img(r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}
+    <figure class="rb-stage" tabindex="0">${img(r.stage || r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}
       <figcaption class="rb-stage-cap"><b>${esc(r.name)}</b><span>${esc(r.lead)}</span><dl>${r.life.map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}${u ? `<small>${esc(u)}</small>` : ''}</dd></div>`).join('')}</dl></figcaption>
     </figure>
 
@@ -298,11 +297,11 @@ export const product = (r) => ({
 </section>
 <section class="sec" data-theme="dark" id="look" aria-labelledby="h-look">
   <div class="wrap">
-    <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">Four views. Pick one below.</p></div>
+    <div class="sec-head"><h2 class="h-2" id="h-look">Look around</h2><p class="lead">${['', 'One view', 'Two views', 'Three views', 'Four views', 'Five views', 'Six views'][r.images.length]}. Pick one below.</p></div>
     <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use the tabs below or the left and right arrow keys.">
       ${r.images.map((k, i) => img(k, { w: 1800, ratio: 16 / 9, sizes: '(max-width: 1680px) 100vw, 1680px', cls: i ? '' : 'is-on' })).join('')}
     </div>
-    <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${({ 'v-front': 'Front', 'v-profile': 'Side', 'v-body': 'Full', 'v-hands': 'Hands' })[k] || 'View'}</button>`).join('')}</div>
+    <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${({ 'v-front': 'Front', 'v-profile': 'Side', 'v-body': 'Full', 'v-hands': 'Hands', 'day-phone': 'In use', 'day-money': 'Spotlight', 'day-guard': 'On watch', 'day-brief': 'Profile' })[k] || 'View'}</button>`).join('')}</div>
   </div>
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-col">
@@ -354,9 +353,9 @@ export const technology = () => ({
   <div class="hcase-pin">
     <h2 class="vh" id="h-sys">The system</h2>
     <div class="hcase-track" data-hcase-track>
-      ${[['Perception', 'Six depth cameras and four microphones build a live map of every room.', 'neck', 'Sock or cable? It knows.', [['6', 'depth cameras'], ['4', 'microphones']], ['See BONE One', 'robots.html#one']],
+      ${[['Perception', 'Six depth cameras and four microphones build a live map of every room.', 'day-brief', 'Sock or cable? It knows.', [['6', 'depth cameras'], ['4', 'microphones']], ['See BONE One', 'robots.html#one']],
          ['Hands', 'Grip is learned once per object and remembered, so a glass and a pan get different hands.', 'hand', 'A force sensor in every fingertip', [['11', 'joints per hand'], ['8', 'kg with two hands']], ['See BONE Arm', 'robots.html#arm']],
-         ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'mech2', 'Checks every step', [['1', 'planner, on board'], ['0', 'cloud calls needed']], null],
+         ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'day-phone', 'Checks every step', [['1', 'planner, on board'], ['0', 'cloud calls needed']], null],
          ['Privacy', 'Everything is processed on the robot. A shutter you can see covers the cameras.', 'face', 'Light on means camera on', [['1', 'physical shutter'], ['0', 'video uploads']], ['Read the privacy notes', 'privacy.html']],
          ['Power', 'A battery you can swap in seconds, and a dock the robot finds by itself.', 'stand', 'Docks by itself at night', [['2.1', 'kWh, swappable'], ['90', 'min to 80 %']], ['Compare the robots', 'robots.html#compare']]]
         .map(([h, p, k, bub, st, btn], i) => `<article class="hcase-panel v${i % 3}">
@@ -388,11 +387,11 @@ export const technology = () => ({
   <div class="xg" data-xg tabindex="0" aria-label="What the robots do. Drag or use the arrow keys to move, Enter to open a card.">
     ${Array.from({ length: 36 }, (_, n) => {
       const P = [['xg-stage', 'Family', 'Three robots share one map of your home, so the one nearest does the job.'],
-        ['xg-front', 'Security', 'Mini checks doors and windows while you are out, and calls you if something is off.'],
+        ['day-guard', 'Security', 'Knows who belongs at the door, checks windows while you are out and calls you if something is off.'],
         ['xg-hand', 'Kitchen', 'Arm stirs, holds and passes, then folds flat against the wall when dinner is done.'],
         ['xg-profile', 'Care', 'Reminders for medicine and appointments, and a story read aloud at bedtime.'],
         ['xg-portrait', 'Communication', 'Talk to it in English, Czech, German or Spanish. It answers, and asks before anything new.'],
-        ['xg-body', 'Cleaning', 'Dishes to the rack, toys to the box, crumbs off the table. Every day, without being asked.'],
+        ['day-money', 'Finances', 'Bills paid on time, subscriptions you forgot flagged, a monthly budget that stays honest.'],
         ['xg-stand', 'Energy', 'It docks by itself at night, swaps a 2.1 kWh battery in seconds and rests at 23 dB.'],
         ['xg-head', 'Privacy', 'Video never leaves the robot. A shutter you can see, and a light whenever a camera is on.'],
         ['xg-arm', 'Learning', 'Show it a task once or twice. It practises overnight in a copy of your rooms.'],
@@ -444,7 +443,7 @@ export const company = () => ({
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-build">How we build</h2><p class="lead">Slowly, by hand, and in real homes before anywhere else.</p></div>
     <div class="build">
-      ${[['Designed in Prague', 'Every part starts as a drawing and a printed model on one bench in Prague.', 'neck'], ['Tested in real homes', 'Prototypes live with test families for months before anything is final.', 'full'], ['Repaired at home', 'Batteries, hands and covers come off with one tool, so a robot lasts.', 'hand']]
+      ${[['Designed in Prague', 'Every part starts as a drawing and a printed model on one bench in Prague.', 'day-brief'], ['Tested in real homes', 'Prototypes live with test families for months before anything is final.', 'day-guard'], ['Repaired at home', 'Batteries, hands and covers come off with one tool, so a robot lasts.', 'hand']]
         .map(([h, p, k]) => `<article class="build-c"><div class="build-pic">${img(k, { w: 800, ratio: 4 / 3, sizes: '(max-width: 760px) 100vw, 33vw' })}</div><h3 class="h-3">${h}</h3><p class="dim">${p}</p></article>`).join('')}
     </div>
   </div>

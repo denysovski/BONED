@@ -308,7 +308,8 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .day-card { position: relative; flex: none; width: auto; }
 .day-card .ph { height: min(58svh, 620px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--carbon); }
 .day-card .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); }
-.day-card time { display: block; margin: 16px 0 6px; }
+.day-card .day-meta { display: flex; gap: 14px; margin: 16px 0 6px; color: var(--ink-dim); }
+.day-card .day-meta span { color: var(--ink); }
 .day-card h3 { margin: 0 0 6px; font-size: var(--t-4); font-weight: 500; letter-spacing: -.01em; }
 .day-card p { color: var(--ink-dim); max-width: 34ch; margin: 0; }
 .day-intro { width: min(36vw, 460px); flex: none; display: flex; flex-direction: column; gap: 20px; align-self: center; }
