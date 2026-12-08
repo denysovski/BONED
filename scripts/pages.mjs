@@ -385,7 +385,7 @@ export const technology = () => ({
 </section>
 <section class="sec xg-sec" data-theme="dark" aria-labelledby="h-orbit">
   <div class="wrap"><div class="sec-head"><h2 class="h-2" id="h-orbit">Look closer</h2><p class="lead">Drag the field in any direction, or use the arrow keys. Open a card to read about it.</p></div></div>
-  <div class="xg" data-xg tabindex="0" aria-label="What the robots do. Drag or use the arrow keys to move, Enter to open a card.">
+  <div class="xg" data-xg data-proui-cut-ok tabindex="0" aria-label="What the robots do. Drag or use the arrow keys to move, Enter to open a card.">
     ${Array.from({ length: 36 }, (_, n) => {
       const P = [['xg-stage', 'Family', 'Three robots share one map of your home, so the one nearest does the job.'],
         ['day-guard', 'Security', 'Knows who belongs at the door, checks windows while you are out and calls you if something is off.'],

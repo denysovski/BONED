@@ -593,7 +593,7 @@ form.is-done .inline-form, form.is-done .err { display: none; }
 @media (max-width: 760px) { .fin-list { grid-template-columns: 1fr; } }
 
 /* ---------- misc ---------- */
-.rise-line { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.2em; }
+.rise-line { display: block; overflow: hidden; padding: 0 .08em .2em 0; margin: 0 -.08em -.2em 0; } /* room on the right: tight tracking pushes the last letter past its box (TY-28) */
 .rise-line > span { display: block; }
 .parallax { overflow: hidden; }
 .parallax img { transform: scale(1.18); }
@@ -980,7 +980,7 @@ img.op-card-one { object-position: 50% 20%; } img.op-card-arm { object-position:
 .ready [data-sink-in] { transform-origin: 50% 30%; will-change: transform; }
 .sink-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .ready-t { margin: 0 auto; max-width: 14ch; font-size: clamp(3rem, 9vw, 9.5rem); font-weight: 500; letter-spacing: -.05em; line-height: .95; text-transform: uppercase; }
-.ready-t .rw { display: inline-block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
+.ready-t .rw { display: inline-block; overflow: clip; padding: 0 .1em .12em 0; margin: 0 -.1em -.12em 0; vertical-align: top; }
 .ready-t .rw > span { display: inline-block; }
 .ready-t em { font-style: normal; color: var(--red); }
 .ready-a { margin: clamp(28px, 4vw, 48px) 0 0; display: flex; justify-content: center; }
