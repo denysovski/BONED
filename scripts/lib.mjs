@@ -34,7 +34,8 @@ export const MARK_EYE = 'M28 22.5h6l-1.5 3h-6z';
 export const mark = (cls = '', label = '') =>
   `<svg class="mark ${cls}" viewBox="0 0 48 48" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><path class="mark-body" fill-rule="evenodd" d="${MARK_BODY}"/><path class="mark-eye" d="${MARK_EYE}"/></svg>`;
 
-export const arrow = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+// Arrow 22 from SHAPEIT (denysovski.github.io/SHAPEIT/#/422), filled in the text colour
+export const arrow = `<svg class="arrow" viewBox="-8 -8 116 116" aria-hidden="true"><path fill="currentColor" d="m6 7.26l88 42.74l-88 42.74l44.06-42.74z"/></svg>`;
 export const plus = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const cross = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const chip = (label, href, cls = '') => `<a class="btn chip ${cls}" href="${href}">${label}<i>${arrow}</i></a>`;
