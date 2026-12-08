@@ -97,7 +97,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const draw = () => {
       svg.replaceChildren();
-      if (!matchMedia('(min-width: 761px)').matches) return [];
+      const narrow = !matchMedia('(min-width: 761px)').matches;
       const o = box.getBoundingClientRect(), r = (el) => { const b = el.getBoundingClientRect(), x = +gsap.getProperty(el, 'x') || 0, y = +gsap.getProperty(el, 'y') || 0; return { l: b.left - o.left - x, t: b.top - o.top - y, r: b.right - o.left - x, b: b.bottom - o.top - y, w: b.width, h: b.height }; };
       const T = r($('.tech-grid .h-1', box)), A = r($('.tp-a', box)), B = r($('.tp-b', box)), R = r($('.rebus', box));
       const words = $$('.rebus > span', box), W1 = r(words[0]), P1 = r($('.rebus .rb-img', box));
@@ -115,7 +115,16 @@
         const z = pts[pts.length - 1]; return d + ` L${z[0]} ${z[1]}`; };
       const xJ = xR2, sgn = (v) => (v < 0 ? -1 : 1);
       const dT = Math.max(0, Math.min(d0, Bm - (T.b + 2) - 8));
-      const runs = [
+      // On phones the photos stack (title, right photo, left photo, rebus), so the traces take shorter routes that
+      // never cross a photo: title into the photo below it, that photo into the next, and both down into the rebus.
+      const xA1 = A.l + A.w * .2, xA2 = A.l + A.w * .82, xB1 = B.l + B.w * .55, yB = B.b + (top - B.b) * .45;
+      const runs = narrow ? [
+        [[A.l + A.w * .5, T.b + 2], [A.l + A.w * .5, A.t]],
+        [[xA1, A.b], [xA1, B.t]],
+        [[xA2, A.b], [xA2, top]],
+        [[xB1, B.b], [xB1, yB - d0], [xB1 + d0 * sgn(xR2 - xB1), yB], [xR2 - d0 * sgn(xR2 - xB1), yB], [xR2, yB + d0], [xR2, top]],
+        [[B.l + B.w * .25, B.b], [B.l + B.w * .25, top]],
+      ] : [
         // title down, one bend, straight into the side of the left photo
         [[xT, T.b + 2], [xT, Bm - dT], [xT - dT, Bm], [B.r, Bm]],
         // left photo, bottom right: bend out, run across, bend down into the junction
@@ -134,9 +143,9 @@
       if (!n1 || !n2) { const n = n1 || n2; return [q[0] + n[0] * d, q[1] + n[1] * d]; }
       const m = [n1[0] + n2[0], n1[1] + n2[1]], L = Math.hypot(...m), k = d / ((m[0] / L) * n1[0] + (m[1] / L) * n1[1]);
       return [q[0] + m[0] / L * k, q[1] + m[1] / L * k]; });
-    const bundle = { 0: [-9, 9], 4: [-9, 9] }, ends = []; // the drop from the junction stays single, so it leaves the line above cleanly
+    const bundle = narrow ? { 2: [-8, 8] } : { 0: [-9, 9], 4: [-9, 9] }, ends = []; // the drop from the junction stays single, so it leaves the line above cleanly
     const els = runs.flatMap((pts, i) => [pts, ...(bundle[i] || []).map((d) => off(pts, d))].map((q, k) => {
-      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path(q)); p.setAttribute('class', i === 1 || i === 2 ? 'bus' : k ? 'thin' : '');
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path(q)); p.setAttribute('class', (narrow ? i === 3 : i === 1 || i === 2) ? 'bus' : k ? 'thin' : '');
       if (k) ends.push(q[0], q[q.length - 1]); svg.append(p); return p; }));
     // a small field of vias between the title and the right photo, like the pin grid under a chip
     const gx = A.l - 70, gy = A.b + 40, vias = [];
@@ -431,7 +440,7 @@
       if (day && track) {
         const dist = () => track.scrollWidth - innerWidth;
         const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: day, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } });
-        $$('[data-day-img] img', track).forEach((im) => gsap.fromTo(im, { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: im.parentNode, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
+        $$('[data-day-img] img', track).forEach((im) => gsap.fromTo(im, { xPercent: -4 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: im.parentNode, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
       }
       const hc = $('[data-hcase]', main), ht = $('[data-hcase-track]', main);
       if (hc && ht) {
@@ -654,8 +663,11 @@
         .to($('.sink-shade', sec), { opacity: .75, ease: 'none' }, 0); });
     // Ready to be taken care of: words rise out of a blur as the section scrolls in.
     const ready = $('[data-ready]', main);
-    if (ready && !reduce) gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: 'blur(18px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: .08, ease: 'power2.out',
-      scrollTrigger: { trigger: ready, start: 'top 80%', end: 'center 55%', scrub: .6, refreshPriority: -1 } });
+    // The words rise in once when the section comes into view. Not tied to the scroll position: on a phone the page
+    // can end before a scrubbed reveal finishes, which left words blurred. The blur is only used on larger screens.
+    if (ready && !reduce) { const big = matchMedia('(min-width: 761px)').matches;
+      gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: big ? 'blur(14px)' : 'blur(0px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, stagger: .08, ease: 'expo.out',
+        clearProps: 'filter', scrollTrigger: { trigger: ready, start: 'top 75%', once: true, refreshPriority: -1 } }); }
     // Technology head: the two layers of strokes drift at different speeds as you scroll.
     traces($('[data-traces]', main));
     // Let them do it: the pie fills when it comes into view.

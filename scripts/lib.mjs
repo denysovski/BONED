@@ -54,7 +54,7 @@ export function nav(current) {
     <a class="nav-logo" href="index.html" aria-label="BONE, home">${mark('', '')}</a>
     <div class="nav-side end">${NAV_R.map(link).join('')}
       <a class="nav-cta only-narrow" href="robots.html" tabindex="-1" aria-hidden="true">See the robots</a>
-      <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu <i aria-hidden="true"></i></button>
+      <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="nav-menu-t">Menu</span> <i aria-hidden="true"></i></button>
     </div>
   </nav>
 </header>

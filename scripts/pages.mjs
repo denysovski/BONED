@@ -81,6 +81,7 @@ export const home = () => ({
     ${[['07:10', 'Personal assistant', 'Your morning, briefed', 'Calendar, weather and the news you follow, read out while you get ready. The 9:00 call you could not make is already moved.', 'day-brief'],
        ['11:30', 'Tech help', 'Tech, handled', 'Sets up the new phone, updates the router, finds the setting you lost. Then explains it once, in plain words.', 'day-phone'],
        ['16:00', 'Finances and paperwork', 'Money in order', 'Bills paid on time, a forgotten subscription flagged, the small print read before you sign. It tells you when it is time to call a lawyer.', 'day-money'],
+       ['19:30', 'Family companion', 'Evening, together', 'Homework questions answered, medicine reminders kept, and a story read aloud at bedtime.', 'chest'],
        ['23:30', 'Family security', 'Night watch', 'Knows who belongs at the door. Watches the house through the night and wakes you only when it matters.', 'day-guard']]
       .map(([t, role, h, p, k]) => `<article class="day-card"><div class="ph" data-day-img>${img(k, { w: 900, ratio: 4 / 5, sizes: '(max-width: 760px) 100vw, 640px' })}</div><p class="meta day-meta"><time>${t}</time><span>${role}</span></p><h3>${h}</h3><p>${p}</p></article>`).join('\n    ')}
   </div>
@@ -301,7 +302,7 @@ export const product = (r) => ({
     <div class="viewer" data-viewer tabindex="0" aria-label="${esc(r.name)} views. Use the tabs below or the left and right arrow keys.">
       ${r.images.map((k, i) => img(k, { w: 1800, ratio: 16 / 9, sizes: '(max-width: 1680px) 100vw, 1680px', cls: i ? '' : 'is-on' })).join('')}
     </div>
-    <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${({ 'v-front': 'Front', 'v-profile': 'Side', 'v-body': 'Full', 'v-hands': 'Hands', 'day-phone': 'In use', 'day-money': 'Spotlight', 'day-guard': 'On watch', 'day-brief': 'Profile' })[k] || 'View'}</button>`).join('')}</div>
+    <div class="viewer-tabs" role="tablist" aria-label="Views" data-viewer-tabs data-n="${r.images.length}">${r.images.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}">${({ 'v-front': 'Front', 'v-profile': 'Side', 'v-body': 'Full', 'v-hands': 'Hands', 'day-phone': 'In use', 'day-money': 'Spotlight', 'day-guard': 'Watch', 'day-brief': 'Profile' })[k] || 'View'}</button>`).join('')}</div>
   </div>
 </section>
 <section class="sec" data-theme="dark" aria-labelledby="h-col">
@@ -335,7 +336,7 @@ export const technology = () => ({
 <section class="page-head tech-head" data-theme="light">
   <div class="wrap tech-grid">
     <h1 class="h-1" data-rise>${lines('Machines that', 'learn the home')}</h1>
-    <div class="tech-pic tp-a">${img('neck', { w: 700, ratio: 2.4, sizes: '(max-width: 760px) 60vw, 26vw' })}<div class="tp-over"><span>Perception</span><b>6 depth cameras</b></div></div>
+    <div class="tech-pic tp-a">${img('day-brief', { w: 700, ratio: 2.4, sizes: '(max-width: 760px) 60vw, 26vw' })}<div class="tp-over"><span>Perception</span><b>6 depth cameras</b></div></div>
     <div class="tech-pic tp-b">${img('arm', { w: 600, ratio: 2.3, sizes: '(max-width: 760px) 50vw, 22vw' })}<div class="tp-over"><span>Touch</span><b>11 joints a hand</b></div></div>
   </div>
 </section>
@@ -353,7 +354,7 @@ export const technology = () => ({
   <div class="hcase-pin">
     <h2 class="vh" id="h-sys">The system</h2>
     <div class="hcase-track" data-hcase-track>
-      ${[['Perception', 'Six depth cameras and four microphones build a live map of every room.', 'day-brief', 'Sock or cable? It knows.', [['6', 'depth cameras'], ['4', 'microphones']], ['See BONE One', 'robots.html#one']],
+      ${[['Perception', 'Six depth cameras and four microphones build a live map of every room.', 'neck', 'Sock or cable? It knows.', [['6', 'depth cameras'], ['4', 'microphones']], ['See BONE One', 'robots.html#one']],
          ['Hands', 'Grip is learned once per object and remembered, so a glass and a pan get different hands.', 'hand', 'A force sensor in every fingertip', [['11', 'joints per hand'], ['8', 'kg with two hands']], ['See BONE Arm', 'robots.html#arm']],
          ['Mind', 'A planner on the robot breaks "tidy the kitchen" into small steps and checks each one before moving on.', 'day-phone', 'Checks every step', [['1', 'planner, on board'], ['0', 'cloud calls needed']], null],
          ['Privacy', 'Everything is processed on the robot. A shutter you can see covers the cameras.', 'face', 'Light on means camera on', [['1', 'physical shutter'], ['0', 'video uploads']], ['Read the privacy notes', 'privacy.html']],
