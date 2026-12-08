@@ -218,7 +218,8 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .hero-foot > * { position: relative; z-index: 2; }
 .hero-foot > .hero-actions { z-index: 6; }
 .hero-actions .btn, .model-go { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.model-go { position: relative; z-index: 6; }
+.model-go { position: relative; z-index: 6; pointer-events: none; } /* drawn above the pixel effect, but clicks go through to the card link */
+.model { cursor: pointer; }
 .hero-foot p { max-width: 36ch; margin: 0; font-size: var(--t-small); color: var(--ink-dim); }
 .hero-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .hero-stat { position: absolute; z-index: 2; text-align: right; right: clamp(18px, 2.4vw, 36px); top: 34%; }
