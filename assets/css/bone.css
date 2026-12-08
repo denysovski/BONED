@@ -1091,3 +1091,7 @@ img.op-spec-mini { object-position: 50% 50%; }
 /* Sections after a sinking section always cover it. */
 :is([data-sink], .pin-spacer:has(> [data-sink])) ~ section { position: relative; z-index: 4; }
 :is([data-sink], .pin-spacer:has(> [data-sink])) ~ section:not([data-theme="red"]):not([data-theme="light"]) { background: var(--night); }
+
+/* the three-figures section is a layer lifted above the turn: a soft shadow under its bottom edge, with the cables sliding in beneath it */
+.zoom::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 110px; background: linear-gradient(rgb(0 0 0 / .55), rgb(0 0 0 / .18) 40%, transparent); pointer-events: none; }
+.zoom::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgb(255 255 255 / .07); z-index: 1; pointer-events: none; }

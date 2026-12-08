@@ -264,7 +264,7 @@
       { tie: [.2, -1], at: [.9, .6], off: 62 },
       { tie: [.8, -1], at: [.1, .66], off: 84 },
     ];
-    const N = 40, G = 2200, ITER = 22, DT = 1 / 120;
+    const N = 30, G = 2000, ITER = 16, DT = 1 / 120;
     const R = DEF.map((d) => { const m = document.createElement('i'); m.className = 'rope-pin'; m.style.left = d.at[0] * 100 + '%'; m.style.top = d.at[1] * 100 + '%'; back.append(m);
       const r0 = Math.random;
       // wear, different on every visit: a few scuffs, one to three tears of any size, loose fibres at each tear
@@ -281,24 +281,27 @@
     const measure = () => { const b = cv.getBoundingClientRect(); tieY = above ? above.getBoundingClientRect().bottom - b.top - 30 : H * .02; R.forEach((r) => { const a = r.m.getBoundingClientRect(); r.end = [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; }); };
     const pinXY = (r) => r.end;
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 1.5); W = pin.clientWidth; H = pin.clientHeight; cv.width = W * dpr; cv.height = H * 2 * dpr; measure();
-      R.forEach((r) => { const [ax, ay] = tieXY(r), [bx, by] = pinXY(r); r.len = Math.hypot(bx - ax, by - ay) * 1.08 / (N - 1);
+      dpr = 1; W = pin.clientWidth; H = pin.clientHeight; cv.width = W * dpr; cv.height = H * 2 * dpr; measure();
+      R.forEach((r) => { const [ax, ay] = tieXY(r), [bx, by] = pinXY(r); r.len = Math.hypot(bx - ax, by - ay) * 1.16 / (N - 1);
         r.p = Array.from({ length: N }, (_, i) => { const t = i / (N - 1); return [ax + (bx - ax) * t, ay + (by - ay) * t + Math.sin(t * Math.PI) * 24]; }); r.q = r.p.map((v) => [...v]); });
     };
+    const q0 = (r, e, k) => { const q = r.q[N - 1]; q[0] += (e[0] - q[0]) * k; q[1] += (e[1] - q[1]) * k; };
     const step = () => {
       const rot = gsap.getProperty(stage, 'rotationY');
       R.forEach((r) => {
         const want = rot < r.off;
-        if (r.on && !want) { r.on = false; const e = r.p[N - 1], f = r.q[N - 1]; f[0] = e[0] + (e[0] < W / 2 ? 6 : -6); f[1] = e[1] + 8; } // unplugged: a small jolt outwards
+        if (r.on && !want) r.on = false; // unplugged: no jolt, it just lets go
         if (!r.on && want) { r.on = true; r.grab = 0; }
         const [ax, ay] = tieXY(r);
         // the cable pays out as that section scrolls away, so it never stretches and the loose end stays in view
-        { const [bx, by] = pinXY(r), need = Math.hypot(bx - ax, by - ay) * 1.08 / (N - 1); if (need > r.len) r.len = need; }
-        for (let i = 0; i < N; i++) { const p = r.p[i], q = r.q[i], vx = (p[0] - q[0]) * .992, vy = (p[1] - q[1]) * .992; q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + G * DT * DT; }
-        const end = r.on ? pinXY(r) : null; if (r.on && r.grab < 1) r.grab = Math.min(1, r.grab + .045);
+        { const [bx, by] = pinXY(r), need = Math.hypot(bx - ax, by - ay) * 1.16 / (N - 1); if (need > r.len) r.len = need; }
+        for (let i = 0; i < N; i++) { const p = r.p[i], q = r.q[i], vx = (p[0] - q[0]) * .965, vy = (p[1] - q[1]) * .965; q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + G * DT * DT; }
+        const end = r.on ? pinXY(r) : null; if (r.on && r.grab < 1) r.grab = Math.min(1, r.grab + DT / 1.2); // plugging back in: the loose end drifts to its socket over about 1.2 s, then locks
+        if (end && r.grab < 1) { const e = r.p[N - 1], k = .004 + .05 * r.grab * r.grab * (3 - 2 * r.grab); e[0] += (end[0] - e[0]) * k; e[1] += (end[1] - e[1]) * k; q0(r, e, k);
+          if (r.grab >= 1 && Math.hypot(end[0] - e[0], end[1] - e[1]) > 2) r.grab = .999; }
         for (let k = 0; k < ITER; k++) {
           r.p[0][0] = ax; r.p[0][1] = ay;
-          if (end) { const e = r.p[N - 1], g = r.grab * r.grab * (3 - 2 * r.grab); e[0] += (end[0] - e[0]) * g; e[1] += (end[1] - e[1]) * g; }
+          if (end && r.grab >= 1) { const e = r.p[N - 1]; e[0] = end[0]; e[1] = end[1]; }
           for (let i = 0; i < N - 1; i++) { const a = r.p[i], b = r.p[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6;
             if (d <= r.len) continue; // a cable pulls, it never pushes
             const df = (d - r.len) / d, wa = i === 0 ? 0 : 1, wb = i + 1 === N - 1 && end && r.grab >= 1 ? 0 : 1, sw = wa + wb || 1;
@@ -323,18 +326,22 @@
       // contact shadow: a few faint wide strokes instead of a second blur
       [[T + 1.5, .08, 4, 6]].forEach(([w, al, ox, oy]) => { ctx.strokeStyle = `rgba(0,0,0,${al})`; ctx.lineWidth = w; R.forEach((r) => { path(r, ox, oy); ctx.stroke(); }); });
       R.forEach((r) => {
+        const k0 = Math.max(2, Math.min(Math.floor(N / 3), Math.ceil(130 / (r.len || 1)))), f0 = k0 / (N - 1);
         // a round cable: shaded from a dark lower edge to a lit upper edge
-        [[T + 1.5, '#000', 0, 0], [T, '#0b0b0b', .6, .9], [T - 2, '#1b1b1c', -.3, -.4], [T - 4.5, '#2c2c2e', -.9, -1.3], [1.3, 'rgba(255,255,255,.32)', -1.6, -2.4]].forEach(([w, c, ox, oy]) => { ctx.strokeStyle = c; ctx.lineWidth = w; path(r, ox, oy); ctx.stroke(); });
+        [[T + 1.5, '#000', 0, 0], [T, '#0b0b0b', .6, .9], [T - 2, '#1b1b1c', -.3, -.4], [T - 4.5, '#2c2c2e', -.9, -1.3], [1.3, 'rgba(255,255,255,.32)', -1.6, -2.4]].forEach(([w, c, ox, oy]) => { ctx.strokeStyle = c; ctx.lineWidth = w; path(r, ox, oy, f0, 1); ctx.stroke(); });
+        // depth: where it slides under the section above, the cable narrows like something going away from us
+        for (let i = 0; i < k0; i++) { const s = (i + 1) / k0, a = r.p[i], b = r.p[i + 1]; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+          ctx.strokeStyle = '#0b0b0b'; ctx.lineWidth = (T + 1.5) * (.3 + .7 * s); ctx.stroke(); ctx.strokeStyle = `rgba(255,255,255,${.32 * s * s})`; ctx.lineWidth = 1.3 * s; ctx.stroke(); }
         // scuffs: worn, lighter patches where the jacket rubbed
         r.scuffs.forEach(([t, l, sd]) => { const [x, y, an] = at(r, Math.min(.97, t)); ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.fillStyle = `rgba(150,150,150,${.06 + l * .07})`; ctx.beginPath(); ctx.ellipse(0, sd * 1.6, 4 + l * 14, .8 + l, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); });
         // tears: the jacket split open, copper and coloured wires inside, frayed fibres standing out
         r.tears.forEach((w) => { const [x, y, an] = at(r, w.t); ctx.save(); ctx.translate(x, y); ctx.rotate(an + w.tilt * .2);
           ctx.fillStyle = '#050505'; ctx.beginPath(); ctx.ellipse(0, 0, w.len, T * .5 * w.open, 0, 0, Math.PI * 2); ctx.fill();
-          const cols = ['#b87333', '#e3a35a', '#c9c9c9', '#e00b0b', '#2f6fd6'];
+          const cols = ['#e6e6e6', '#8c8c8c', '#f4f4f4', '#5c5c5c', '#bdbdbd']; // black and white strands
           for (let k = 0; k < w.wires; k++) { const yk = (k - (w.wires - 1) / 2) * (T * .8 * w.open / w.wires); ctx.strokeStyle = cols[k % cols.length]; ctx.lineWidth = 1.1;
             ctx.beginPath(); ctx.moveTo(-w.len * .9, yk); ctx.bezierCurveTo(-w.len * .3, yk + (k % 2 ? 1.2 : -1.2), w.len * .3, yk - (k % 2 ? 1.2 : -1.2), w.len * .9, yk); ctx.stroke(); }
           ctx.restore();
-          ctx.strokeStyle = '#2a2a2b'; ctx.lineWidth = .8; w.fibres.forEach(([dt, side, l, bend]) => { const [fx, fy, fa] = at(r, Math.min(.99, w.t + dt)), n = fa + Math.PI / 2 * side;
+          ctx.strokeStyle = 'rgba(225,225,225,.75)'; ctx.lineWidth = .7; w.fibres.forEach(([dt, side, l, bend]) => { const [fx, fy, fa] = at(r, Math.min(.99, w.t + dt)), n = fa + Math.PI / 2 * side;
             ctx.beginPath(); ctx.moveTo(fx + Math.cos(n) * T * .4, fy + Math.sin(n) * T * .4); ctx.quadraticCurveTo(fx + Math.cos(n) * (T * .4 + l * .6) + Math.cos(fa) * 3, fy + Math.sin(n) * (T * .4 + l * .6) + Math.sin(fa) * 3, fx + Math.cos(n + bend) * (T * .4 + l), fy + Math.sin(n + bend) * (T * .4 + l)); ctx.stroke(); }); });
         // the plug: a metal sleeve with grooves; once unplugged it hangs free with its pin showing
         const e = r.p[N - 1], pv = r.p[N - 3], an = Math.atan2(e[1] - pv[1], e[0] - pv[0]);
@@ -345,10 +352,13 @@
         if (!r.on) { ctx.fillStyle = '#c9c9c9'; ctx.fillRect(0, -1.6, 7, 3.2); ctx.fillStyle = '#777'; ctx.fillRect(0, .6, 7, 1); }
         ctx.restore();
       });
+      // the cables fade into the dark as they go under the section, as if in its shadow
+      const edge = tieY + 30, fade = ctx.createLinearGradient(0, edge, 0, edge + 160); fade.addColorStop(0, 'rgba(10,10,10,.95)'); fade.addColorStop(.45, 'rgba(10,10,10,.45)'); fade.addColorStop(1, 'rgba(10,10,10,0)');
+      ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = fade; ctx.fillRect(0, edge - 40, W, 200); ctx.globalCompositeOperation = 'source-over';
     };
     const loop = (now) => {
       raf = 0; if (!visible) return;
-      acc = Math.min(acc + (last ? (now - last) / 1000 : DT), .05); last = now; measure();
+      acc = Math.min(acc + (last ? (now - last) / 1000 : DT), 3 * DT); last = now; measure();
       let moved = 0; while (acc >= DT) { step(); acc -= DT; }
       R.forEach((r) => r.p.forEach((p, i) => { moved = Math.max(moved, Math.abs(p[0] - r.q[i][0]) + Math.abs(p[1] - r.q[i][1])); }));
       draw();
