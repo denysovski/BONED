@@ -252,7 +252,9 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .zoom-word span { display: inline-block; }
 .zoom-under { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
 .zoom-under img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.zoom-under::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / .62), rgb(0 0 0 / .4)); pointer-events: none; }
+.zoom-under::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  /* the centre stays readable for the headline, and the bottom fades smoothly to near black under the figures */
+  background: linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / .35) 58%, rgb(0 0 0 / .72) 78%, rgb(0 0 0 / .9) 100%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / .62), rgb(0 0 0 / .4)); }
 .zoom-under p { position: relative; z-index: 1; max-width: 18ch; text-align: center; text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
 
 /* robots index with a card that follows the pointer */
@@ -1075,9 +1077,9 @@ img.op-profile { object-position: 48% 40%; }
 .models-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgb(10 10 10 / .2) 20%, rgb(10 10 10 / .3) 70%, var(--night)); }
 img.op-turn-front, img.op-turn-back { object-position: 50% 50%; }
 /* Under the O: three big figures along the bottom, plain and wide apart. */
-.zoom-stats { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: clamp(28px, 6vh, 64px); margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut); border-top: 1px solid rgb(255 255 255 / .22); padding-top: clamp(16px, 2vh, 24px); }
+.zoom-stats { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: clamp(28px, 6vh, 64px); margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut); border-top: 0; padding-top: clamp(16px, 2vh, 24px); }
 .zoom-stats dd { margin: 0; font-size: clamp(3.2rem, 7vw, 7rem); font-weight: 500; letter-spacing: -.05em; line-height: .9; font-variant-numeric: tabular-nums; }
-.zoom-stats dt { margin-top: 10px; font-size: clamp(.9rem, 1.1vw, 1.05rem); color: rgb(255 255 255 / .78); max-width: 32ch; }
+.zoom-stats dt { margin-top: 10px; font-size: clamp(.9rem, 1.1vw, 1.05rem); color: rgb(255 255 255 / .88); max-width: 32ch; }
 @media (max-width: 760px) { .zoom-stats dt { font-size: .8rem; } }
 img.op-trust { object-position: 72% 30%; }
 img.op-spec-one, img.op-spec-arm { object-position: 50% 50%; }
