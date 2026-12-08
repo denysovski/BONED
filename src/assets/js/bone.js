@@ -642,8 +642,12 @@
       // Docked, it sits inside the photo's corner: inset by a fixed gap, its radius the photo's radius minus that gap.
       const stage = $('.rb-stage', main), GAP = 14;
       const rad = () => Math.max(8, parseFloat(getComputedStyle(stage).borderTopLeftRadius) - GAP);
-      gsap.to(rnav, { x: () => stage.getBoundingClientRect().left + GAP - rnav.getBoundingClientRect().left + gsap.getProperty(rnav, 'x'), '--rr': () => rad() + 'px', duration: .8, ease: 'expo.inOut',
-        scrollTrigger: { trigger: stage, start: () => `top ${parseFloat(getComputedStyle(rnav.parentElement).top) + parseFloat(getComputedStyle(rnav.parentElement).paddingTop || 0) - GAP}px`, toggleActions: 'play none none reverse', invalidateOnRefresh: true, refreshPriority: -1 } });
+      // Docked from the first robot until the compare table, where it moves back to the middle.
+      const dock = (on) => gsap.to(rnav, { x: on ? stage.getBoundingClientRect().left + GAP - rnav.getBoundingClientRect().left + gsap.getProperty(rnav, 'x') : 0, '--rr': on ? rad() + 'px' : '16px', duration: .8, ease: 'expo.inOut', overwrite: true });
+      const cmp = $('#compare', main);
+      const topAt = () => `top ${parseFloat(getComputedStyle(rnav.parentElement).top) + parseFloat(getComputedStyle(rnav.parentElement).paddingTop || 0) - GAP}px`;
+      ScrollTrigger.create({ trigger: stage, start: topAt, endTrigger: cmp || stage, end: cmp ? 'top 60%' : 'max', invalidateOnRefresh: true, refreshPriority: -1,
+        onToggle: (st) => dock(st.isActive), onRefresh: (st) => gsap.set(rnav, { x: 0, '--rr': '16px' }) && st.isActive && dock(true) });
     }
     // Ready to be taken care of stays put and sinks back while the next section slides up over it, like the home hero.
     $$('[data-sink]', main).forEach((sec) => { if (reduce) return;
