@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/boot.js?v=4e4c52fa"></script>
-<link rel="stylesheet" href="assets/css/bone.css?v=c192f47b">
+<link rel="stylesheet" href="assets/css/bone.css?v=e9cee052">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"BONE","url":"https://denysovski.github.io/BONED","logo":"https://denysovski.github.io/BONED/assets/icon-512.png"}</script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
@@ -23,16 +23,24 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/sound.js?v=47c3eab8" defer></script>
-<script src="assets/js/bone.js?v=3f37c680" defer></script>
+<script src="assets/js/bone.js?v=3f903d90" defer></script>
 
 </head>
 <body id="top">
 <div class="loader" data-loader aria-hidden="true">
-  <div class="l-half l-top"></div><div class="l-half l-bot"></div>
-  <span class="l-axis l-x"></span><span class="l-axis l-y"></span>
-  <div class="l-mark"><svg class="mark " viewBox="0 0 48 48" aria-hidden="true"><path class="mark-body" fill-rule="evenodd" d="M18 3H40L45 8V36L36 45H8L3 40V18Z M11 21H38L35 27H8Z"/><path class="mark-eye" d="M28 22.5h6l-1.5 3h-6z"/></svg><span class="l-scan"></span></div>
-  <p class="meta l-left">Home robots<br>Prague</p><p class="meta l-right">Waking up<br><span data-l-pct>Systems check</span></p>
-  <div class="bar"><i></i></div>
+  <div class="l-bg"></div>
+  <svg class="l-net" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <g class="l-wires"><path d="M-20 200H300L560 460H636"/><path d="M-20 700H330L470 560H640"/><path d="M380 -20V170L640 430"/><path d="M1180 -20V140L930 390"/><path d="M1620 260H1320L1080 500H965"/><path d="M1620 820H1310L1050 560H962"/><path d="M380 1020V900L680 600"/><path d="M1180 1020V900L900 620"/></g>
+    <g class="l-pulse"><path d="M-20 200H300L560 460H636" pathLength="1" style="--i:0"/><path d="M-20 700H330L470 560H640" pathLength="1" style="--i:1"/><path d="M380 -20V170L640 430" pathLength="1" style="--i:2"/><path d="M1180 -20V140L930 390" pathLength="1" style="--i:3"/><path d="M1620 260H1320L1080 500H965" pathLength="1" style="--i:4"/><path d="M1620 820H1310L1050 560H962" pathLength="1" style="--i:5"/><path d="M380 1020V900L680 600" pathLength="1" style="--i:6"/><path d="M1180 1020V900L900 620" pathLength="1" style="--i:7"/></g>
+    <g class="l-pads"><circle cx="636" cy="460" r="3.5"/><circle cx="640" cy="560" r="3.5"/><circle cx="640" cy="430" r="3.5"/><circle cx="930" cy="390" r="3.5"/><circle cx="965" cy="500" r="3.5"/><circle cx="962" cy="560" r="3.5"/><circle cx="680" cy="600" r="3.5"/><circle cx="900" cy="620" r="3.5"/></g>
+  </svg>
+  <div class="l-core">
+    <span class="l-halo"></span>
+    <span class="l-spin"></span>
+    <svg class="l-ring" viewBox="0 0 120 120"><circle class="l-track" cx="60" cy="60" r="58"/><circle class="l-prog" cx="60" cy="60" r="58" pathLength="1"/></svg>
+    <div class="l-orb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="l-shine"></span></div>
+  </div>
+  <p class="l-text">Connecting to network</p>
 </div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>

@@ -1,6 +1,7 @@
 // Shared pieces for the BONE build: images, logo mark, icons, head, navigation, menu, footer.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { net } from './circuit.mjs';
 const ver = (f) => createHash('sha1').update(readFileSync(new URL('../src/assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 
 const IMAGES = JSON.parse(readFileSync(new URL('../src/data/images.json', import.meta.url), 'utf8'));
@@ -142,11 +143,19 @@ ${scripts.map((s) => `<script src="assets/js/${s}?v=${ver('js/' + s)}" defer></s
 </head>
 <body id="top">
 ${loader ? `<div class="loader" data-loader aria-hidden="true">
-  <div class="l-half l-top"></div><div class="l-half l-bot"></div>
-  <span class="l-axis l-x"></span><span class="l-axis l-y"></span>
-  <div class="l-mark">${mark('', '')}<span class="l-scan"></span></div>
-  <p class="meta l-left">Home robots<br>Prague</p><p class="meta l-right">Waking up<br><span data-l-pct>Systems check</span></p>
-  <div class="bar"><i></i></div>
+  <div class="l-bg"></div>
+  <svg class="l-net" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <g class="l-wires">${net().map((n) => `<path d="${n.d}"/>`).join('')}</g>
+    <g class="l-pulse">${net().map((n, i) => `<path d="${n.d}" pathLength="1" style="--i:${i}"/>`).join('')}</g>
+    <g class="l-pads">${net().map((n) => `<circle cx="${n.end[0]}" cy="${n.end[1]}" r="3.5"/>`).join('')}</g>
+  </svg>
+  <div class="l-core">
+    <span class="l-halo"></span>
+    <span class="l-spin"></span>
+    <svg class="l-ring" viewBox="0 0 120 120"><circle class="l-track" cx="60" cy="60" r="58"/><circle class="l-prog" cx="60" cy="60" r="58" pathLength="1"/></svg>
+    <div class="l-orb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span class="l-shine"></span></div>
+  </div>
+  <p class="l-text">Connecting to network</p>
 </div>` : ''}
 ${nav(file)}
 <main id="main" tabindex="-1">

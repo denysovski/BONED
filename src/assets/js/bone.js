@@ -34,9 +34,9 @@
   const updateCount = () => { let n = 0; try { n = JSON.parse(localStorage.getItem('bone-reservations') || '[]').length; } catch {} $$('[data-count]').forEach((c) => (c.textContent = n ? String(n) : '')); };
   updateCount(); window.BoneCount = updateCount;
 
-  // Preloader: once per visit, only on a full load of the home page. It waits for what the first screen really
-  // needs (the hero photos and the font), never less than a beat so the mark reads, never more than 3.2 s. The hero
-  // starts to rise while the two halves part, so the hand-over has no dead frame.
+  // Preloader: once per visit, only on a full load of the home page. A glowing orb wired into a circuit board,
+  // "Connecting to network". It waits for what the first screen really needs (the hero photos and the font), never
+  // less than a beat so the orb reads, never more than 3.2 s. The hero starts to rise as the orb opens into the page.
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const imgReady = (im, max) => new Promise((r) => {
     if (!im || (im.complete && im.naturalWidth)) return r();
@@ -50,30 +50,28 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), m = q('.l-mark'), eye = q('.mark-eye'), scan = q('.l-scan'), bar = q('.bar i');
+      const q = (x) => $(x, loader), prog = q('.l-prog'), core = q('.l-core');
       const crit = $$('.hero img'); let got = 0;
-      const tick = () => { gsap.to(bar, { scaleX: .12 + .88 * (++got / (crit.length + 1)), duration: .5, ease: 'power3.out', overwrite: true }); }; // no return: a killed tween never resolves
+      // the ring around the orb fills as the hero photos and the font arrive
+      const tick = () => { gsap.to(prog, { strokeDashoffset: 1 - (.12 + .88 * (++got / (crit.length + 1))), duration: .6, ease: 'power3.out', overwrite: true }); };
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3000).then(tick)), (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick)]);
-      gsap.set(m, { clipPath: 'inset(100% 0 0 0)' });
-      gsap.timeline({ defaults: { ease: 'expo.inOut' } })
-        .to([q('.l-x'), q('.l-y')], { scale: 1, duration: .8, stagger: .08 })
-        .to(m, { clipPath: 'inset(0% 0 0 0)', duration: .7 }, .25)
-        .from(q('.mark'), { scale: .7, duration: .9 }, .25)
-        .from([q('.l-left'), q('.l-right')], { opacity: 0, y: 8, duration: .5, ease: 'power2.out', stagger: .06 }, .3)
-        .fromTo(eye, { x: -16 }, { x: 0, duration: .5, ease: 'power3.out' }, .8);
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from(core, { scale: .55, opacity: 0, duration: 1.4 })
+        .from(q('.l-net'), { opacity: 0, duration: 1.2, ease: 'power2.out' }, .1)
+        .from(q('.l-text'), { opacity: 0, y: 10, duration: .9 }, .35);
       firstRun = new Promise((done) => {
         Promise.race([Promise.all([assets, wait(1100)]), wait(3200)]).then(() => {
           const finish = () => { lenis?.start(); done(); };
-          gsap.to(bar, { scaleX: 1, duration: .3, ease: 'power2.out', overwrite: true });
-          gsap.timeline({ defaults: { ease: 'expo.inOut' }, onComplete: () => loader.remove() })
-            .fromTo(scan, { top: '0%', opacity: 1 }, { top: '100%', duration: .5, ease: 'power2.inOut' }, 0)
-            .set(scan, { opacity: 0 })
-            .to([q('.l-x'), q('.l-y'), q('.l-left'), q('.l-right'), q('.bar')], { opacity: 0, duration: .3, ease: 'none' }, .3)
-            .to(m, { scale: .6, opacity: 0, duration: .4, ease: 'power3.in' }, .3)
-            .to(q('.l-top'), { yPercent: -100, duration: .85 }, .55)
-            .to(q('.l-bot'), { yPercent: 100, duration: .85 }, .55)
-            .add(finish, .65);
-          setTimeout(finish, 1600); setTimeout(() => loader.remove(), 2600); // throttled frames never hold the page
+          // connected: the ring closes, the orb flares and opens into the page
+          gsap.timeline({ onComplete: () => loader.remove() })
+            .to(prog, { strokeDashoffset: 0, duration: .35, ease: 'power2.out', overwrite: true }, 0)
+            .to([q('.l-text'), q('.l-ring'), q('.l-spin')], { opacity: 0, duration: .35, ease: 'power1.out' }, .3)
+            .to(q('.l-net'), { opacity: 0, duration: .5, ease: 'power1.out' }, .3)
+            .to(core, { scale: 1.35, duration: .9, ease: 'expo.in' }, .35)
+            .fromTo(q('.l-orb'), { filter: 'brightness(1)' }, { filter: 'brightness(1.8)', duration: .6, ease: 'power2.in' }, .4)
+            .to(loader, { opacity: 0, duration: .55, ease: 'power2.inOut' }, .85)
+            .add(finish, .95);
+          setTimeout(finish, 1800); setTimeout(() => loader.remove(), 2800); // throttled frames never hold the page
         });
       });
     }
