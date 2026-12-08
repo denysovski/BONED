@@ -63,26 +63,38 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), dots = q('[data-ld-dots]'), yr = q('[data-ld-year]'), ring = q('.ld-ring-on');
+      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), dots = q('[data-ld-dots]'), ring = q('.ld-ring-on'), cols = $$('[data-ld-col]', loader), blur = q('[data-ld-blur]');
       const now = new Date(); q('[data-ld-time]').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       const crit = $$('.hero img');
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
-      const click = clicker(), S = { y: 2020 }; let shown = 2020;
-      const show = () => { const y = Math.round(S.y); gsap.set(wheel, { rotation: (S.y - 2020) * 4 }); gsap.set(dots, { rotation: (S.y - 2020) * 2.4 });
-        if (y !== shown) { shown = y; yr.textContent = String(y).slice(2); click(y % 4 === 0); } };
+      const click = clicker(), S = { y: 2020 }, STEP = 3.2; let shown = 2020, prev = 2020, em = 0;
+      // odometer: units roll continuously, tens roll only while units pass from 9 to 0
+      const show = () => {
+        const v = S.y - 2000, units = v % 10, tens = Math.floor(v / 10) + Math.max(0, units - 9);
+        em = em || parseFloat(getComputedStyle(cols[0]).fontSize) || 100;
+        cols[0].style.transform = `translateY(${-(tens % 10) * em}px)`; cols[1].style.transform = `translateY(${-units * em}px)`;
+        const speed = Math.abs(S.y - prev) * em; prev = S.y; blur.setAttribute('stdDeviation', `0 ${Math.min(14, speed * .35).toFixed(2)}`);
+        gsap.set(wheel, { rotation: (S.y - 2020) * STEP }); gsap.set(dots, { rotation: (S.y - 2020) * STEP * .6 });
+        const y = Math.floor(S.y + .02); if (y !== shown) { shown = y; click(y % 4 === 0); } };
+      show();
       gsap.timeline()
-        .from(q('.ld-in'), { opacity: 0, scale: .985, duration: .45, ease: 'power2.out' })
-        .from([q('.ld-title'), q('.ld-pill'), q('.ld-unit')], { y: 14, opacity: 0, duration: .6, stagger: .06, ease: 'expo.out' }, .1)
-        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show }, .3)
+        .from(q('.ld-bg'), { opacity: 0, scale: 1.06, duration: 1.4, ease: 'power2.out' })
+        .from(q('.ld-in'), { opacity: 0, duration: .5, ease: 'power2.out' }, 0)
+        .from(q('[data-ld-wrap]'), { xPercent: -8, duration: 1.1, ease: 'expo.out' }, 0)
+        .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-unit')], { y: 18, opacity: 0, duration: .7, stagger: .07, ease: 'expo.out' }, .1)
+        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => blur.setAttribute('stdDeviation', '0 0') }, .3)
         .to(ring, { strokeDashoffset: 0, duration: 2.4, ease: 'none' }, .1);
       firstRun = new Promise((done) => {
-        Promise.race([Promise.all([assets, wait(2500)]), wait(4500)]).then(() => {
+        Promise.race([Promise.all([assets, wait(2600)]), wait(4500)]).then(() => {
           const finish = () => { lenis?.start(); done(); };
+          // out in order: the labels, then the number, then the wheel slides away left and the page shows through
           gsap.timeline({ onComplete: () => loader.remove() })
-            .to(q('.ld-in'), { filter: 'blur(16px)', opacity: 0, scale: 1.03, duration: .55, ease: 'power2.in' }, 0)
-            .to(loader, { opacity: 0, duration: .5, ease: 'power2.inOut' }, .3)
-            .add(finish, .4);
-          setTimeout(finish, 1200); setTimeout(() => loader.remove(), 1800); // throttled frames never hold the page
+            .to($$('[data-ld-fade]', loader), { opacity: 0, y: -10, duration: .35, stagger: .04, ease: 'power2.in' }, 0)
+            .to(q('[data-ld-pill]'), { opacity: 0, filter: 'blur(14px)', scale: .96, duration: .45, ease: 'power2.in' }, .2)
+            .to(q('[data-ld-wrap]'), { xPercent: -60, duration: .8, ease: 'expo.in' }, .45)
+            .to([q('.ld-bg'), loader], { opacity: 0, duration: .55, ease: 'power2.inOut' }, .85)
+            .add(finish, .95);
+          setTimeout(finish, 1700); setTimeout(() => loader.remove(), 2400); // throttled frames never hold the page
         });
       });
     }

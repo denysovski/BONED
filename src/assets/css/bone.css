@@ -169,41 +169,52 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 .menu-foot { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
 @media (max-width: 860px) { .menu-in { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding-top: 88px; } .menu-in > :first-child { grid-row: auto; } .menu-big { grid-row: auto; justify-self: start; } .menu-word { width: 120px; } .menu-small { font-size: 1.125rem; } .menu-big a small { display: none; } .menu-small { margin-top: 24px; } }
 
-/* ---------- preloader: a tuning dial of years, 2020 to 2048 ---------- */
-.loader { --edge: clamp(150px, 30vw, 380px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; }
-.ld-in { position: absolute; inset: 0; }
-/* the wheel: a circle far to the left, only its right edge shows; --edge is where that edge sits */
-.ld-dial { position: absolute; top: 50%; left: calc(var(--edge) - 1240px + 60px); width: 1240px; height: 1240px; margin-top: -620px; will-change: transform; }
+html.visited .loader, html.js:not(.motion) .loader { display: none; }
+/* ---------- preloader: a tuning dial of years, 2020 to 2048 ----------
+   Same type as the hero heading (Inter Tight, medium, upper case, tight tracking) and the site's colours.
+   A dim robot photo sits behind as a texture. Wheel radius 760 px, drawn in a 1632 px box. */
+.loader { --edge: clamp(170px, 32vw, 470px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
+.ld-bg { position: absolute; inset: 0; background: url(../img/hero-bg-1600.webp) 72% 30% / cover no-repeat; opacity: .26; filter: grayscale(1) contrast(1.1); }
+.loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .82) 34%, rgb(10 10 10 / .45) 70%, rgb(10 10 10 / .7)), radial-gradient(ellipse at 70% 50%, transparent 30%, rgb(10 10 10 / .6) 85%); }
+.ld-defs { position: absolute; }
+.ld-in { position: absolute; inset: 0; z-index: 2; }
+.ld-wheelwrap { position: absolute; inset: 0; will-change: transform; }
+.ld-dial { position: absolute; top: 50%; left: calc(var(--edge) - 1632px + 56px); width: 1632px; height: 1632px; margin-top: -816px; will-change: transform; }
 .ld-dial svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
-.ld-ticks line { stroke: rgb(255 255 255 / .28); stroke-width: 1.4; stroke-linecap: round; }
-.ld-ticks line.mj { stroke: rgb(255 255 255 / .62); stroke-width: 2; }
-.ld-nums text { fill: rgb(255 255 255 / .55); font: 500 22px var(--font); text-anchor: end; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.ld-dots circle { fill: rgb(255 255 255 / .22); }
-/* the window that reads the wheel, with the word Year beside it */
-.ld-pointer { position: absolute; top: 50%; left: calc(var(--edge) - 52px); height: 64px; margin-top: -32px; display: flex; align-items: center; }
-.ld-win { position: relative; width: 68px; height: 64px; border: 1px solid rgb(255 255 255 / .22); border-radius: 10px; background: rgb(255 255 255 / .04); display: grid; place-items: center; }
-.ld-win i { width: 44px; height: 2px; border-radius: 2px; background: #fff; box-shadow: 0 0 14px rgb(255 255 255 / .5); }
-.ld-win::before { content: ""; position: absolute; left: -116px; top: 50%; width: 22px; height: 1.5px; background: var(--red); }
-.ld-tag { margin-left: 18px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
-.ld-tag::before { content: ""; display: inline-block; margin-right: 8px; border: 4px solid transparent; border-right: 6px solid var(--ink-dim); border-left: 0; vertical-align: middle; transform: translateY(-1px); }
-/* the read-out */
-.ld-display { position: absolute; top: 50%; left: calc(var(--edge) + clamp(90px, 9vw, 160px)); right: var(--gut); transform: translateY(-50%); display: grid; justify-items: start; gap: clamp(10px, 1.4vw, 18px); }
+.ld-ticks line { stroke: rgb(255 255 255 / .3); stroke-width: 1.6; stroke-linecap: round; }
+.ld-ticks line.mj { stroke: rgb(255 255 255 / .7); stroke-width: 2.4; }
+.ld-nums text { fill: rgb(255 255 255 / .6); font: 500 30px var(--font); text-anchor: end; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ld-dots circle { fill: rgb(255 255 255 / .24); }
+.ld-pointer { position: absolute; top: 50%; left: calc(var(--edge) - 66px); height: 84px; margin-top: -42px; display: flex; align-items: center; }
+.ld-win { position: relative; width: 86px; height: 84px; border: 1px solid rgb(255 255 255 / .24); border-radius: 12px; background: rgb(255 255 255 / .05); display: grid; place-items: center; }
+.ld-win i { width: 56px; height: 2.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 16px rgb(255 255 255 / .5); }
+.ld-win::before { content: ""; position: absolute; left: -150px; top: 50%; width: 30px; height: 2px; background: var(--red); }
+.ld-tag { margin-left: 20px; font-size: .875rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-dim); }
+.ld-tag::before { content: ""; display: inline-block; margin-right: 10px; border: 5px solid transparent; border-right: 7px solid var(--ink-dim); border-left: 0; vertical-align: middle; transform: translateY(-1px); }
+.ld-display { position: absolute; top: 50%; left: calc(var(--edge) + clamp(110px, 10vw, 190px)); right: var(--gut); transform: translateY(-50%); display: grid; justify-items: start; gap: clamp(12px, 1.6vw, 24px); }
 .ld-display p { margin: 0; }
-.ld-title { font-size: clamp(1rem, 1.9vw, 1.75rem); font-weight: 500; letter-spacing: -.01em; color: var(--ink-dim); }
-.ld-title sup { margin-left: .4em; font-size: .42em; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1.4em; color: var(--ink-dim); }
-.ld-pill { padding: .02em .32em .04em; border-radius: 999px; background: rgb(255 255 255 / .07); font-size: clamp(3.4rem, 11vw, 10rem); font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ld-title { font-size: clamp(1.4rem, 3vw, 3rem); font-weight: 500; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; color: var(--ink); }
+.ld-title sup { margin-left: .5em; font-size: .3em; letter-spacing: .02em; vertical-align: 2em; color: var(--ink-dim); }
+.ld-pill { display: flex; padding: .04em .3em .06em; border-radius: 999px; background: rgb(255 255 255 / .07); font-size: clamp(4rem, 15vw, 15rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .ld-dim { color: rgb(255 255 255 / .28); }
-.ld-unit { font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 500; color: var(--red); }
-.ld-top { position: absolute; top: calc(var(--gut) + 6px); right: var(--gut); display: flex; align-items: center; gap: 10px; font-size: clamp(1rem, 1.6vw, 1.375rem); font-weight: 500; font-variant-numeric: tabular-nums; }
-.ld-ring { width: 20px; height: 20px; transform: rotate(-90deg); }
+/* the last two digits roll like an odometer; a vertical blur follows their speed */
+.ld-roll { display: flex; height: 1em; overflow: hidden; filter: url(#ld-mb); }
+.ld-col { display: flex; flex-direction: column; will-change: transform; }
+.ld-col span { height: 1em; line-height: 1; }
+.ld-unit { font-size: clamp(1.1rem, 2vw, 2rem); font-weight: 500; letter-spacing: -.03em; text-transform: uppercase; color: var(--red); }
+.ld-top { position: absolute; top: calc(var(--gut) + 6px); right: var(--gut); display: flex; align-items: center; gap: 12px; font-size: clamp(1.1rem, 1.8vw, 1.6rem); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ld-ring { width: 22px; height: 22px; transform: rotate(-90deg); }
 .ld-ring circle { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 3; }
-.ld-ring .ld-ring-on { stroke: #fff; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ld-ring .ld-ring-on { stroke: var(--red); stroke-dasharray: 1; stroke-dashoffset: 1; }
 @media (max-width: 760px) {
-  .loader { --edge: 40vw; }
+  .loader { --edge: 36vw; }
+  .ld-title { font-size: 1rem; white-space: nowrap; }
   .ld-tag { display: none; }
-  .ld-nums text { font-size: 26px; }
-  .ld-display { left: calc(var(--edge) + 36px); }
-  .ld-pill { font-size: clamp(2.8rem, 15vw, 4.4rem); }
+  .ld-nums text { font-size: 34px; }
+  .ld-pointer { left: calc(var(--edge) - 56px); } .ld-win { width: 70px; height: 70px; } .ld-win i { width: 44px; }
+  .ld-display { left: calc(var(--edge) + 30px); }
+  .ld-pill { font-size: clamp(2.8rem, 15vw, 4.6rem); }
+  .ld-bg { background-position: 60% 30%; }
 }
 .cover { position: fixed; inset: 0; z-index: var(--z-cover); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; pointer-events: none; }
 .cover i { background: var(--night); transform: translateY(100%); }
