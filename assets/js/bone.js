@@ -264,7 +264,7 @@
       { tie: [.22], at: [.9, .6], off: 62 },
       { tie: [.78], at: [.1, .66], off: 84 },
     ];
-    const N = 26, G = 1800, ITER = 16, DT = 1 / 120, STIFF = .55; // STIFF: how much the cable resists bending (a fibre cable, not a rope)
+    const N = 26, G = 2200, ITER = 16, DT = 1 / 120, STIFF = .3; // STIFF: how much the cable resists bending (a fibre cable, not a rope)
     const R = DEF.map((d) => { const m = document.createElement('i'); m.className = 'rope-pin'; m.style.left = d.at[0] * 100 + '%'; m.style.top = d.at[1] * 100 + '%'; back.append(m);
       return { ...d, m, p: [], q: [], len: 0, on: true, grab: 1 }; });
     let W = 0, H = 0, dpr = 1, raf = 0, acc = 0, last = 0, visible = false, settled = 0;
@@ -281,15 +281,17 @@
         r.p = Array.from({ length: N }, (_, i) => { const t = i / (N - 1); return [ax + (bx - ax) * t, ay + (by - ay) * t + Math.sin(t * Math.PI) * 24]; }); r.q = r.p.map((v) => [...v]); });
     };
     const step = () => {
-      const rot = gsap.getProperty(stage, 'rotationY');
+      const rot = gsap.getProperty(stage, 'rotationY'), floor = H * 2 - 18;
       R.forEach((r) => {
         const want = rot < r.off;
-        if (r.on && !want) r.on = false; // unplugged: no kick, it just lets go
+        if (r.on && !want) { r.on = false; // unplugged: the plug pops out away from the card, then the cable drops
+          r.len = Math.max(r.len, (floor - tieY + 90) / (N - 1)); // long enough to reach the floor and lie on it
+          const side = r.p[N - 1][0] < W / 2 ? -1 : 1; for (let i = N - 6; i < N; i++) { const f = (i - N + 7) / 6; r.q[i][0] -= side * 5 * f; r.q[i][1] += 3 * f; } }
         if (!r.on && want) { r.on = true; r.grab = 0; }
         // while plugged in, the cable pays out as the section above scrolls away, so it never stretches like rubber
         if (r.on) { const [bx, by] = pinXY(r), need = Math.hypot(bx - ax0(r), by - tieY) * 1.1 / (N - 1); if (need > r.len) r.len = need; }
         const [ax, ay] = tieXY(r);
-        for (let i = 0; i < N; i++) { const p = r.p[i], q = r.q[i], vx = (p[0] - q[0]) * .955, vy = (p[1] - q[1]) * .955; q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + G * DT * DT; }
+        for (let i = 0; i < N; i++) { const p = r.p[i], q = r.q[i], vx = (p[0] - q[0]) * .996, vy = (p[1] - q[1]) * .996; q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + G * DT * DT; }
         const end = r.on ? pinXY(r) : null; if (r.on && r.grab < 1) { // plugging back in: the loose end is drawn slowly towards its socket (about 1.6 s), then locks
           r.grab = Math.min(1, r.grab + DT / 1.6); const e = r.p[N - 1], k = .004 + .05 * r.grab * r.grab * (3 - 2 * r.grab); e[0] += (end[0] - e[0]) * k; e[1] += (end[1] - e[1]) * k;
           if (r.grab >= 1 && Math.hypot(end[0] - e[0], end[1] - e[1]) > 2) r.grab = .999; }
@@ -303,6 +305,8 @@
           // bending stiffness: every point is pulled a little towards the middle of its two neighbours
           for (let i = 1; i < N - 1; i++) { if (i === N - 2 && end && r.grab >= 1) continue; const a0 = r.p[i - 1], b0 = r.p[i + 1], c = r.p[i];
             c[0] += ((a0[0] + b0[0]) / 2 - c[0]) * STIFF * .25; c[1] += ((a0[1] + b0[1]) / 2 - c[1]) * STIFF * .25; }
+          // the floor: the bottom of the screen area the card sits in; cables land on it, slide a little and stop
+          for (let i = 1; i < N; i++) { const p = r.p[i], q = r.q[i]; if (p[1] > floor) { const vy = p[1] - q[1]; p[1] = floor; q[1] = floor + vy * .25; q[0] += (p[0] - q[0]) * .35; } }
         }
       });
     };
