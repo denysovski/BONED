@@ -504,14 +504,19 @@
         aim.s = Math.hypot(pin.clientWidth / hw, pin.clientHeight / hh) * 1.08; // the counter, an ellipse, covers the corners too
         gsap.set(word, { transformOrigin: `${aim.x}px ${aim.y}px` }); };
       origin(); document.fonts?.ready.then(() => { origin(); ScrollTrigger.refresh(); }); on(window, 'resize', origin);
-      gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true } })
+      // the three figures rise in once, the first time the picture is open, and then stay: they are not tied to the
+      // scrub, so a refresh, a fast scroll or scrolling back can never play their fade a second time
+      const stats = $$('[data-zoom-stats] > div', under); let shown = false;
+      gsap.set(stats, { yPercent: 60, opacity: 0 });
+      const showStats = () => { if (shown) return; shown = true; gsap.to(stats, { yPercent: 0, opacity: 1, stagger: .08, duration: .7, ease: 'expo.out', overwrite: true }); };
+      gsap.timeline({ scrollTrigger: { trigger: zoom, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true, onUpdate: (st) => { if (st.progress > .74) showStats(); } } })
         // first the O slides to the middle, then it grows around its own centre, so the ring stays even
         .to(word, { x: () => aim.dx, y: () => aim.dy, ease: 'power2.inOut', duration: .22 }, 0)
         .to(word, { scale: () => aim.s, ease: 'power2.in', duration: .8 }, 0)
         .to(under, { opacity: 1, ease: 'none', duration: .3 }, .5)
         .to(word, { opacity: 0, ease: 'none', duration: .14 }, .66)
         .from($('img', under), { scale: 1.3, ease: 'none', duration: .5 }, .5)
-        .from($$('[data-zoom-stats] > div', under), { yPercent: 60, opacity: 0, stagger: .04, ease: 'power2.out', duration: .16 }, .76);
+        .to({}, { duration: .24 }, .76);
     }
     });
 
@@ -546,8 +551,10 @@
       const st = $('[data-turn-stage]', turn), calls = $$('[data-callout]', turn);
       const place = () => calls.forEach((c) => gsap.set(c, { left: '50%', top: '50%', xPercent: +c.dataset.x < 0 ? -100 : 0, x: (+c.dataset.x / 100) * Math.min(innerWidth * .5, 560), y: (+c.dataset.y / 100) * innerHeight }));
       place(); on(window, 'resize', place);
-      gsap.timeline({ scrollTrigger: { trigger: turn, start: 'top top', end: 'bottom bottom', scrub: 1 } })
-        .fromTo(st, { rotationY: -24, rotationX: 8, scale: .86 }, { rotationY: 180, rotationX: -4, scale: 1, ease: 'none', duration: 1 })
+      const shadow = document.createElement('i'); shadow.className = 'turn-shadow'; shadow.setAttribute('aria-hidden', 'true'); st.before(shadow);
+      const face = () => { const r = gsap.getProperty(st, 'rotationY') * Math.PI / 180, sc = gsap.getProperty(st, 'scale'); shadow.style.setProperty('--face', (Math.max(.06, Math.abs(Math.cos(r))) * sc).toFixed(3)); };
+      gsap.timeline({ scrollTrigger: { trigger: turn, start: 'top top', end: 'bottom bottom', scrub: 1 }, onUpdate: face })
+        .fromTo(st, { rotationY: -24, rotationX: 8, scale: .86 }, { rotationY: 180, rotationX: -4, scale: 1, ease: 'none', duration: 1, onStart: face })
         .to(calls, { opacity: 1, stagger: .08, duration: .12, ease: 'none' }, .25)
         .to($('.turn-word .h-mega', turn), { xPercent: -18, ease: 'none', duration: 1 }, 0);
     }
