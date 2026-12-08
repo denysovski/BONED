@@ -174,7 +174,7 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
    Same type as the hero heading (Inter Tight, medium, upper case, tight tracking) and the site's colours.
    A dim robot photo sits behind as a texture. Wheel radius 760 px, drawn in a 1632 px box. */
 .loader { --edge: clamp(170px, 32vw, 470px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
-.ld-bg { position: absolute; inset: 0; background: url(../img/hero-bg-1600.webp) 72% 30% / cover no-repeat; opacity: .26; filter: grayscale(1) contrast(1.1); }
+.ld-bg { position: absolute; inset: -40px; background: url(../img/hero-bg-1600.webp) 72% 30% / cover no-repeat; opacity: .3; filter: grayscale(1) blur(14px); }
 .loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .82) 34%, rgb(10 10 10 / .45) 70%, rgb(10 10 10 / .7)), radial-gradient(ellipse at 70% 50%, transparent 30%, rgb(10 10 10 / .6) 85%); }
 .ld-defs { position: absolute; }
 .ld-in { position: absolute; inset: 0; z-index: 2; }
@@ -185,6 +185,9 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
 .ld-ticks line.mj { stroke: rgb(255 255 255 / .7); stroke-width: 2.4; }
 .ld-nums text { fill: rgb(255 255 255 / .6); font: 500 30px var(--font); text-anchor: end; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .ld-dots circle { fill: rgb(255 255 255 / .24); }
+/* motion blur for the wheel: six copies a fraction of a degree apart, faded in only while it turns fast */
+.ld-smear { opacity: 0; }
+.ld-smear use { opacity: .2; }
 .ld-pointer { position: absolute; top: 50%; left: calc(var(--edge) - 66px); height: 84px; margin-top: -42px; display: flex; align-items: center; }
 .ld-win { position: relative; width: 86px; height: 84px; border: 1px solid rgb(255 255 255 / .24); border-radius: 12px; background: rgb(255 255 255 / .05); display: grid; place-items: center; }
 .ld-win i { width: 56px; height: 2.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 16px rgb(255 255 255 / .5); }
@@ -782,6 +785,8 @@ html.nav-red-open .nav-bar { background: rgb(17 17 17 / .9); color: var(--ink); 
    gets none of this. Keep the reveal lists in step with RV in bone.js. */
 html.js img:not(.is-in) { opacity: 0; }
 html.motion img.is-in { animation: img-in 1.1s var(--ease) backwards; }
+/* the hero photos have their own intro in bone.js; a second fade here made them twitch */
+html.motion :is(.hero, .p-hero) img.is-in { animation: none; }
 @keyframes img-in { from { opacity: 0; filter: blur(14px); } }
 @media (max-width: 760px) { html.motion img.is-in { animation-name: img-in-soft; } }
 @keyframes img-in-soft { from { opacity: 0; } }

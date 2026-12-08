@@ -130,7 +130,8 @@ function loaderMarkup() {
   <div class="ld-in">
     <div class="ld-wheelwrap" data-ld-wrap>
       <div class="ld-dial ld-dots" data-ld-dots><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}">${dots.join('')}</svg></div>
-      <div class="ld-dial" data-ld-wheel><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}"><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></svg></div>
+      <div class="ld-dial" data-ld-wheel><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}"><g id="ld-wh"><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></g></svg></div>
+      <div class="ld-dial ld-smear" data-ld-wheel-blur><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}">${[-.9, -.6, -.3, .3, .6, .9].map((o) => `<use href="#ld-wh" transform="rotate(${o})"/>`).join('')}</svg></div>
       <div class="ld-pointer"><span class="ld-win"><i></i></span><span class="ld-tag">Year</span></div>
     </div>
     <div class="ld-display">

@@ -63,7 +63,7 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), dots = q('[data-ld-dots]'), ring = q('.ld-ring-on'), cols = $$('[data-ld-col]', loader), blur = q('[data-ld-blur]');
+      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), wheelBlur = q('[data-ld-wheel-blur]'), dots = q('[data-ld-dots]'), ring = q('.ld-ring-on'), cols = $$('[data-ld-col]', loader), blur = q('[data-ld-blur]');
       const now = new Date(); q('[data-ld-time]').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       const crit = $$('.hero img');
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
@@ -74,7 +74,9 @@
         em = em || parseFloat(getComputedStyle(cols[0]).fontSize) || 100;
         cols[0].style.transform = `translateY(${-(tens % 10) * em}px)`; cols[1].style.transform = `translateY(${-units * em}px)`;
         const speed = Math.abs(S.y - prev) * em; prev = S.y; blur.setAttribute('stdDeviation', `0 ${Math.min(14, speed * .35).toFixed(2)}`);
-        gsap.set(wheel, { rotation: (S.y - 2020) * STEP }); gsap.set(dots, { rotation: (S.y - 2020) * STEP * .6 });
+        const k = Math.min(1, speed / em / .28); // 0 at rest, 1 at full speed: fade the smeared copy of the wheel in
+        gsap.set([wheel, wheelBlur], { rotation: (S.y - 2020) * STEP }); gsap.set(dots, { rotation: (S.y - 2020) * STEP * .6 });
+        wheel.style.opacity = 1 - k * .45; wheelBlur.style.opacity = k * .9;
         const y = Math.floor(S.y + .02); if (y !== shown) { shown = y; click(y % 4 === 0); } };
       show();
       gsap.timeline()
@@ -82,7 +84,7 @@
         .from(q('.ld-in'), { opacity: 0, duration: .5, ease: 'power2.out' }, 0)
         .from(q('[data-ld-wrap]'), { xPercent: -8, duration: 1.1, ease: 'expo.out' }, 0)
         .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-unit')], { y: 18, opacity: 0, duration: .7, stagger: .07, ease: 'expo.out' }, .1)
-        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => blur.setAttribute('stdDeviation', '0 0') }, .3)
+        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => { blur.setAttribute('stdDeviation', '0 0'); wheel.style.opacity = 1; wheelBlur.style.opacity = 0; } }, .3)
         .to(ring, { strokeDashoffset: 0, duration: 2.4, ease: 'none' }, .1);
       firstRun = new Promise((done) => {
         Promise.race([Promise.all([assets, wait(2600)]), wait(4500)]).then(() => {
@@ -426,7 +428,9 @@
     $$('[data-rise]', main).forEach((h) => {
       const l = $$('.rise-line > span', h); if (!l.length || reduce) return;
       ScrollTrigger.create({ trigger: h, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() =>
-        gsap.fromTo(l, { yPercent: 110, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 1.2, stagger: .08, ease: 'expo.out' })) });
+        (h.id === 'h-hero' // the first headline of the site rises slower than the rest
+          ? gsap.fromTo(l, { yPercent: 110, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 2, stagger: .16, ease: 'power4.out', delay: .15 })
+          : gsap.fromTo(l, { yPercent: 110, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 1.2, stagger: .08, ease: 'expo.out' }))) });
     });
 
     // First screen: the hero photo opens from below, the background settles, the small print follows.
