@@ -978,10 +978,14 @@
       // The new page sets itself up under the cover (at most 1.2 s), then its intro plays as the cover leaves.
       let open; const gate = new Promise((r) => (open = r));
       try { initPage(gate, true); } catch (err) { console.error(err); }
-      if (url.hash) { const t = $(url.hash); if (t) jump(t, false); }
       $('#main').focus({ preventScroll: true }); live.textContent = doc.title;
       // scrolling comes back once the new page is in place; a page that is still scrolled or hidden then gets rescued
-    setTimeout(() => { lenis?.start(); lenis?.scrollTo(0, { immediate: true, force: true }); ScrollTrigger.refresh(); }, c ? 500 : 0);
+    // a link with a #section lands there: the jump happens after the layout is measured, and nothing sends the page back to the top
+    setTimeout(() => { lenis?.start(); ScrollTrigger.refresh(); let t = url.hash && $(url.hash);
+      // a hidden heading inside a pinned section (the horizontal system tour) stands for the whole section: go to its start
+      const pinSec = t && t.classList.contains('vh') && t.closest('[data-hcase], section'); if (pinSec) t = pinSec;
+      if (t) { if (lenis) lenis.scrollTo(t, { offset: pinSec ? 0 : ($('[data-rnav]') ? -170 : -80), immediate: true, force: true }); else t.scrollIntoView(); }
+      else lenis?.scrollTo(0, { immediate: true, force: true }); }, c ? 500 : 0);
     [1300, 2600, 4500].forEach((t) => setTimeout(rescue, t));
     if (c) { gsap.to(c.children, { yPercent: -100, duration: .65, ease: 'expo.inOut', stagger: .035, onComplete: () => c.remove() }); setTimeout(() => c.remove(), 1400); setTimeout(open, 60); }
       else open();
