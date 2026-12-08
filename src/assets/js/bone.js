@@ -274,9 +274,11 @@
       return { ...d, m, p: [], q: [], len: 0, on: true, grab: 1, scuffs, tears }; });
     let W = 0, H = 0, dpr = 1, raf = 0, acc = 0, last = 0, visible = false, settled = 0;
     // the canvas reaches one screen above the section, so the cables come down from the section before
-    const tieXY = (r) => [r.tie[0] * W, H + r.tie[1] * H];
+    // the cables come out from under the section with the three figures, which lies over them like a blanket
+    const above = $('[data-zoom]', main); let tieY = 0;
+    const tieXY = (r) => [r.tie[0] * W, tieY];
     // plug positions are read from the page once per frame, not on every physics step (that forced a layout each time)
-    const measure = () => { const b = cv.getBoundingClientRect(); R.forEach((r) => { const a = r.m.getBoundingClientRect(); r.end = [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; }); };
+    const measure = () => { const b = cv.getBoundingClientRect(); tieY = above ? above.getBoundingClientRect().bottom - b.top - 30 : H * .02; R.forEach((r) => { const a = r.m.getBoundingClientRect(); r.end = [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; }); };
     const pinXY = (r) => r.end;
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 1.5); W = pin.clientWidth; H = pin.clientHeight; cv.width = W * dpr; cv.height = H * 2 * dpr; measure();
@@ -290,6 +292,8 @@
         if (r.on && !want) { r.on = false; const e = r.p[N - 1], f = r.q[N - 1]; f[0] = e[0] + (e[0] < W / 2 ? 6 : -6); f[1] = e[1] + 8; } // unplugged: a small jolt outwards
         if (!r.on && want) { r.on = true; r.grab = 0; }
         const [ax, ay] = tieXY(r);
+        // the cable pays out as that section scrolls away, so it never stretches and the loose end stays in view
+        { const [bx, by] = pinXY(r), need = Math.hypot(bx - ax, by - ay) * 1.08 / (N - 1); if (need > r.len) r.len = need; }
         for (let i = 0; i < N; i++) { const p = r.p[i], q = r.q[i], vx = (p[0] - q[0]) * .992, vy = (p[1] - q[1]) * .992; q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + G * DT * DT; }
         const end = r.on ? pinXY(r) : null; if (r.on && r.grab < 1) r.grab = Math.min(1, r.grab + .045);
         for (let k = 0; k < ITER; k++) {
@@ -314,10 +318,10 @@
       // drawn on a small canvas and scaled up, which softens it like a blur at a fraction of the cost
       const sw = Math.ceil(W * SH), shh = Math.ceil(H * 2 * SH); if (sh.width !== sw || sh.height !== shh) { sh.width = sw; sh.height = shh; }
       sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, sw, shh); sctx.setTransform(SH, 0, 0, SH, 0, 0); sctx.lineCap = 'round'; sctx.lineJoin = 'round';
-      const main_ = ctx; ctx = sctx; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = T + 8; R.forEach((r) => { path(r, 14, 22); ctx.stroke(); }); ctx = main_;
+      const main_ = ctx; ctx = sctx; ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = T + 8; R.forEach((r) => { path(r, 14, 22); ctx.stroke(); }); ctx = main_;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(sh, 0, 0, sw / SH * dpr, shh / SH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // contact shadow: a few faint wide strokes instead of a second blur
-      [[T + 4, .12, 5, 7], [T + 1.5, .16, 4, 6], [T - 1, .18, 3.5, 5]].forEach(([w, al, ox, oy]) => { ctx.strokeStyle = `rgba(0,0,0,${al})`; ctx.lineWidth = w; R.forEach((r) => { path(r, ox, oy); ctx.stroke(); }); });
+      [[T + 1.5, .08, 4, 6]].forEach(([w, al, ox, oy]) => { ctx.strokeStyle = `rgba(0,0,0,${al})`; ctx.lineWidth = w; R.forEach((r) => { path(r, ox, oy); ctx.stroke(); }); });
       R.forEach((r) => {
         // a round cable: shaded from a dark lower edge to a lit upper edge
         [[T + 1.5, '#000', 0, 0], [T, '#0b0b0b', .6, .9], [T - 2, '#1b1b1c', -.3, -.4], [T - 4.5, '#2c2c2e', -.9, -1.3], [1.3, 'rgba(255,255,255,.32)', -1.6, -2.4]].forEach(([w, c, ox, oy]) => { ctx.strokeStyle = c; ctx.lineWidth = w; path(r, ox, oy); ctx.stroke(); });

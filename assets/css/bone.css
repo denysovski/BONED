@@ -246,7 +246,7 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 @media (max-width: 640px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: auto; min-height: 180px; } }
 
 /* zoom through the word */
-.zoom { height: 260vh; position: relative; }
+.zoom { height: 260vh; position: relative; z-index: 3; } /* lies over the cables of the next section, which come out from under it */
 .zoom-pin { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; place-items: center; }
 .zoom-word { position: relative; margin: 0; font-size: clamp(7rem, 29vw, 30rem); font-weight: 500; line-height: .8; letter-spacing: -.045em; color: var(--ink); white-space: nowrap; will-change: transform; }
 .zoom-word span { display: inline-block; }
