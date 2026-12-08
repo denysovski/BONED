@@ -243,6 +243,99 @@
     cleanups.push(() => { ro.disconnect(); cancelAnimationFrame(raf); cv.remove(); });
   }
 
+  // Turn card: four red ropes pinned into the front of the card, tied off outside the frame. They are real
+  // verlet ropes (gravity, length, stiffness, a little air drag) whose card end follows the pin as the card turns.
+  // As the card swings round, the pins let go one by one and the ropes fall and swing from their ties; scrolling
+  // back hooks them on again. The pins are tiny hidden markers inside the card, so the browser does the 3D
+  // projection and the ropes always meet the card exactly. Drawn on one canvas with a soft shadow on the backdrop.
+  function ropes(turn, stage) {
+    const pin = $('.turn-pin', turn), front = $('.turn-card:not(.back)', stage); if (!pin || !front) return;
+    const cv = document.createElement('canvas'); cv.className = 'turn-ropes'; cv.setAttribute('aria-hidden', 'true'); pin.append(cv);
+    const ctx = cv.getContext('2d');
+    // where each rope is tied (share of the frame) and pinned (share of the card), and the angle it lets go at
+    const DEF = [
+      { tie: [.05, -.01], at: [.1, .26], off: 18 },
+      { tie: [.95, -.01], at: [.9, .28], off: 40 },
+      { tie: [.015, .3], at: [.08, .58], off: 62 },
+      { tie: [.985, .34], at: [.92, .66], off: 84 },
+    ];
+    const N = 26, G = 2200, ITER = 18, DT = 1 / 120;
+    const R = DEF.map((d) => { const m = document.createElement('i'); m.className = 'rope-pin'; m.style.left = d.at[0] * 100 + '%'; m.style.top = d.at[1] * 100 + '%'; front.append(m);
+      return { ...d, m, p: [], q: [], len: 0, on: true, grab: 1 }; });
+    let W = 0, H = 0, dpr = 1, raf = 0, acc = 0, last = 0, visible = false, settled = 0;
+    const tieXY = (r) => [r.tie[0] * W, r.tie[1] * H];
+    const pinXY = (r) => { const a = r.m.getBoundingClientRect(), b = cv.getBoundingClientRect(); return [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; };
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = pin.clientWidth; H = pin.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+      R.forEach((r) => { const [ax, ay] = tieXY(r), [bx, by] = pinXY(r); r.len = Math.hypot(bx - ax, by - ay) * 1.06 / (N - 1);
+        r.p = Array.from({ length: N }, (_, i) => { const t = i / (N - 1); return [ax + (bx - ax) * t, ay + (by - ay) * t + Math.sin(t * Math.PI) * 18]; }); r.q = r.p.map((v) => [...v]); });
+    };
+    const step = () => {
+      const rot = gsap.getProperty(stage, 'rotationY');
+      R.forEach((r) => {
+        const want = rot < r.off;
+        if (r.on && !want) { r.on = false; const e = r.p[N - 1], f = r.q[N - 1]; f[0] = e[0] - (Math.random() * 10 - 2); f[1] = e[1] + 6; } // the pin pops: a small kick
+        if (!r.on && want) { r.on = true; r.grab = 0; }
+        const [ax, ay] = tieXY(r);
+        for (let i = 0; i < N; i++) { const p = r.p[i], q = r.q[i], vx = (p[0] - q[0]) * .992, vy = (p[1] - q[1]) * .992; q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + G * DT * DT; }
+        const end = r.on ? pinXY(r) : null; if (r.on && r.grab < 1) r.grab = Math.min(1, r.grab + .045);
+        for (let k = 0; k < ITER; k++) {
+          r.p[0][0] = ax; r.p[0][1] = ay;
+          if (end) { const e = r.p[N - 1], g = r.grab * r.grab * (3 - 2 * r.grab); e[0] += (end[0] - e[0]) * g; e[1] += (end[1] - e[1]) * g; }
+          for (let i = 0; i < N - 1; i++) { const a = r.p[i], b = r.p[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6, df = (d - r.len) / d * .5;
+            if (d <= r.len && end) continue; // a rope pulls, it never pushes
+            const wa = i === 0 ? 0 : 1, wb = i + 1 === N - 1 && end && r.grab >= 1 ? 0 : 1, s = wa + wb || 1;
+            a[0] += dx * df * 2 * wa / s; a[1] += dy * df * 2 * wa / s; b[0] -= dx * df * 2 * wb / s; b[1] -= dy * df * 2 * wb / s; }
+        }
+      });
+    };
+    const path = (r, ox = 0, oy = 0) => { const p = r.p; ctx.beginPath(); ctx.moveTo(p[0][0] + ox, p[0][1] + oy);
+      for (let i = 1; i < N - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; ctx.quadraticCurveTo(p[i][0] + ox, p[i][1] + oy, mx + ox, my + oy); }
+      ctx.lineTo(p[N - 1][0] + ox, p[N - 1][1] + oy); };
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // shadow on the backdrop: offset, soft, darker where the rope hangs close
+      ctx.save(); ctx.filter = 'blur(6px)'; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 9; R.forEach((r) => { path(r, 10, 16); ctx.stroke(); }); ctx.restore();
+      R.forEach((r) => {
+        // a braided cable: dark jacket edge, red body, fibres along it, a twisted weave across it, a soft highlight
+        const T = 7;
+        ctx.strokeStyle = '#4a0202'; ctx.lineWidth = T + 1.6; path(r); ctx.stroke();
+        ctx.strokeStyle = '#c8100c'; ctx.lineWidth = T; path(r); ctx.stroke();
+        ctx.lineWidth = .7; [[-2.2, 'rgba(255,90,80,.35)'], [-.7, 'rgba(120,0,0,.45)'], [.8, 'rgba(255,70,60,.25)'], [2.3, 'rgba(90,0,0,.5)']].forEach(([o, c]) => { ctx.strokeStyle = c; path(r, o * .6, o); ctx.stroke(); });
+        // the weave: short slanted strands every few pixels, the slant turning with the cable
+        const pts = []; for (let i = 0; i < N - 1; i++) { const a = r.p[i], b = r.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(d / 4.2)); for (let k = 0; k < n; k++) { const t = k / n; pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])]); } }
+        ctx.lineWidth = 1.1; ctx.lineCap = 'butt';
+        pts.forEach(([x, y, an], i) => { const nx = Math.cos(an + Math.PI / 2), ny = Math.sin(an + Math.PI / 2), tx = Math.cos(an), ty = Math.sin(an), sl = i % 2 ? 1.6 : -1.6;
+          ctx.strokeStyle = i % 2 ? 'rgba(70,0,0,.55)' : 'rgba(255,120,110,.28)';
+          ctx.beginPath(); ctx.moveTo(x - nx * T * .45 - tx * sl, y - ny * T * .45 - ty * sl); ctx.lineTo(x + nx * T * .45 + tx * sl, y + ny * T * .45 + ty * sl); ctx.stroke(); });
+        ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,190,180,.35)'; ctx.lineWidth = 1.2; path(r, -1, -1.8); ctx.stroke();
+        // metal ends: a plug into the card (or a loose plug once it lets go) and a clamp where it is tied
+        const plug = (q, prev, len, w) => { const an = Math.atan2(q[1] - prev[1], q[0] - prev[0]); ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(an);
+          const g = ctx.createLinearGradient(0, -w / 2, 0, w / 2); g.addColorStop(0, '#f2f2f2'); g.addColorStop(.35, '#9a9a9a'); g.addColorStop(.7, '#3c3c3c'); g.addColorStop(1, '#8a8a8a');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-len, -w / 2, len, w, 2); ctx.fill();
+          ctx.fillStyle = 'rgba(0,0,0,.35)'; for (let k = 1; k < 4; k++) ctx.fillRect(-len + k * len / 4, -w / 2, .8, w);
+          ctx.restore(); };
+        plug(r.p[N - 1], r.p[N - 3], r.on ? 13 : 11, 10);
+        plug(r.p[0], r.p[2], -12, 11);
+      });
+    };
+    const loop = (now) => {
+      raf = 0; if (!visible) return;
+      acc = Math.min(acc + (last ? (now - last) / 1000 : DT), .1); last = now;
+      let moved = 0; while (acc >= DT) { step(); acc -= DT; }
+      R.forEach((r) => r.p.forEach((p, i) => { moved = Math.max(moved, Math.abs(p[0] - r.q[i][0]) + Math.abs(p[1] - r.q[i][1])); }));
+      draw();
+      settled = moved < .02 ? settled + 1 : 0;
+      if (settled < 30) raf = requestAnimationFrame(loop); else last = 0;
+    };
+    const wake = () => { settled = 0; if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
+    size();
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(pin);
+    ScrollTrigger.create({ trigger: turn, start: 'top bottom', end: 'bottom top', onUpdate: wake });
+    const ro = new ResizeObserver(() => { size(); wake(); }); ro.observe(pin);
+    cleanups.push(() => { ro.disconnect(); cancelAnimationFrame(raf); cv.remove(); R.forEach((r) => r.m.remove()); });
+  }
+
   function openMenu() {
     if (!menu) return; lastFocus = document.activeElement; menu.classList.add('is-open'); menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.firstChild.textContent = 'Close ';
     lenis?.stop(); html.classList.add('nav-red-open'); setTimeout(() => $('.menu-big a', menu)?.focus({ preventScroll: true }), 350);
@@ -557,6 +650,7 @@
         .fromTo(st, { rotationY: -24, rotationX: 8, scale: .86 }, { rotationY: 180, rotationX: -4, scale: 1, ease: 'none', duration: 1, onStart: face })
         .to(calls, { opacity: 1, stagger: .08, duration: .12, ease: 'none' }, .25)
         .to($('.turn-word .h-mega', turn), { xPercent: -18, ease: 'none', duration: 1 }, 0);
+      if (fine && matchMedia('(min-width: 861px)').matches) ropes(turn, st);
     }
     });
 
