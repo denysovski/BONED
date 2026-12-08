@@ -171,53 +171,53 @@ html.nav-red .nav-bar { background: rgb(17 17 17 / .9); }
 
 html.visited .loader, html.js:not(.motion) .loader { display: none; }
 /* ---------- preloader: a tuning dial of years, 2020 to 2048 ----------
-   Same type as the hero heading (Inter Tight, medium, upper case, tight tracking) and the site's colours.
-   A dim robot photo sits behind as a texture. Wheel radius 760 px, drawn in a 1632 px box. */
-.loader { --edge: clamp(170px, 32vw, 470px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
+   Minimal and heavy: hero type (Inter Tight, medium, upper case, tight), white, grey and one red. A blurred robot
+   photo behind as texture. Wheel radius 760 px in a 1640 px box; --edge is where its right edge sits. */
+.loader { --edge: clamp(150px, 27vw, 420px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
 .ld-bg { position: absolute; inset: -40px; background: url(../img/hero-bg-1600.webp) 72% 30% / cover no-repeat; opacity: .3; filter: grayscale(1) blur(14px); }
-.loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .82) 34%, rgb(10 10 10 / .45) 70%, rgb(10 10 10 / .7)), radial-gradient(ellipse at 70% 50%, transparent 30%, rgb(10 10 10 / .6) 85%); }
+.loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .85) 30%, rgb(10 10 10 / .5) 70%, rgb(10 10 10 / .75)); }
 .ld-defs { position: absolute; }
 .ld-in { position: absolute; inset: 0; z-index: 2; }
-.ld-wheelwrap { position: absolute; inset: 0; will-change: transform; }
-.ld-dial { position: absolute; top: 50%; left: calc(var(--edge) - 1632px + 56px); width: 1632px; height: 1632px; margin-top: -816px; will-change: transform; }
+/* the wheel fades out above and below, so only the stretch around the needle reads */
+.ld-wheelwrap { position: absolute; inset: 0; will-change: transform; -webkit-mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); }
+.ld-dial { position: absolute; top: 50%; left: calc(var(--edge) - 1640px + 60px); width: 1640px; height: 1640px; margin-top: -820px; will-change: transform; }
 .ld-dial svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
-.ld-ticks line { stroke: rgb(255 255 255 / .3); stroke-width: 1.6; stroke-linecap: round; }
-.ld-ticks line.mj { stroke: rgb(255 255 255 / .7); stroke-width: 2.4; }
-.ld-nums text { fill: rgb(255 255 255 / .6); font: 500 30px var(--font); text-anchor: end; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.ld-dots circle { fill: rgb(255 255 255 / .24); }
-/* motion blur for the wheel: six copies a fraction of a degree apart, faded in only while it turns fast */
+.ld-rim { fill: none; stroke: rgb(255 255 255 / .14); stroke-width: 1.5; }
+.ld-ticks line { stroke: rgb(255 255 255 / .35); stroke-width: 2; }
+.ld-ticks line.mj { stroke: #fff; stroke-width: 4; }
+.ld-nums text { fill: rgb(255 255 255 / .38); font: 500 40px var(--font); text-anchor: end; letter-spacing: -.04em; transition: fill .2s; }
+.ld-nums text.on { fill: var(--red); }
 .ld-smear { opacity: 0; }
 .ld-smear use { opacity: .2; }
-.ld-pointer { position: absolute; top: 50%; left: calc(var(--edge) - 66px); height: 84px; margin-top: -42px; display: flex; align-items: center; }
-.ld-win { position: relative; width: 86px; height: 84px; border: 1px solid rgb(255 255 255 / .24); border-radius: 12px; background: rgb(255 255 255 / .05); display: grid; place-items: center; }
-.ld-win i { width: 56px; height: 2.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 16px rgb(255 255 255 / .5); }
-.ld-win::before { content: ""; position: absolute; left: -150px; top: 50%; width: 30px; height: 2px; background: var(--red); }
-.ld-tag { margin-left: 20px; font-size: .875rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-dim); }
-.ld-tag::before { content: ""; display: inline-block; margin-right: 10px; border: 5px solid transparent; border-right: 7px solid var(--ink-dim); border-left: 0; vertical-align: middle; transform: translateY(-1px); }
-.ld-display { position: absolute; top: 50%; left: calc(var(--edge) + clamp(110px, 10vw, 190px)); right: var(--gut); transform: translateY(-50%); display: grid; justify-items: start; gap: clamp(12px, 1.6vw, 24px); }
+/* the needle: one red line from the wheel to the read-out */
+.ld-needle { position: absolute; top: 50%; left: calc(var(--edge) - 70px); width: clamp(90px, 9vw, 170px); height: 3px; margin-top: -1.5px; background: var(--red); transform-origin: 0 50%; }
+.ld-needle::after { content: ""; position: absolute; right: -5px; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+.ld-display { position: absolute; top: 50%; left: calc(var(--edge) + clamp(40px, 5vw, 120px)); right: var(--gut); transform: translateY(-50%); display: grid; justify-items: start; gap: clamp(8px, 1vw, 16px); }
 .ld-display p { margin: 0; }
-.ld-title { font-size: clamp(1.4rem, 3vw, 3rem); font-weight: 500; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; color: var(--ink); }
-.ld-title sup { margin-left: .5em; font-size: .3em; letter-spacing: .02em; vertical-align: 2em; color: var(--ink-dim); }
-.ld-pill { display: flex; padding: .04em .3em .06em; border-radius: 999px; background: rgb(255 255 255 / .07); font-size: clamp(4rem, 15vw, 15rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-.ld-dim { color: rgb(255 255 255 / .28); }
+.ld-title { font-size: clamp(1.6rem, 3.4vw, 3.6rem); font-weight: 500; letter-spacing: -.05em; line-height: .9; text-transform: uppercase; }
+.ld-title sup { margin-left: .5em; font-size: .28em; letter-spacing: 0; vertical-align: 2.6em; color: var(--ink-dim); }
+.ld-num { display: flex; align-items: flex-start; font-size: clamp(5rem, 22vw, 22rem); font-weight: 500; letter-spacing: -.07em; line-height: 1; margin-block: -.09em !important; font-variant-numeric: tabular-nums; margin-left: -.04em !important; }
+.ld-dim { display: block; height: 1em; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .55); }
 /* the last two digits roll like an odometer; a vertical blur follows their speed */
 .ld-roll { display: flex; height: 1em; overflow: hidden; filter: url(#ld-mb); }
 .ld-col { display: flex; flex-direction: column; will-change: transform; }
 .ld-col span { height: 1em; line-height: 1; }
-.ld-unit { font-size: clamp(1.1rem, 2vw, 2rem); font-weight: 500; letter-spacing: -.03em; text-transform: uppercase; color: var(--red); }
-.ld-top { position: absolute; top: calc(var(--gut) + 6px); right: var(--gut); display: flex; align-items: center; gap: 12px; font-size: clamp(1.1rem, 1.8vw, 1.6rem); font-weight: 500; font-variant-numeric: tabular-nums; }
-.ld-ring { width: 22px; height: 22px; transform: rotate(-90deg); }
-.ld-ring circle { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 3; }
-.ld-ring .ld-ring-on { stroke: var(--red); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ld-foot { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); width: 100%; max-width: 760px; font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 500; text-transform: uppercase; letter-spacing: -.02em; }
+.ld-unit { color: var(--red); }
+.ld-bar { flex: 1; height: 3px; background: rgb(255 255 255 / .16); }
+.ld-bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+.ld-to { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.ld-top { position: absolute; top: calc(var(--gut) + 6px); right: var(--gut); margin: 0; display: flex; align-items: center; gap: 10px; font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ld-live { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: ld-blink 1s steps(2, jump-none) infinite; }
+@keyframes ld-blink { 50% { opacity: .2; } }
 @media (max-width: 760px) {
-  .loader { --edge: 36vw; }
-  .ld-title { font-size: 1rem; white-space: nowrap; }
-  .ld-tag { display: none; }
-  .ld-nums text { font-size: 34px; }
-  .ld-pointer { left: calc(var(--edge) - 56px); } .ld-win { width: 70px; height: 70px; } .ld-win i { width: 44px; }
-  .ld-display { left: calc(var(--edge) + 30px); }
-  .ld-pill { font-size: clamp(2.8rem, 15vw, 4.6rem); }
-  .ld-bg { background-position: 60% 30%; }
+  .loader { --edge: 30vw; }
+  .ld-nums text { font-size: 46px; }
+  .ld-needle { width: 44px; left: calc(var(--edge) - 40px); }
+  .ld-display { left: calc(var(--edge) + 18px); }
+  .ld-num { font-size: clamp(3.6rem, 22vw, 6rem); }
+  .ld-title { font-size: 1.5rem; }
+  .ld-foot { font-size: .875rem; }
 }
 .cover { position: fixed; inset: 0; z-index: var(--z-cover); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; pointer-events: none; }
 .cover i { background: var(--night); transform: translateY(100%); }

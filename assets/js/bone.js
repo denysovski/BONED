@@ -63,7 +63,7 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), wheelBlur = q('[data-ld-wheel-blur]'), dots = q('[data-ld-dots]'), ring = q('.ld-ring-on'), cols = $$('[data-ld-col]', loader), blur = q('[data-ld-blur]');
+      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), wheelBlur = q('[data-ld-wheel-blur]'), bar = q('[data-ld-bar]'), labs = $$('[data-y]', wheel), cols = $$('[data-ld-col]', loader), blur = q('[data-ld-blur]');
       const now = new Date(); q('[data-ld-time]').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       const crit = $$('.hero img');
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
@@ -75,7 +75,8 @@
         cols[0].style.transform = `translateY(${-(tens % 10) * em}px)`; cols[1].style.transform = `translateY(${-units * em}px)`;
         const speed = Math.abs(S.y - prev) * em; prev = S.y; blur.setAttribute('stdDeviation', `0 ${Math.min(14, speed * .35).toFixed(2)}`);
         const k = Math.min(1, speed / em / .28); // 0 at rest, 1 at full speed: fade the smeared copy of the wheel in
-        gsap.set([wheel, wheelBlur], { rotation: (S.y - 2020) * STEP }); gsap.set(dots, { rotation: (S.y - 2020) * STEP * .6 });
+        gsap.set([wheel, wheelBlur], { rotation: (S.y - 2020) * STEP }); bar.style.transform = `scaleX(${(S.y - 2020) / 28})`;
+        const near = Math.round(S.y / 4) * 4; labs.forEach((t) => t.classList.toggle('on', +t.dataset.y === near && Math.abs(S.y - near) < 1.2));
         wheel.style.opacity = 1 - k * .45; wheelBlur.style.opacity = k * .9;
         const y = Math.floor(S.y + .02); if (y !== shown) { shown = y; click(y % 4 === 0); } };
       show();
@@ -83,9 +84,9 @@
         .from(q('.ld-bg'), { opacity: 0, scale: 1.06, duration: 1.4, ease: 'power2.out' })
         .from(q('.ld-in'), { opacity: 0, duration: .5, ease: 'power2.out' }, 0)
         .from(q('[data-ld-wrap]'), { xPercent: -8, duration: 1.1, ease: 'expo.out' }, 0)
-        .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-unit')], { y: 18, opacity: 0, duration: .7, stagger: .07, ease: 'expo.out' }, .1)
+        .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-foot')], { y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'expo.out' }, .1)
         .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => { blur.setAttribute('stdDeviation', '0 0'); wheel.style.opacity = 1; wheelBlur.style.opacity = 0; } }, .3)
-        .to(ring, { strokeDashoffset: 0, duration: 2.4, ease: 'none' }, .1);
+        .from(q('[data-ld-needle]'), { scaleX: 0, duration: .9, ease: 'expo.out' }, .15);
       firstRun = new Promise((done) => {
         Promise.race([Promise.all([assets, wait(2600)]), wait(4500)]).then(() => {
           const finish = () => { lenis?.start(); done(); };
@@ -93,6 +94,7 @@
           gsap.timeline({ onComplete: () => loader.remove() })
             .to($$('[data-ld-fade]', loader), { opacity: 0, y: -10, duration: .35, stagger: .04, ease: 'power2.in' }, 0)
             .to(q('[data-ld-pill]'), { opacity: 0, filter: 'blur(14px)', scale: .96, duration: .45, ease: 'power2.in' }, .2)
+            .to(q('[data-ld-needle]'), { scaleX: 0, duration: .35, ease: 'power2.in' }, .3)
             .to(q('[data-ld-wrap]'), { xPercent: -60, duration: .8, ease: 'expo.in' }, .45)
             .to([q('.ld-bg'), loader], { opacity: 0, duration: .55, ease: 'power2.inOut' }, .85)
             .add(finish, .95);

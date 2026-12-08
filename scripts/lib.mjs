@@ -110,36 +110,33 @@ export function footer() {
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 }
 
-// First-visit loader: a tuning dial of years, like a radio. The wheel turns from 2020 to 2048 and the display counts
-// along with it. One SVG wheel turned with a CSS transform, so it stays smooth on phones.
+// First-visit loader: a tuning dial of years. Minimal and heavy: one mark per year, a label every four, a red needle
+// that runs from the wheel to a huge read-out. The wheel turns from 2020 to 2048 and the read-out rolls along.
 const DIAL = { r: 760, from: 2004, to: 2064, step: 3.2 }; // step: degrees per year
 function loaderMarkup() {
-  const { r, from, to, step } = DIAL, ticks = [], labels = [], dots = [];
-  for (let y = from; y <= to; y++) for (let k = 0; k < 5; k++) {
-    if (y === to && k) break;
-    const a = -((y - 2020) * step + k * step / 5) * Math.PI / 180, major = !k, len = major ? 44 : 20, r0 = r - len;
+  const { r, from, to, step } = DIAL, ticks = [], labels = [];
+  for (let y = from; y <= to; y++) {
+    const a = -(y - 2020) * step * Math.PI / 180, major = y % 4 === 0, r0 = r - (major ? 56 : 22);
     ticks.push(`<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * r).toFixed(1)}" y2="${(Math.sin(a) * r).toFixed(1)}"${major ? ' class="mj"' : ''}/>`);
-    if (major && y % 2 === 0) { const rl = r - 92, deg = -(y - 2020) * step; labels.push(`<text x="${rl}" y="0" transform="rotate(${deg})" dy=".35em">${y}</text>`); }
+    if (major) labels.push(`<text x="${r - 84}" y="0" transform="rotate(${-(y - 2020) * step})" dy=".35em" data-y="${y}">${y}</text>`);
   }
-  for (let d = -100; d <= 70; d += 1) { const a = d * Math.PI / 180, rr = r + 56; dots.push(`<circle cx="${(Math.cos(a) * rr).toFixed(1)}" cy="${(Math.sin(a) * rr).toFixed(1)}" r="${d % 6 ? 1.1 : 1.8}"/>`); }
-  const box = 2 * (r + 60);
+  const box = 2 * (r + 60), vb = `${-box / 2} ${-box / 2} ${box} ${box}`;
   const col = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<span>${n}</span>`).join('');
   return `<div class="loader" data-loader aria-hidden="true">
   <div class="ld-bg"></div>
   <svg class="ld-defs" width="0" height="0"><filter id="ld-mb" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="0 0" data-ld-blur/></filter></svg>
   <div class="ld-in">
     <div class="ld-wheelwrap" data-ld-wrap>
-      <div class="ld-dial ld-dots" data-ld-dots><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}">${dots.join('')}</svg></div>
-      <div class="ld-dial" data-ld-wheel><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}"><g id="ld-wh"><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></g></svg></div>
-      <div class="ld-dial ld-smear" data-ld-wheel-blur><svg viewBox="${-box / 2} ${-box / 2} ${box} ${box}">${[-.9, -.6, -.3, .3, .6, .9].map((o) => `<use href="#ld-wh" transform="rotate(${o})"/>`).join('')}</svg></div>
-      <div class="ld-pointer"><span class="ld-win"><i></i></span><span class="ld-tag">Year</span></div>
+      <div class="ld-dial" data-ld-wheel><svg viewBox="${vb}"><g id="ld-wh"><circle class="ld-rim" r="${r}"/><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></g></svg></div>
+      <div class="ld-dial ld-smear" data-ld-wheel-blur><svg viewBox="${vb}">${[-.9, -.6, -.3, .3, .6, .9].map((o) => `<use href="#ld-wh" transform="rotate(${o})"/>`).join('')}</svg></div>
     </div>
+    <span class="ld-needle" data-ld-needle></span>
     <div class="ld-display">
-      <p class="ld-title" data-ld-fade>Future is now<sup>(Robots)</sup></p>
-      <p class="ld-pill" data-ld-pill><span class="ld-dim">20</span><span class="ld-roll"><span class="ld-col" data-ld-col>${col}</span><span class="ld-col" data-ld-col>${col}</span></span></p>
-      <p class="ld-unit" data-ld-fade>Year</p>
+      <p class="ld-title" data-ld-fade>Future<br>is now<sup>(Robots)</sup></p>
+      <p class="ld-num" data-ld-pill><span class="ld-dim">20</span><span class="ld-roll"><span class="ld-col" data-ld-col>${col}</span><span class="ld-col" data-ld-col>${col}</span></span></p>
+      <div class="ld-foot" data-ld-fade><span class="ld-unit">Year</span><span class="ld-bar"><i data-ld-bar></i></span><span class="ld-to">2048</span></div>
     </div>
-    <div class="ld-top" data-ld-fade><svg class="ld-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="ld-ring-on" cx="10" cy="10" r="8" pathLength="1"/></svg><span data-ld-time>00:00</span></div>
+    <p class="ld-top" data-ld-fade><span class="ld-live"></span><span data-ld-time>00:00</span></p>
   </div>
 </div>`;
 }
