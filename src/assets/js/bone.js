@@ -590,12 +590,18 @@
     task(() => {
     // Accordion with a measured height (no ScrollTrigger refresh, so the page never jumps).
     $$('[data-acc] details', main).forEach((d) => {
+      // The wanted state lives in a class, not in d.open: d.open stays true while the answer is closing,
+      // so fast clicks always flip the wanted state and the height animates from wherever it is now.
       const s = $('summary', d), a = $('.a', d);
+      d.classList.toggle('is-open', d.open);
       s.addEventListener('click', (e) => {
-        if (reduce) return; e.preventDefault();
+        e.preventDefault();
+        const open = !d.classList.contains('is-open'); d.classList.toggle('is-open', open);
+        if (reduce) { d.open = open; return; }
+        const from = d.open ? a.offsetHeight : 0;
         gsap.killTweensOf(a);
-        if (d.open) gsap.to(a, { height: 0, duration: .45, ease: 'power3.out', onComplete: () => { d.open = false; gsap.set(a, { clearProps: 'height' }); } });
-        else { d.open = true; gsap.fromTo(a, { height: 0 }, { height: 'auto', duration: .55, ease: 'power3.out', clearProps: 'height' }); }
+        if (open) { d.open = true; gsap.fromTo(a, { height: from }, { height: 'auto', duration: .5, ease: 'power3.out', onComplete: () => gsap.set(a, { clearProps: 'height' }) }); }
+        else gsap.fromTo(a, { height: from }, { height: 0, duration: .4, ease: 'power3.out', onComplete: () => { if (!d.classList.contains('is-open')) { d.open = false; gsap.set(a, { clearProps: 'height' }); } } });
       });
     });
     });
