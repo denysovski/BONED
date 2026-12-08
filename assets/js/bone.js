@@ -585,7 +585,12 @@
     const turn = $('[data-turn]', main);
     if (turn && !reduce) {
       const st = $('[data-turn-stage]', turn), calls = $$('[data-callout]', turn);
-      const place = () => calls.forEach((c) => gsap.set(c, { left: '50%', top: '50%', xPercent: +c.dataset.x < 0 ? -100 : 0, x: (+c.dataset.x / 100) * Math.min(innerWidth * .5, 560), y: (+c.dataset.y / 100) * innerHeight }));
+      // Beside the card on wide screens. On phones the card is nearly full width, so they sit in two rows above and
+      // below it, held to the screen edges, so no label is ever cut off.
+      const place = () => { const narrow = innerWidth <= 760, half = st.offsetHeight / 2 + 34, g = Math.max(16, innerWidth * .04);
+        calls.forEach((c) => { const left = +c.dataset.x < 0, below = +c.dataset.y > 0;
+          gsap.set(c, narrow ? { left: left ? g : 'auto', right: left ? 'auto' : g, top: '50%', xPercent: 0, x: 0, y: below ? half : -half - c.offsetHeight }
+            : { left: '50%', right: 'auto', top: '50%', xPercent: left ? -100 : 0, x: (+c.dataset.x / 100) * Math.min(innerWidth * .5, 560), y: (+c.dataset.y / 100) * innerHeight }); }); };
       place(); on(window, 'resize', place);
       const shadow = document.createElement('i'); shadow.className = 'turn-shadow'; shadow.setAttribute('aria-hidden', 'true'); st.before(shadow);
       const face = () => { const r = gsap.getProperty(st, 'rotationY') * Math.PI / 180, sc = gsap.getProperty(st, 'scale'); shadow.style.setProperty('--face', (Math.max(.06, Math.abs(Math.cos(r))) * sc).toFixed(3)); };
