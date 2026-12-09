@@ -44,18 +44,8 @@
     const t = setTimeout(r, max), f = () => { clearTimeout(t); r(); };
     im.addEventListener('load', f, { once: true }); im.addEventListener('error', f, { once: true });
   });
-  // A short, low click made on the fly: a few milliseconds of filtered noise. Browsers only allow sound after the
-  // visitor has interacted with the site, so on a cold first visit it may stay silent; that is expected.
-  const clicker = () => {
-    let ac = null; try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); } catch { return () => {}; }
-    const len = Math.floor(ac.sampleRate * .018), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
-    const out = ac.createGain(); out.gain.value = .22; out.connect(ac.destination);
-    return (strong) => { if (ac.state !== 'running') return;
-      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      s.buffer = buf; f.type = 'bandpass'; f.frequency.value = strong ? 1400 : 2400; f.Q.value = 1.4; g.gain.value = strong ? 1 : .55;
-      s.connect(f).connect(g).connect(out); s.start(); };
-  };
+  // The dial ticks through the site's sound (sound.js): on by default, off with the footer switch.
+  const clicker = () => (strong) => window.BoneSound?.play('tick', strong);
   const loader = $('[data-loader]');
   let firstRun = Promise.resolve();
   if (loader) {

@@ -173,9 +173,9 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
 /* ---------- preloader: a tuning dial of years, 2020 to 2048 ----------
    Minimal and heavy: hero type (Inter Tight, medium, upper case, tight), white, grey and one red. A blurred robot
    photo behind as texture. Wheel radius 760 px in a 1640 px box; --edge is where its right edge sits. */
-.loader { --edge: clamp(150px, 27vw, 420px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
-.ld-bg { position: absolute; inset: 0; background: url(../img/loader-bg.webp) 72% 30% / cover no-repeat; opacity: .34; will-change: transform, opacity; } /* blurred in the file itself: no filter to compute */
-.loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .85) 30%, rgb(10 10 10 / .5) 70%, rgb(10 10 10 / .75)); }
+.loader { --edge: clamp(150px, 27vw, 420px); position: fixed; inset: 0 auto 0 0; width: 100vw; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
+.ld-bg { position: absolute; inset: 0; background: url(../img/loader-bg.webp) 100% 42% / cover no-repeat; opacity: .6; will-change: transform, opacity; } /* the robot in profile on the right, softened in the file itself: no filter to compute */
+.loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .88) 28%, rgb(10 10 10 / .55) 55%, rgb(10 10 10 / .2) 100%), linear-gradient(transparent 70%, rgb(10 10 10 / .6)); }
 .ld-in { position: absolute; inset: 0; z-index: 2; }
 /* the wheel fades out above and below, so only the stretch around the needle reads */
 .ld-wheelwrap { position: absolute; inset: 0; will-change: transform; -webkit-mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); }
