@@ -64,7 +64,7 @@
     else {
       lenis?.stop();
       const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), wheelBlur = q('[data-ld-wheel-blur]'), labs = $$('[data-y]', wheel), cols = $$('[data-ld-col]', loader);
-      const smudges = $$('.ld-smudge', loader), sharps = $$('.ld-sharp', loader);
+      const drums = cols.map((c) => $$('.ld-d', c).map((el) => ({ el, y: null, o: null, b: null })));
       const now = new Date(); q('[data-ld-time]').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       const crit = $$('.hero img');
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
@@ -75,13 +75,17 @@
       const show = () => {
         // odometer: units roll continuously, tens roll only while units pass from 9 to 0
         const v = S.y - 2000, units = v % 10, tens = Math.floor(v / 10) + Math.max(0, units - 9);
-        cols[0].style.transform = `translate3d(0,${(-(tens % 10) * em).toFixed(2)}px,0)`;
-        cols[1].style.transform = `translate3d(0,${(-units * em).toFixed(2)}px,0)`;
+        [tens % 10, units].forEach((p, c) => drums[c].forEach((d, i) => {
+          const off = ((i - p) % 10 + 15) % 10 - 5, dist = Math.min(1, Math.abs(off));
+          const y = (off * em * .78).toFixed(1), o = dist >= 1 ? 0 : +Math.pow(1 - dist, 1.6).toFixed(3), bl = Math.round(dist * em * .07);
+          if (y !== d.y) { d.y = y; d.el.style.transform = `translate3d(0,${y}px,0) scaleY(${(1 - dist * .3).toFixed(3)})`; }
+          if (o !== d.o) { d.o = o; d.el.style.opacity = o; }
+          if (bl !== d.b) { d.b = bl; d.el.style.filter = bl ? `blur(${bl}px)` : 'none'; } }));
         turn((S.y - 2020) * STEP);
         // speed in years per frame: fade the smeared copies in while it is fast, out as it settles
         const k = Math.round(Math.min(1, Math.abs(S.y - prev) / .3) * 20) / 20; prev = S.y;
         if (k !== lastK) { lastK = k; wheel.style.opacity = 1 - k * .35; wheelBlur.style.opacity = k * .6;
-          smudges.forEach((e) => { e.style.opacity = k; }); sharps.forEach((e) => { e.style.opacity = 1 - k * .85; }); }
+}
         const near = Math.round(S.y / 4) * 4, on4 = Math.abs(S.y - near) < 1.2 ? near : null;
         if (on4 !== lit) { lit = on4; labs.forEach((t) => t.classList.toggle('on', +t.dataset.y === on4)); }
         const y = Math.floor(S.y + .02); if (y !== shown) { shown = y; click(y % 4 === 0); } };
@@ -423,7 +427,7 @@
   function initPage(gate = Promise.resolve(), now = false) {
     const my = ++gen; mm = gsap.matchMedia();
     const main = $('#main'), tasks = [], task = (f) => tasks.push(f);
-    gate = gate.then(() => imgReady($('.hero-robot img, .p-hero img', main), 900)); // the first picture is there before the page moves
+    gate = gate.then(() => Promise.all([imgReady($('.hero-robot img, .p-hero img', main), 900), imgReady($('.hero-bg img', main), 900)])); // the first pictures are there before the page moves
     $$('img').forEach((i) => i.complete && i.naturalWidth && i.classList.add('is-in'));
 
     // Nav colour follows the section under it.
@@ -438,8 +442,8 @@
       const l = $$('.rise-line > span', h); if (!l.length || reduce) return;
       ScrollTrigger.create({ trigger: h, start: 'top 90%', once: true, refreshPriority: -1, onEnter: () => gate.then(() =>
         (h.id === 'h-hero' // the first headline of the site rises slower than the rest
-          ? gsap.fromTo(l, { yPercent: 110, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 2, stagger: .16, ease: 'power4.out', delay: .15 })
-          : gsap.fromTo(l, { yPercent: 110, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 1.2, stagger: .08, ease: 'expo.out' }))) });
+          ? gsap.fromTo(l, { yPercent: 135, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 2, stagger: .16, ease: 'power4.out', delay: .15 })
+          : gsap.fromTo(l, { yPercent: 135, y: 0, rotation: 2.5, transformOrigin: '0% 100%' }, { yPercent: 0, rotation: 0, duration: 1.2, stagger: .08, ease: 'expo.out' }))) });
     });
 
     // First screen: the hero photo opens from below, the background settles, the small print follows.
@@ -506,7 +510,9 @@
     task(() => {
       const stage = $('[data-tilt-stage]', main);
       if (!stage || reduce) return;
-      const robot = $('[data-depth]', stage), bg = $('.hero-bg img', main);
+      // the drift moves the photo's wrapper, never the photo: the photo has its own intro scale, and two animations
+      // on one transform made it twitch when the page finished loading and ScrollTrigger refreshed
+      const robot = $('[data-depth]', stage), bg = $('.hero-bg', main);
       gsap.to(bg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to(robot, { yPercent: 10, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       // The hero stays put and sinks back into the dark while the next section slides up over it.
@@ -707,7 +713,7 @@
     // The words rise in once when the section comes into view. Not tied to the scroll position: on a phone the page
     // can end before a scrubbed reveal finishes, which left words blurred. The blur is only used on larger screens.
     if (ready && !reduce) { const big = matchMedia('(min-width: 761px)').matches;
-      gsap.fromTo($$('.rw > span', ready), { yPercent: 110, opacity: 0, filter: big ? 'blur(14px)' : 'blur(0px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, stagger: .08, ease: 'expo.out',
+      gsap.fromTo($$('.rw > span', ready), { yPercent: 130, opacity: 0, filter: big ? 'blur(14px)' : 'blur(0px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, stagger: .08, ease: 'expo.out',
         clearProps: 'filter', scrollTrigger: { trigger: ready, start: 'top 75%', once: true, refreshPriority: -1 } }); }
     // Technology head: the two layers of strokes drift at different speeds as you scroll.
     traces($('[data-traces]', main));

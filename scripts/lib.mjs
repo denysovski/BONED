@@ -121,9 +121,9 @@ function loaderMarkup() {
     if (major) labels.push(`<text x="${r - 84}" y="0" transform="rotate(${-(y - 2020) * step})" dy=".35em" data-y="${y}">${y}</text>`);
   }
   const box = 2 * (r + 60), vb = `${-box / 2} ${-box / 2} ${box} ${box}`;
-  // each rolling column holds the digits twice: sharp, and a pre-smeared copy faded in by speed (motion blur for free)
-  const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<span>${n}</span>`).join('');
-  const col = `<span class="ld-sharp">${digits}</span><span class="ld-smudge">${digits}</span>`;
+  // each rolling column is a small drum of ten digits (ProUI rotating word wheel): the one in the middle is sharp,
+  // its neighbours above and below shrink, fade and blur with their distance from it; a hidden 0 gives the width
+  const col = `<span class="ld-ph">0</span>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<span class="ld-d">${n}</span>`).join('')}`;
   return `<div class="loader" data-loader aria-hidden="true">
   <div class="ld-bg"></div>
   <div class="ld-in">
@@ -133,7 +133,7 @@ function loaderMarkup() {
     </div>
     <span class="ld-needle" data-ld-needle></span>
     <div class="ld-display">
-      <p class="ld-title" data-ld-fade>Future<br>is now<sup>(Robots)</sup></p>
+      <p class="ld-title" data-ld-fade>Future is now<sup>(Robots)</sup></p>
       <p class="ld-num" data-ld-pill><span class="ld-dim">20</span><span class="ld-roll"><span class="ld-col" data-ld-col>${col}</span><span class="ld-col" data-ld-col>${col}</span></span></p>
       <p class="ld-unit" data-ld-fade>Year</p>
     </div>
