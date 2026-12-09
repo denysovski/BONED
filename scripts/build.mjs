@@ -17,7 +17,7 @@ const slug = (file) => (file === 'index.html' ? '' : file.replace(/\.html$/, '')
 const clean = (html) => html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (m, f, h = '') => `href="${f === 'index' ? './' : f}${h}"`);
 for (const p of pages) put(p.file, clean(page(p).replace(/ style-x/g, '')));
 
-const today = '2026-12-05';
+const today = '2026-12-10'; // last content change: update with real edits (a build-day date would fail npm run check tomorrow)
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.file !== '404.html')
   .map((p) => `  <url><loc>${SITE.url}/${slug(p.file)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);

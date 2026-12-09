@@ -7,8 +7,7 @@ const lines = (...l) => l.map((x) => `<span class="rise-line"><span>${x}</span><
 /* ------------------------------------------------------------------ home */
 export const home = () => ({
   file: 'index.html', loader: true,
-  title: '', description: 'BONE designs home robots that tidy, carry and keep watch, with all thinking done on the robot itself. A design concept from Prague.',
-  schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'BONE', url: SITE.url, logo: SITE.url + '/assets/icon-512.png' }),
+  title: '', seo: 'BONE: home robots that assist, guard and live quietly', description: 'BONE is a design concept for home robots from Prague: a personal assistant, tech help, money and paperwork, family security. All thinking stays on the robot.',
   body: `
 <section class="hero" data-theme="dark" aria-labelledby="h-hero">
   <div class="hero-bg" aria-hidden="true"><img src="assets/img/hero-collage-1672.webp" srcset="assets/img/hero-collage-900.webp 900w, assets/img/hero-collage-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="" decoding="async"></div>
@@ -47,7 +46,7 @@ export const home = () => ({
   <div class="wrap">
     <div class="sec-head"><h2 class="h-2" id="h-line">The robots</h2><p class="lead">Pick the one your home needs. Each works alone and all three work together.</p></div>
     <ul class="index" data-index>
-      ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="k dim">${esc(r.line)}</span><span class="p meta">${esc(r.kind)}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
+      ${ROBOTS.map((r) => `<li><a href="robot-${r.slug}.html" data-follow="${esc(imgUrlFor(r.hero))}"><span class="n">${esc(r.name)}</span><span class="vh">: </span><span class="k dim">${esc(r.line)}</span><span class="vh"> </span><span class="p meta">${esc(r.kind)}</span><span class="go" aria-hidden="true">${arrow}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
   <div class="follow" data-follow-card aria-hidden="true"><img alt="" src="${imgUrlFor('chest')}" width="600" height="750" loading="lazy" decoding="async"></div>
@@ -76,7 +75,7 @@ export const home = () => ({
 </section>
 
 <section class="day" data-day data-theme="dark" aria-labelledby="h-day">
-  <div class="day-track" data-day-track>
+  <div class="day-track" data-day-track tabindex="0" role="region" aria-label="A day with BONE One, scrolls sideways">
     <div class="day-intro"><h2 class="h-2" id="h-day">A day with BONE One</h2><p class="dim">Assistant, adviser and guard in one. Scroll sideways through an ordinary Tuesday.</p></div>
     ${[['07:10', 'Personal assistant', 'Your morning, briefed', 'Calendar, weather and the news you follow, read out while you get ready. The 9:00 call you could not make is already moved.', 'day-brief'],
        ['11:30', 'Tech help', 'Tech, handled', 'Sets up the new phone, updates the router, finds the setting you lost. Then explains it once, in plain words.', 'day-phone'],
@@ -96,7 +95,7 @@ export const home = () => ({
          ['privacy', 'A real camera shutter', 'A physical cover you can see, and a light whenever a camera is on.', '0', 'uploads'],
          ['quiet', 'Quiet by design', 'Belt-driven joints keep it at 23 dB when idle, quieter than a fridge.', '23', 'dB idle'],
          ['safe', 'Stops on touch', 'Soft limits on force and speed near people, pets and children.', '25', 'N stop limit']]
-        .map(([k, h, p, n, u], i) => `<button class="card chip-card ${i < 2 ? 'w2' : 'w3'}" type="button" data-sheet="${k}">${CHIP}<span class="plus" aria-hidden="true">${plus}</span>${icon(k)}<span class="c-spec" aria-hidden="true"><b>${n}</b>${u}</span><span><h3>${h}</h3><p>${p}</p></span></button>`).join('\n      ')}
+        .map(([k, h, p, n, u], i) => `<button class="card chip-card ${i < 2 ? 'w2' : 'w3'}" type="button" data-sheet="${k}">${CHIP}<span class="plus" aria-hidden="true">${plus}</span>${icon(k)}<span class="c-spec" aria-hidden="true"><b>${n}</b>${u}</span><span><h3>${h}<span class="vh">.</span></h3><p>${p}</p></span></button>`).join('\n      ')}
     </div>
   </div>
   ${sheets()}
@@ -168,15 +167,16 @@ function sheets() {
   </dialog>`).join('\n');
 }
 
-export function faq() {
-  return [
+export const FAQ = [
     ['Can I buy a BONE robot?', 'Not yet. BONE is a design concept: this site shows how the robots would look, move and behave at home.'],
     ['Does it need the internet?', 'No. BONE robots are designed to work offline. Wi-Fi is only for updates and, if you want, messages to your phone.'],
     ['What does it see and keep?', 'Maps of your rooms and the faces you teach it, stored on the robot. Video is not kept unless you ask, and the camera shutter can be closed by hand.'],
     ['How does it learn a new task?', 'You show it once or twice. It practises overnight in a copy of your rooms and asks before trying the task for real.'],
     ['Is it safe around children and pets?', 'Every joint measures its own load. Above 25 N of unexpected force it stops and backs away, and near children and pets it halves its speed.'],
     ['Are the specs real?', 'They are design targets for the concept. They show what the robots are meant to do, not measured results.'],
-  ].map(([q, a]) => `<details><summary>${q}<i aria-hidden="true">${plus}</i></summary><div class="a"><p>${a}</p></div></details>`);
+];
+export function faq() {
+  return FAQ.map(([q, a]) => `<details><summary>${q}<i aria-hidden="true">${plus}</i></summary><div class="a"><p>${a}</p></div></details>`);
 }
 
 export function newsletter(id = 'nl') {
@@ -196,7 +196,8 @@ export function newsletter(id = 'nl') {
 
 /* ------------------------------------------------------------------ shop */
 export const shop = () => ({
-  file: 'robots.html', title: 'Robots', description: 'Three BONE robots for the home: One, a full-size humanoid; Arm, a counter-top arm; Mini, a small companion.',
+  file: 'robots.html', title: 'Robots', seo: 'Robots: BONE One, Arm and Mini compared | BONE', description: 'Three BONE home robots compared: One, a full-size humanoid; Arm, a counter-top arm for kitchen and workshop; Mini, a small companion that guards the house.',
+  schema: { '@type': 'ItemList', name: 'BONE robots', itemListElement: ROBOTS.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: `${SITE.url}/robot-${r.slug}` })) },
   body: `
 <section class="page-head page-head-c" data-theme="dark">
   <div class="wrap grid">
@@ -205,13 +206,13 @@ export const shop = () => ({
   </div>
 </section>
 <nav class="rnav-wrap" aria-label="Jump to a robot"><div class="rnav" data-rnav>
-  ${ROBOTS.map((r) => `<a href="#${r.slug}" data-rnav-link="${r.slug}"><span class="rnav-k">${esc(r.kind)}</span>${esc(r.name)}</a>`).join('')}<a href="#compare" data-rnav-link="compare"><span class="rnav-k">All three</span>Compare</a>
+  ${ROBOTS.map((r) => `<a href="#${r.slug}" data-rnav-link="${r.slug}"><span class="rnav-k" aria-hidden="true">${esc(r.kind)}</span>${esc(r.name)}</a>`).join('')}<a href="#compare" data-rnav-link="compare"><span class="rnav-k" aria-hidden="true">All three</span>Compare</a>
 </div></nav>
 ${ROBOTS.map((r) => `<section class="rb" id="${r.slug}" data-theme="dark" data-rb="${r.slug}" aria-labelledby="rb-${r.slug}">
   <div class="wrap">
     <div class="rb-intro">
       <div><p class="rb-quote">${esc(r.quote)}</p><h2 class="h-1" id="rb-${r.slug}" data-rise>${lines(r.name)}</h2></div>
-      <div class="rb-intro-r"><p class="lead">${esc(r.line)}</p><p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red')}<a class="btn line" href="#h-nl2">Follow the prototype</a></p></div>
+      <div class="rb-intro-r"><p class="lead">${esc(r.line)}</p><p class="rb-actions">${chip('Full details', `robot-${r.slug}.html`, 'red', `Full details: ${esc(r.name)}`)}<a class="btn line" href="#h-nl2" aria-label="Follow the prototype: ${esc(r.name)}">Follow the prototype</a></p></div>
     </div>
     <figure class="rb-stage" tabindex="0">${img(r.stage || r.hero, { w: 1800, ratio: 16 / 9, sizes: '100vw' })}
       <figcaption class="rb-stage-cap"><b>${esc(r.name)}</b><span>${esc(r.lead)}</span><dl>${r.life.map(([n, u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(n)}${u ? `<small>${esc(u)}</small>` : ''}</dd></div>`).join('')}</dl></figcaption>
@@ -275,8 +276,10 @@ const drawing = (r) => `<svg class="drawing" viewBox="0 0 390 430" role="img" ar
 </svg>`;
 
 export const product = (r) => ({
-  file: `robot-${r.slug}.html`, title: r.name, description: `${r.name}: ${r.line} A BONE home robot concept.`,
-  schema: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: r.name, description: r.lead, brand: { '@type': 'Brand', name: 'BONE' }, image: `${SITE.url}/${imgUrl(r.hero)}`}),
+  file: `robot-${r.slug}.html`, title: r.name, seo: `${r.name}: ${({ one: 'humanoid home robot', arm: 'counter-top robot arm', mini: 'home companion robot' })[r.slug]}, specs | BONE`, crumbs: [['Robots', SITE.url + '/robots'], [r.name, `${SITE.url}/robot-${r.slug}`]],
+  description: `${r.name}, ${r.line.charAt(0).toLowerCase() + r.line.slice(1)} Specifications, finishes, photos and where the prototype stands. A BONE home robot concept.`,
+  // a concept with no price yet: described as a product model, not an offer
+  schema: { '@type': 'ProductModel', name: r.name, description: r.lead, category: 'Home robot', brand: { '@type': 'Brand', name: 'BONE' }, manufacturer: { '@id': SITE.url + '/#org' }, image: `${SITE.url}/${imgUrl(r.hero)}`, url: `${SITE.url}/robot-${r.slug}` },
   body: `
 <section class="p-hero" data-theme="dark" aria-labelledby="h-p">
   <div class="bgimg">${img('ph-' + r.slug, { w: 2200, ratio: 16 / 9, eager: true, sizes: '100vw' })}</div>
@@ -309,7 +312,7 @@ export const product = (r) => ({
   <div class="wrap fin">
     <h2 class="h-1 fin-t" id="h-col" data-rise>${lines('Three finishes')}</h2>
     <p class="lead fin-s">Every finish is wipe-clean and scratch-resistant. Pick one now and change your mind until you confirm.</p>
-    <div class="swatches fin-list" role="group" aria-label="Finish" data-swatches>${r.colours.map((c, i) => `<button class="swatch fin-sw" type="button" aria-pressed="${i ? 'false' : 'true'}" data-colour="${c.id}"><i class="sw-${c.id}" aria-hidden="true"></i><span><b>${esc(c.name)}</b><small>${esc(c.note)}</small></span></button>`).join('')}</div>
+    <div class="swatches fin-list" role="group" aria-label="Finish" data-swatches>${r.colours.map((c, i) => `<button class="swatch fin-sw" type="button" aria-pressed="${i ? 'false' : 'true'}" data-colour="${c.id}"><i class="sw-${c.id}" aria-hidden="true"></i><span><b>${esc(c.name)}</b><span class="vh">: </span><small>${esc(c.note)}</small></span></button>`).join('')}</div>
   </div>
 </section>
 <section class="sec-tight" data-theme="dark" aria-label="${esc(r.name)} in numbers">
@@ -330,7 +333,7 @@ export const product = (r) => ({
 
 /* ------------------------------------------------------------------ technology */
 export const technology = () => ({
-  file: 'technology.html', title: 'Technology', description: 'How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.',
+  file: 'technology.html', title: 'Technology', seo: 'Technology: on-device AI, robot hands and privacy | BONE', description: 'How BONE robots see, move and decide: on-device thinking, hands with force sensing, a physical camera shutter and quiet belt-driven joints.',
   body: `
 <div class="tech-top" data-traces><svg class="traces" aria-hidden="true"></svg>
 <section class="page-head tech-head" data-theme="light">
@@ -412,7 +415,7 @@ ${newsletter('nl3')}
 
 /* ------------------------------------------------------------------ company */
 export const company = () => ({
-  file: 'company.html', title: 'Company', description: 'BONE is a design concept for home robots made in Prague: why it exists, who is behind it, how it is built, who it works with and when each robot is planned to ship.',
+  file: 'company.html', title: 'Company', seo: 'Company: who builds BONE robots and the roadmap | BONE', description: 'BONE is a design concept for home robots made in Prague: why it exists, who is behind it, how the robots are built and tested, and the roadmap to 2028.',
   body: `
 <section class="page-head" data-theme="dark">
   <div class="wrap grid"><h1 class="h-1" data-rise>${lines('Company')}</h1><p class="two-tone">Homes are full of small, endless work. <span>BONE exists to take it over, without watching you while it does.</span></p></div>
@@ -486,7 +489,8 @@ export const company = () => ({
 
 /* ------------------------------------------------------------------ support */
 export const support = () => ({
-  file: 'support.html', title: 'Support', description: 'Answers about BONE robots, privacy and safety, and a form to ask anything else.',
+  file: 'support.html', title: 'Support', seo: 'Support: questions about BONE home robots | BONE', description: 'Answers about BONE home robots: buying, offline use, what the camera keeps, safety around children and pets, and a form to ask anything else.',
+  schema: { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   body: `
 <section class="page-head" data-theme="dark"><div class="wrap grid"><h1 class="h-1" data-rise>${lines('Support')}</h1><p class="lead">Most answers are below. If yours is not, write to us.</p></div></section>
 <section class="sec-tight" data-theme="dark" aria-label="Questions"><div class="wrap"><div class="acc" data-acc>${faq().join('')}</div></div></section>
@@ -516,11 +520,11 @@ export const support = () => ({
 `});
 
 /* ------------------------------------------------------------------ simple pages */
-const simple = (file, title, description, h, html) => ({ file, title, description, body: `
+const simple = (file, title, description, h, html, seo = '') => ({ file, title, seo, description, body: `
 <section class="page-head" data-theme="dark"><div class="wrap"><h1 class="h-1" data-rise>${lines(h)}</h1></div></section>
 <section class="sec-tight" data-theme="dark"><div class="wrap prose">${html}</div></section>` });
 
-export const privacy = () => simple('privacy.html', 'Privacy', 'What this site stores and what it does not: no cookies, no tracking, preferences kept in your browser.', 'Privacy', `
+export const privacy = () => simple('privacy.html', 'Privacy', 'Privacy on the BONE website: what it stores and what it does not. No cookies, no tracking, no analytics; your preferences stay in your own browser.', 'Privacy', `
 <p class="lead">This site does not track you and sets no cookies.</p>
 <h2>What is stored, and where</h2>
 <p>Only in your own browser (local storage): whether interface sound is on. You can clear it by clearing site data in your browser.</p>
@@ -529,11 +533,11 @@ export const privacy = () => simple('privacy.html', 'Privacy', 'What this site s
 <h2>Forms</h2>
 <p>BONE is a design concept. The newsletter and contact forms check what you type but send nothing to a server.</p>
 <h2>Images</h2>
-<p>Every image is served from this site. No outside image service sees your visit.</p>`);
+<p>Every image is served from this site. No outside image service sees your visit.</p>`, 'Privacy: no cookies, no tracking, no analytics | BONE');
 
-export const credits = () => simple('credits.html', 'Image credits', 'Where the robot images on this site come from.', 'Image credits', `
+export const credits = () => simple('credits.html', 'Image credits', 'Image credits for the BONE website: where the robot photos and renders come from and how they may be used.', 'Image credits', `
 <p class="lead">The robot images are concept renders made for BONE. They show a design idea, not a built product.</p>
-<dl class="spec-rows">${Object.values(PHOTOS).map((p) => `<div><dt>${esc(p.alt)}</dt><dd>BONE concept render</dd></div>`).join('')}</dl>`);
+<dl class="spec-rows">${Object.values(PHOTOS).map((p) => `<div><dt>${esc(p.alt)}</dt><dd>BONE concept render</dd></div>`).join('')}</dl>`, 'Image credits: robot photos and renders | BONE');
 
 export const notFound = () => ({ file: '404.html', title: 'Page not found', description: 'This page does not exist.', body: `
 <section class="nf" data-theme="dark"><div><h1 class="h-mega" aria-label="Page not found">404</h1><p class="lead">This page walked off. The rest of the site is still here.</p><p><a class="btn chip" href="index.html">Back home<i>${arrow}</i></a> <a class="btn line" href="robots.html">See the robots</a></p></div></section>` });

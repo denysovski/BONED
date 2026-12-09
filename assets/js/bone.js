@@ -477,7 +477,11 @@
       const hc = $('[data-hcase]', main), ht = $('[data-hcase-track]', main);
       if (hc && ht) {
         const dist = () => ht.scrollWidth - innerWidth;
-        gsap.to(ht, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } });
+        const hst = gsap.to(ht, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hc, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } }).scrollTrigger;
+        // Keyboard: a focused link in a panel that is off to the side scrolls the page to the point where that panel is in view.
+        ht.addEventListener('focusin', (e) => { const pnl = [...ht.children].find((c) => c.contains(e.target)); if (!pnl) return;
+          const to = hst.start + Math.min(dist(), Math.max(0, pnl.offsetLeft - innerWidth * .1));
+          requestAnimationFrame(() => { lenis ? lenis.scrollTo(to, { immediate: true }) : scrollTo(0, to); ScrollTrigger.update(); hst.getTween()?.progress(1); }); }); // jump the smoothing: focus is shown at once
         // It arrives as a smaller window and grows to fill the screen just as it pins.
         if (!reduce) gsap.fromTo($('.hcase-pin', hc), { scale: .78, borderRadius: 40 }, { scale: 1, borderRadius: 0, ease: 'none',
           scrollTrigger: { trigger: hc, start: 'top 95%', end: 'top top', scrub: true } });
@@ -494,7 +498,8 @@
       });
       el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
       el.replaceChildren(...walk(el, false));
-      gsap.fromTo($$('.w', el), { opacity: .18 }, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+      // words not read yet still pass 3:1 for large text (white from 42 %, grey from 66 %)
+      gsap.fromTo($$('.w', el), { opacity: (i, w) => (w.classList.contains('w-dim') ? .66 : .42) }, { opacity: 1, ease: 'none', stagger: .1, scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
     });
     });
 
@@ -799,6 +804,11 @@
       const end = () => { drag = null; xg.classList.remove('is-drag'); if (reduce) vx = vy = 0; kick(); };
       xg.addEventListener('pointerup', end); xg.addEventListener('pointercancel', end); xg.addEventListener('pointerleave', () => drag && !drag.t && end());
       xg.addEventListener('wheel', (e) => { const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0); if (!dx) return; e.preventDefault(); x -= dx; render(); }, { passive: false });
+      // Keyboard: the focused card glides to the middle of the field, so focus never sits off-screen.
+      xg.addEventListener('focusin', (e) => { const t = e.target.closest?.('[data-xg-tile]'); if (!t) return; xg.scrollLeft = xg.scrollTop = 0;
+        const a = t.getBoundingClientRect(), R = xg.getBoundingClientRect(); vx = vy = 0;
+        gsap.to({ dx: 0, dy: 0 }, { dx: R.left + R.width / 2 - (a.left + a.width / 2), dy: R.top + R.height / 2 - (a.top + a.height / 2), duration: reduce ? 0 : .5, ease: 'power3.out',
+          onUpdate() { const p = this.targets()[0]; x += p.dx - (p.lx || 0); y += p.dy - (p.ly || 0); p.lx = p.dx; p.ly = p.dy; render(); } }); });
       xg.addEventListener('keydown', (e) => { const k = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!k || e.target !== xg) return; e.preventDefault(); vx = k[0] * 16; vy = k[1] * 16; kick(); });
       if (!reduce) ScrollTrigger.create({ trigger: xg, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { y -= s.getVelocity() / 260; render(); } });
       if (!reduce) { gsap.set(tiles, { opacity: 0 }); tiles.forEach((t) => t.classList.add('rv-on')); ScrollTrigger.create({ trigger: xg, start: 'top 85%', once: true, refreshPriority: -1, onEnter: () => gate.then(() => gsap.to(tiles, { opacity: 1, duration: .9, ease: 'power2.out', stagger: { each: .025, from: 'center' }, clearProps: 'opacity' })) }); }

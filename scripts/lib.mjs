@@ -38,7 +38,7 @@ export const mark = (cls = '', label = '') =>
 export const arrow = `<svg class="arrow" viewBox="-8 -8 116 116" aria-hidden="true"><path fill="currentColor" d="m6 7.26l88 42.74l-88 42.74l44.06-42.74z"/></svg>`;
 export const plus = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 export const cross = `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
-export const chip = (label, href, cls = '') => `<a class="btn chip ${cls}" href="${href}">${label}<i>${arrow}</i></a>`;
+export const chip = (label, href, cls = '', aria = '') => `<a class="btn chip ${cls}" href="${href}"${aria ? ` aria-label="${aria}"` : ''}>${label}<i aria-hidden="true">${arrow}</i></a>`;
 
 const NAV_L = [['technology.html', 'Technology']];
 const NAV_R = [['company.html', 'Company']];
@@ -68,7 +68,7 @@ export function nav(current) {
     </div>
     <ul class="menu-big">
       ${[['index.html', 'Home', 'Start'], ['robots.html', 'Robots', 'Three models'], ['technology.html', 'Technology', 'How they work'], ['company.html', 'Company', 'Who and when']]
-        .map(([h, t, s]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ''}><small>${s}</small>${t}</a></li>`).join('\n      ')}
+        .map(([h, t, s]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ''}><small aria-hidden="true">${s}</small>${t}</a></li>`).join('\n      ')}
     </ul>
     <div class="menu-foot"><p class="meta" style-free>Home robots, designed in Prague.</p></div>
   </div>
@@ -98,7 +98,7 @@ export function footer() {
       <div><span class="meta">Status</span><b><span class="status-dot" aria-hidden="true"></span>Prototypes in testing</b></div>
       <div><span class="meta">Prague</span><b><time data-clock>--:--</time></b></div>
       <div><span class="meta">Next prototype</span><b>BONE Mini, winter 2026</b></div>
-      <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
+      <div><span class="meta">Interface sound</span><button class="toggle" type="button" aria-pressed="false" aria-label="Interface sound" data-sound>Sound <span class="sw" aria-hidden="true"></span></button></div>
     </div>
     <div class="foot-sign">${mark('', '')}<p class="foot-line">Robots that live quietly at home.</p><a class="btn chip red" href="robots.html">See the robots<i>${arrow}</i></a></div>
     <div class="foot-bottom">
@@ -147,8 +147,18 @@ function loaderMarkup() {
 </div>`;
 }
 
-export function page({ file, title, description, body, theme = 'dark', scripts = [], loader = false, schema = '', image = 'chest' }) {
-  const t = title ? `${title} | BONE` : 'BONE: robots that live quietly at home';
+// Head and structured data for every page. seo: the full search title (50 to 60 characters, keywords first);
+// schema: page data (one object or a list) added to one graph with the site, the organisation and the breadcrumb.
+export function page({ file, title, seo = '', description, body, theme = 'dark', scripts = [], loader = false, schema = '', image = 'chest', crumbs = null }) {
+  const t = seo || (title ? `${title} | BONE` : 'BONE: robots that live quietly at home');
+  const url = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`, lost = file === '404.html';
+  const ORG = { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'BONE', url: SITE.url + '/', logo: SITE.url + '/assets/icon-512.png', description: 'A design concept for home robots from Prague.', sameAs: ['https://github.com/denysovski/BONED'] };
+  const WEB = { '@type': 'WebSite', '@id': SITE.url + '/#site', name: 'BONE', url: SITE.url + '/', inLanguage: 'en', publisher: { '@id': SITE.url + '/#org' } };
+  const PAGE = { '@type': 'WebPage', '@id': url + '#page', url, name: t, description, inLanguage: 'en', isPartOf: { '@id': SITE.url + '/#site' } };
+  const trail = crumbs || (file === 'index.html' || lost ? null : [[title, url]]);
+  const BC = trail && { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE.url + '/'], ...trail].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
+  const own = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+  const graph = lost ? '' : JSON.stringify({ '@context': 'https://schema.org', '@graph': [ORG, WEB, PAGE, ...(BC ? [BC] : []), ...own] }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en" data-nav-start="${theme}">
 <head>
@@ -159,15 +169,17 @@ export function page({ file, title, description, body, theme = 'dark', scripts =
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a0a0a">
-<link rel="canonical" href="${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="BONE">
+${lost ? '<meta name="robots" content="noindex, follow">' : `<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${url}">`}
+<meta property="og:type" content="website"><meta property="og:site_name" content="BONE"><meta property="og:locale" content="en_GB"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE.url}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${SITE.url}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BONE home robots: a black humanoid head on a dark background">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(t)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${SITE.url}/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/boot.js?v=${ver('js/boot.js')}"></script>
 <link rel="stylesheet" href="assets/css/bone.css?v=${ver('css/bone.css')}">
-${schema ? `<script type="application/ld+json">${schema}</script>` : ''}
+${graph ? `<script type="application/ld+json">${graph}</script>` : ''}
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/Flip.min.js" defer></script>
