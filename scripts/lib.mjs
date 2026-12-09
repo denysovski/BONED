@@ -114,12 +114,15 @@ export function footer() {
 // that runs from the wheel to a huge read-out. The wheel turns from 2020 to 2048 and the read-out rolls along.
 const DIAL = { r: 760, from: 2004, to: 2064, step: 3.2 }; // step: degrees per year
 function loaderMarkup() {
-  const { r, from, to, step } = DIAL, ticks = [], labels = [];
-  for (let y = from; y <= to; y++) {
-    const a = -(y - 2020) * step * Math.PI / 180, major = y % 4 === 0, r0 = r - (major ? 56 : 22);
-    ticks.push(`<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * r).toFixed(1)}" y2="${(Math.sin(a) * r).toFixed(1)}"${major ? ' class="mj"' : ''}/>`);
-    if (major) labels.push(`<text x="${r - 84}" y="0" transform="rotate(${-(y - 2020) * step})" dy=".35em" data-y="${y}">${y}</text>`);
+  const { r, from, to, step } = DIAL, ticks = [], labels = [], dots = [];
+  // five marks a year, like a tuning scale: a long one on the year (longer still every two years, where the label
+  // is) and four short ones between
+  for (let y = from; y <= to; y++) for (let k = 0; k < 5 && !(y === to && k); k++) {
+    const deg = -((y - 2020) + k / 5) * step, a = deg * Math.PI / 180, len = k ? 14 : (y % 2 ? 30 : 46), r0 = r - len;
+    ticks.push(`<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * r).toFixed(1)}" y2="${(Math.sin(a) * r).toFixed(1)}"${k ? '' : y % 2 ? ' class="yr"' : ' class="mj"'}/>`);
+    if (!k && y % 2 === 0) labels.push(`<text x="${r - 70}" y="0" transform="rotate(${deg})" dy=".35em" data-y="${y}">${y}</text>`);
   }
+  for (let d = -110; d <= 80; d += .8) { const a = d * Math.PI / 180, rr = r + 42; dots.push(`<circle cx="${(Math.cos(a) * rr).toFixed(1)}" cy="${(Math.sin(a) * rr).toFixed(1)}" r="1.3"/>`); }
   const box = 2 * (r + 60), vb = `${-box / 2} ${-box / 2} ${box} ${box}`;
   // each rolling column is a small drum of ten digits (ProUI rotating word wheel): the one in the middle is sharp,
   // its neighbours above and below shrink, fade and blur with their distance from it; a hidden 0 gives the width
@@ -128,9 +131,11 @@ function loaderMarkup() {
   <div class="ld-bg"></div>
   <div class="ld-in">
     <div class="ld-wheelwrap" data-ld-wrap>
+      <div class="ld-dial ld-dots" data-ld-dots><svg viewBox="${vb}">${dots.join('')}</svg></div>
       <div class="ld-dial" data-ld-wheel><svg viewBox="${vb}"><g id="ld-wh"><circle class="ld-rim" r="${r}"/><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></g></svg></div>
       <div class="ld-dial ld-smear" data-ld-wheel-blur><svg viewBox="${vb}">${[-.9, -.6, -.3, .3, .6, .9].map((o) => `<use href="#ld-wh" transform="rotate(${o})"/>`).join('')}</svg></div>
     </div>
+    <span class="ld-win" data-ld-win><i></i></span>
     <span class="ld-needle" data-ld-needle></span>
     <div class="ld-display">
       <p class="ld-title" data-ld-fade>Future is now<sup>(Robots)</sup></p>

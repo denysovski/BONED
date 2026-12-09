@@ -59,7 +59,7 @@
       const crit = $$('.hero img');
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
       // Every frame writes only transforms and opacities, and only when they change; no layout is read in the loop.
-      const click = clicker(), S = { y: 2020 }, STEP = 3.2, turn = gsap.quickSetter([wheel, wheelBlur], 'rotation', 'deg');
+      const click = clicker(), S = { y: 2020 }, STEP = 3.2, turn = gsap.quickSetter([wheel, wheelBlur], 'rotation', 'deg'), turnDots = gsap.quickSetter(q('[data-ld-dots]'), 'rotation', 'deg');
       let em = parseFloat(getComputedStyle(cols[0]).fontSize) || 100, shown = 2020, prev = 2020, lastK = -1, lit = null;
       addEventListener('resize', () => { em = parseFloat(getComputedStyle(cols[0]).fontSize) || em; });
       const show = () => {
@@ -71,12 +71,12 @@
           if (y !== d.y) { d.y = y; d.el.style.transform = `translate3d(0,${y}px,0) scaleY(${(1 - dist * .3).toFixed(3)})`; }
           if (o !== d.o) { d.o = o; d.el.style.opacity = o; }
           if (bl !== d.b) { d.b = bl; d.el.style.filter = bl ? `blur(${bl}px)` : 'none'; } }));
-        turn((S.y - 2020) * STEP);
+        turn((S.y - 2020) * STEP); turnDots((S.y - 2020) * STEP * .6); // the dotted ring turns slower: depth
         // speed in years per frame: fade the smeared copies in while it is fast, out as it settles
         const k = Math.round(Math.min(1, Math.abs(S.y - prev) / .3) * 20) / 20; prev = S.y;
         if (k !== lastK) { lastK = k; wheel.style.opacity = 1 - k * .35; wheelBlur.style.opacity = k * .6;
 }
-        const near = Math.round(S.y / 4) * 4, on4 = Math.abs(S.y - near) < 1.2 ? near : null;
+        const near = Math.round(S.y / 2) * 2, on4 = Math.abs(S.y - near) < 1.2 ? near : null;
         if (on4 !== lit) { lit = on4; labs.forEach((t) => t.classList.toggle('on', +t.dataset.y === on4)); }
         const y = Math.floor(S.y + .02); if (y !== shown) { shown = y; click(y % 4 === 0); } };
       show();
@@ -84,6 +84,7 @@
         .fromTo(q('.ld-bg'), { opacity: 0, scale: 1.08 }, { opacity: .34, scale: 1, duration: 1.8, ease: 'power2.out' }, 0)
         .from(q('[data-ld-wrap]'), { xPercent: -10, opacity: 0, duration: 1.2 }, 0)
         .from(q('[data-ld-needle]'), { scaleX: 0, duration: 1 }, .2)
+        .from(q('[data-ld-win]'), { opacity: 0, scale: .9, duration: .9 }, .15)
         .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-unit'), q('.ld-top')], { y: 30, opacity: 0, duration: 1, stagger: .07 }, .1)
         .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => { prev = S.y; show(); } }, .35);
       firstRun = new Promise((done) => {
@@ -95,6 +96,7 @@
             .to($$('[data-ld-fade]', loader), { opacity: 0, y: -14, duration: .5, stagger: .05, ease: 'power2.in' }, 0)
             .to(q('[data-ld-pill]'), { opacity: 0, y: -24, filter: 'blur(10px)', duration: .55, ease: 'power2.in' }, .18)
             .to(q('[data-ld-needle]'), { scaleX: 0, duration: .5 }, .3)
+            .to(q('[data-ld-win]'), { opacity: 0, duration: .5 }, .35)
             .to(q('[data-ld-wrap]'), { xPercent: -55, opacity: 0, duration: 1 }, .38)
             .to(q('.ld-bg'), { opacity: 0, scale: 1.04, duration: .9 }, .5)
             .to(loader, { opacity: 0, duration: .7, ease: 'power2.inOut' }, .8)

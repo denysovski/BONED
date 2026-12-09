@@ -182,14 +182,20 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
 .ld-dial { position: absolute; top: 50%; left: calc(var(--edge) + var(--wl, 0px) - 1640px + 60px); width: 1640px; height: 1640px; margin-top: -820px; will-change: transform; }
 .ld-dial svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
 .ld-rim { fill: none; stroke: rgb(255 255 255 / .14); stroke-width: 1.5; }
-.ld-ticks line { stroke: rgb(255 255 255 / .35); stroke-width: 2; }
-.ld-ticks line.mj { stroke: #fff; stroke-width: 4; }
-.ld-nums text { fill: rgb(255 255 255 / .38); font: 500 40px var(--font); text-anchor: end; letter-spacing: -.04em; transition: fill .2s; }
+.ld-ticks line { stroke: rgb(255 255 255 / .3); stroke-width: 1.4; }
+.ld-ticks line.yr { stroke: rgb(255 255 255 / .6); stroke-width: 2; }
+.ld-ticks line.mj { stroke: #fff; stroke-width: 3; }
+.ld-nums text { fill: rgb(255 255 255 / .55); font: 500 32px var(--font); text-anchor: end; letter-spacing: -.03em; transition: fill .2s; }
 .ld-nums text.on { fill: var(--red); }
+.ld-dots circle { fill: rgb(255 255 255 / .22); }
+/* the reading window over the scale, like a radio tuner */
+.ld-win { position: absolute; top: 50%; left: calc(var(--edge) - 58px); width: 70px; height: 66px; margin-top: -33px; border: 1px solid rgb(255 255 255 / .22); border-radius: 12px;
+  background: rgb(255 255 255 / .05); display: grid; place-items: center; }
+.ld-win i { width: 44px; height: 2.5px; border-radius: 2px; background: #fff; box-shadow: 0 -12px 0 -.5px rgb(255 255 255 / .35), 0 12px 0 -.5px rgb(255 255 255 / .35); }
 .ld-smear { opacity: 0; will-change: opacity, transform; }
 .ld-smear use { opacity: .2; }
 /* the needle: one red line from the wheel to the read-out */
-.ld-needle { position: absolute; top: 50%; left: calc(var(--edge) - 70px); width: clamp(90px, 9vw, 170px); height: 3px; margin-top: -1.5px; background: var(--red); transform-origin: 0 50%; }
+.ld-needle { position: absolute; top: 50%; left: calc(var(--edge) + 20px); width: calc(clamp(40px, 5vw, 120px) - 30px); height: 3px; margin-top: -1.5px; background: var(--red); transform-origin: 0 50%; }
 .ld-needle::after { content: ""; position: absolute; right: -5px; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
 .ld-display { position: absolute; top: 50%; left: calc(var(--edge) + clamp(40px, 5vw, 120px)); right: var(--gut); transform: translateY(-50%); display: grid; justify-items: start; gap: clamp(8px, 1vw, 16px); }
 .ld-display p { margin: 0; }
@@ -211,7 +217,8 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
   .loader { --edge: 34vw; }
   /* the fading mask lives on this box, so it reaches far to the left of the screen and scales with the wheel */
   .ld-wheelwrap { --wl: 100vw; left: -100vw; transform: scale(.62); transform-origin: calc(var(--edge) + 100vw) 50%; }
-  .ld-needle { width: 26px; left: calc(var(--edge) - 18px); }
+  .ld-needle { display: none; }
+  .ld-win { transform: scale(.62); transform-origin: 58px 50%; }
   .ld-display { left: calc(var(--edge) + 16px); }
   .ld-num { font-size: clamp(3.2rem, 24vw, 6.4rem); }
   .ld-title { font-size: 1.25rem; }
