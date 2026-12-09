@@ -760,10 +760,13 @@
     const tl = $('[data-timeline]', main);
     if (tl) {
       const head = $('.head', tl);
-      const last = () => { const l = $$('li', tl).at(-1); if (l) tl.style.setProperty('--tl-e', l.offsetTop + 11.5 + 'px'); }; // the centre of the last ring
+      // Each dot fills only when the red line has reached its centre: the dots read the line, not the scroll.
+      const items = $$('li', tl), S0 = 11.5; let dots = [], E = 0;
+      const last = () => { dots = items.map((li) => li.offsetTop + S0); E = dots.at(-1) || 0; tl.style.setProperty('--tl-e', E + 'px'); }; // the centre of the last ring
+      const paint = (p) => { head.style.setProperty('--p', p.toFixed(4)); const reach = S0 + p * (E - S0);
+        items.forEach((li, i) => li.classList.toggle('is-on', p > 0 && reach >= dots[i] - .5)); };
       last(); const ro = new ResizeObserver(last); ro.observe(tl); cleanups.push(() => ro.disconnect());
-      ScrollTrigger.create({ trigger: tl, start: 'top 60%', end: 'bottom 60%', onUpdate: (s) => head.style.setProperty('--p', s.progress.toFixed(3)) });
-      $$('li', tl).forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 60%', onEnter: () => li.classList.add('is-on'), onLeaveBack: () => li.classList.remove('is-on') }));
+      ScrollTrigger.create({ trigger: tl, start: 'top 60%', end: 'bottom 60%', onUpdate: (st) => paint(st.progress), onRefresh: (st) => paint(st.progress) });
       if (!reduce) $$('li', tl).forEach((li, i) => gsap.from(li, { x: i % 2 ? 40 : -40, opacity: 0, duration: 1, scrollTrigger: { trigger: li, start: 'top 88%', once: true } }));
     }
     });
