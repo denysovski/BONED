@@ -121,10 +121,11 @@ function loaderMarkup() {
     if (major) labels.push(`<text x="${r - 84}" y="0" transform="rotate(${-(y - 2020) * step})" dy=".35em" data-y="${y}">${y}</text>`);
   }
   const box = 2 * (r + 60), vb = `${-box / 2} ${-box / 2} ${box} ${box}`;
-  const col = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<span>${n}</span>`).join('');
+  // each rolling column holds the digits twice: sharp, and a pre-smeared copy faded in by speed (motion blur for free)
+  const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<span>${n}</span>`).join('');
+  const col = `<span class="ld-sharp">${digits}</span><span class="ld-smudge">${digits}</span>`;
   return `<div class="loader" data-loader aria-hidden="true">
   <div class="ld-bg"></div>
-  <svg class="ld-defs" width="0" height="0"><filter id="ld-mb" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="0 0" data-ld-blur/></filter></svg>
   <div class="ld-in">
     <div class="ld-wheelwrap" data-ld-wrap>
       <div class="ld-dial" data-ld-wheel><svg viewBox="${vb}"><g id="ld-wh"><circle class="ld-rim" r="${r}"/><g class="ld-ticks">${ticks.join('')}</g><g class="ld-nums">${labels.join('')}</g></g></svg></div>
@@ -134,7 +135,7 @@ function loaderMarkup() {
     <div class="ld-display">
       <p class="ld-title" data-ld-fade>Future<br>is now<sup>(Robots)</sup></p>
       <p class="ld-num" data-ld-pill><span class="ld-dim">20</span><span class="ld-roll"><span class="ld-col" data-ld-col>${col}</span><span class="ld-col" data-ld-col>${col}</span></span></p>
-      <div class="ld-foot" data-ld-fade><span class="ld-unit">Year</span><span class="ld-bar"><i data-ld-bar></i></span><span class="ld-to">2048</span></div>
+      <p class="ld-unit" data-ld-fade>Year</p>
     </div>
     <p class="ld-top" data-ld-fade><span class="ld-live"></span><span data-ld-time>00:00</span></p>
   </div>

@@ -174,20 +174,19 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
    Minimal and heavy: hero type (Inter Tight, medium, upper case, tight), white, grey and one red. A blurred robot
    photo behind as texture. Wheel radius 760 px in a 1640 px box; --edge is where its right edge sits. */
 .loader { --edge: clamp(150px, 27vw, 420px); position: fixed; inset: 0; z-index: var(--z-cover); background: var(--night); color: var(--ink); pointer-events: none; overflow: hidden; font-family: var(--font); }
-.ld-bg { position: absolute; inset: -40px; background: url(../img/hero-bg-1600.webp) 72% 30% / cover no-repeat; opacity: .3; filter: grayscale(1) blur(14px); }
+.ld-bg { position: absolute; inset: 0; background: url(../img/loader-bg.webp) 72% 30% / cover no-repeat; opacity: .34; will-change: transform, opacity; } /* blurred in the file itself: no filter to compute */
 .loader::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--night) 0%, rgb(10 10 10 / .85) 30%, rgb(10 10 10 / .5) 70%, rgb(10 10 10 / .75)); }
-.ld-defs { position: absolute; }
 .ld-in { position: absolute; inset: 0; z-index: 2; }
 /* the wheel fades out above and below, so only the stretch around the needle reads */
 .ld-wheelwrap { position: absolute; inset: 0; will-change: transform; -webkit-mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); mask: linear-gradient(transparent 6%, #000 38%, #000 62%, transparent 94%); }
-.ld-dial { position: absolute; top: 50%; left: calc(var(--edge) - 1640px + 60px); width: 1640px; height: 1640px; margin-top: -820px; will-change: transform; }
+.ld-dial { position: absolute; top: 50%; left: calc(var(--edge) + var(--wl, 0px) - 1640px + 60px); width: 1640px; height: 1640px; margin-top: -820px; will-change: transform; }
 .ld-dial svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
 .ld-rim { fill: none; stroke: rgb(255 255 255 / .14); stroke-width: 1.5; }
 .ld-ticks line { stroke: rgb(255 255 255 / .35); stroke-width: 2; }
 .ld-ticks line.mj { stroke: #fff; stroke-width: 4; }
 .ld-nums text { fill: rgb(255 255 255 / .38); font: 500 40px var(--font); text-anchor: end; letter-spacing: -.04em; transition: fill .2s; }
 .ld-nums text.on { fill: var(--red); }
-.ld-smear { opacity: 0; }
+.ld-smear { opacity: 0; will-change: opacity, transform; }
 .ld-smear use { opacity: .2; }
 /* the needle: one red line from the wheel to the read-out */
 .ld-needle { position: absolute; top: 50%; left: calc(var(--edge) - 70px); width: clamp(90px, 9vw, 170px); height: 3px; margin-top: -1.5px; background: var(--red); transform-origin: 0 50%; }
@@ -199,25 +198,27 @@ html.visited .loader, html.js:not(.motion) .loader { display: none; }
 .ld-num { display: flex; align-items: flex-start; font-size: clamp(5rem, 22vw, 22rem); font-weight: 500; letter-spacing: -.07em; line-height: 1; margin-block: -.09em !important; font-variant-numeric: tabular-nums; margin-left: -.04em !important; }
 .ld-dim { display: block; height: 1em; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .55); }
 /* the last two digits roll like an odometer; a vertical blur follows their speed */
-.ld-roll { display: flex; height: 1em; overflow: hidden; padding-right: .12em; margin-right: -.12em; filter: url(#ld-mb); } /* room for the last glyph: tight tracking makes it wider than its box */
-.ld-col { display: flex; flex-direction: column; will-change: transform; }
-.ld-col span { height: 1em; line-height: 1; padding-right: .02em; }
-.ld-foot { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); width: 100%; max-width: 760px; font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 500; text-transform: uppercase; letter-spacing: -.02em; }
-.ld-unit { color: var(--red); }
-.ld-bar { flex: 1; height: 3px; background: rgb(255 255 255 / .16); }
-.ld-bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
-.ld-to { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.ld-roll { display: flex; height: 1em; overflow: hidden; padding-right: .12em; margin-right: -.12em; -webkit-mask: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(transparent, #000 12%, #000 88%, transparent); } /* room for the last glyph: tight tracking makes it wider than its box (TY-28) */
+.ld-col { position: relative; will-change: transform; }
+.ld-col > span { display: flex; flex-direction: column; }
+.ld-col > span > span { height: 1em; line-height: 1; padding-right: .02em; }
+/* motion blur: a copy of the digits smeared up and down, drawn once and only faded in while they roll fast */
+.ld-smudge { position: absolute; inset: 0; opacity: 0; color: rgb(255 255 255 / .35);
+  text-shadow: 0 -.07em .05em rgb(255 255 255 / .32), 0 .07em .05em rgb(255 255 255 / .32), 0 -.15em .09em rgb(255 255 255 / .18), 0 .15em .09em rgb(255 255 255 / .18), 0 -.24em .14em rgb(255 255 255 / .08), 0 .24em .14em rgb(255 255 255 / .08); }
+.ld-unit { font-size: clamp(1.1rem, 1.8vw, 1.75rem); font-weight: 500; letter-spacing: -.03em; text-transform: uppercase; color: var(--red); }
 .ld-top { position: absolute; top: calc(var(--gut) + 6px); right: var(--gut); margin: 0; display: flex; align-items: center; gap: 10px; font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 500; font-variant-numeric: tabular-nums; }
 .ld-live { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: ld-blink 1s steps(2, jump-none) infinite; }
 @keyframes ld-blink { 50% { opacity: .2; } }
 @media (max-width: 760px) {
-  .loader { --edge: 30vw; }
-  .ld-nums text { font-size: 46px; }
-  .ld-needle { width: 44px; left: calc(var(--edge) - 40px); }
-  .ld-display { left: calc(var(--edge) + 18px); }
-  .ld-num { font-size: clamp(3.6rem, 22vw, 6rem); }
-  .ld-title { font-size: 1.5rem; }
-  .ld-foot { font-size: .875rem; }
+  /* the whole label of every year stays on screen (TY-28): on phones the wheel is scaled down around its right edge */
+  .loader { --edge: 34vw; }
+  /* the fading mask lives on this box, so it reaches far to the left of the screen and scales with the wheel */
+  .ld-wheelwrap { --wl: 100vw; left: -100vw; transform: scale(.62); transform-origin: calc(var(--edge) + 100vw) 50%; }
+  .ld-needle { width: 26px; left: calc(var(--edge) - 18px); }
+  .ld-display { left: calc(var(--edge) + 16px); }
+  .ld-num { font-size: clamp(3.2rem, 24vw, 6.4rem); }
+  .ld-title { font-size: 1.25rem; }
+}
 }
 .cover { position: fixed; inset: 0; z-index: var(--z-cover); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; pointer-events: none; }
 .cover i { background: var(--night); transform: translateY(100%); }

@@ -63,41 +63,48 @@
     if (seen || reduce) loader.remove();
     else {
       lenis?.stop();
-      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), wheelBlur = q('[data-ld-wheel-blur]'), bar = q('[data-ld-bar]'), labs = $$('[data-y]', wheel), cols = $$('[data-ld-col]', loader), blur = q('[data-ld-blur]');
+      const q = (x) => $(x, loader), wheel = q('[data-ld-wheel]'), wheelBlur = q('[data-ld-wheel-blur]'), labs = $$('[data-y]', wheel), cols = $$('[data-ld-col]', loader);
+      const smudges = $$('.ld-smudge', loader), sharps = $$('.ld-sharp', loader);
       const now = new Date(); q('[data-ld-time]').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       const crit = $$('.hero img');
       const assets = Promise.all([...crit.map((im) => imgReady(im, 3500)), document.fonts ? document.fonts.ready : null]);
-      const click = clicker(), S = { y: 2020 }, STEP = 3.2; let shown = 2020, prev = 2020, em = 0;
-      // odometer: units roll continuously, tens roll only while units pass from 9 to 0
+      // Every frame writes only transforms and opacities, and only when they change; no layout is read in the loop.
+      const click = clicker(), S = { y: 2020 }, STEP = 3.2, turn = gsap.quickSetter([wheel, wheelBlur], 'rotation', 'deg');
+      let em = parseFloat(getComputedStyle(cols[0]).fontSize) || 100, shown = 2020, prev = 2020, lastK = -1, lit = null;
+      addEventListener('resize', () => { em = parseFloat(getComputedStyle(cols[0]).fontSize) || em; });
       const show = () => {
+        // odometer: units roll continuously, tens roll only while units pass from 9 to 0
         const v = S.y - 2000, units = v % 10, tens = Math.floor(v / 10) + Math.max(0, units - 9);
-        em = em || parseFloat(getComputedStyle(cols[0]).fontSize) || 100;
-        cols[0].style.transform = `translateY(${-(tens % 10) * em}px)`; cols[1].style.transform = `translateY(${-units * em}px)`;
-        const speed = Math.abs(S.y - prev) * em; prev = S.y; blur.setAttribute('stdDeviation', `0 ${Math.min(14, speed * .35).toFixed(2)}`);
-        const k = Math.min(1, speed / em / .28); // 0 at rest, 1 at full speed: fade the smeared copy of the wheel in
-        gsap.set([wheel, wheelBlur], { rotation: (S.y - 2020) * STEP }); bar.style.transform = `scaleX(${(S.y - 2020) / 28})`;
-        const near = Math.round(S.y / 4) * 4; labs.forEach((t) => t.classList.toggle('on', +t.dataset.y === near && Math.abs(S.y - near) < 1.2));
-        wheel.style.opacity = 1 - k * .45; wheelBlur.style.opacity = k * .9;
+        cols[0].style.transform = `translate3d(0,${(-(tens % 10) * em).toFixed(2)}px,0)`;
+        cols[1].style.transform = `translate3d(0,${(-units * em).toFixed(2)}px,0)`;
+        turn((S.y - 2020) * STEP);
+        // speed in years per frame: fade the smeared copies in while it is fast, out as it settles
+        const k = Math.round(Math.min(1, Math.abs(S.y - prev) / .3) * 20) / 20; prev = S.y;
+        if (k !== lastK) { lastK = k; wheel.style.opacity = 1 - k * .35; wheelBlur.style.opacity = k * .6;
+          smudges.forEach((e) => { e.style.opacity = k; }); sharps.forEach((e) => { e.style.opacity = 1 - k * .85; }); }
+        const near = Math.round(S.y / 4) * 4, on4 = Math.abs(S.y - near) < 1.2 ? near : null;
+        if (on4 !== lit) { lit = on4; labs.forEach((t) => t.classList.toggle('on', +t.dataset.y === on4)); }
         const y = Math.floor(S.y + .02); if (y !== shown) { shown = y; click(y % 4 === 0); } };
       show();
-      gsap.timeline()
-        .from(q('.ld-bg'), { opacity: 0, scale: 1.06, duration: 1.4, ease: 'power2.out' })
-        .from(q('.ld-in'), { opacity: 0, duration: .5, ease: 'power2.out' }, 0)
-        .from(q('[data-ld-wrap]'), { xPercent: -8, duration: 1.1, ease: 'expo.out' }, 0)
-        .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-foot')], { y: 24, opacity: 0, duration: .8, stagger: .07, ease: 'expo.out' }, .1)
-        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => { blur.setAttribute('stdDeviation', '0 0'); wheel.style.opacity = 1; wheelBlur.style.opacity = 0; } }, .3)
-        .from(q('[data-ld-needle]'), { scaleX: 0, duration: .9, ease: 'expo.out' }, .15);
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .fromTo(q('.ld-bg'), { opacity: 0, scale: 1.08 }, { opacity: .34, scale: 1, duration: 1.8, ease: 'power2.out' }, 0)
+        .from(q('[data-ld-wrap]'), { xPercent: -10, opacity: 0, duration: 1.2 }, 0)
+        .from(q('[data-ld-needle]'), { scaleX: 0, duration: 1 }, .2)
+        .from([q('.ld-title'), q('[data-ld-pill]'), q('.ld-unit'), q('.ld-top')], { y: 30, opacity: 0, duration: 1, stagger: .07 }, .1)
+        .to(S, { y: 2048, duration: 2.1, ease: 'power3.inOut', onUpdate: show, onComplete: () => { prev = S.y; show(); } }, .35);
       firstRun = new Promise((done) => {
         Promise.race([Promise.all([assets, wait(2600)]), wait(4500)]).then(() => {
           const finish = () => { lenis?.start(); done(); };
-          // out in order: the labels, then the number, then the wheel slides away left and the page shows through
-          gsap.timeline({ onComplete: () => loader.remove() })
-            .to($$('[data-ld-fade]', loader), { opacity: 0, y: -10, duration: .35, stagger: .04, ease: 'power2.in' }, 0)
-            .to(q('[data-ld-pill]'), { opacity: 0, filter: 'blur(14px)', scale: .96, duration: .45, ease: 'power2.in' }, .2)
-            .to(q('[data-ld-needle]'), { scaleX: 0, duration: .35, ease: 'power2.in' }, .3)
-            .to(q('[data-ld-wrap]'), { xPercent: -60, duration: .8, ease: 'expo.in' }, .45)
-            .to([q('.ld-bg'), loader], { opacity: 0, duration: .55, ease: 'power2.inOut' }, .85)
-            .add(finish, .95);
+          // out in order, each starting before the last ends: the labels, then the number, then the needle draws back
+          // and the wheel slides away left while the page fades in underneath and starts its own intro
+          gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: () => loader.remove() })
+            .to($$('[data-ld-fade]', loader), { opacity: 0, y: -14, duration: .5, stagger: .05, ease: 'power2.in' }, 0)
+            .to(q('[data-ld-pill]'), { opacity: 0, y: -24, filter: 'blur(10px)', duration: .55, ease: 'power2.in' }, .18)
+            .to(q('[data-ld-needle]'), { scaleX: 0, duration: .5 }, .3)
+            .to(q('[data-ld-wrap]'), { xPercent: -55, opacity: 0, duration: 1 }, .38)
+            .to(q('.ld-bg'), { opacity: 0, scale: 1.04, duration: .9 }, .5)
+            .to(loader, { opacity: 0, duration: .7, ease: 'power2.inOut' }, .8)
+            .add(finish, .85);
           setTimeout(finish, 1700); setTimeout(() => loader.remove(), 2400); // throttled frames never hold the page
         });
       });
